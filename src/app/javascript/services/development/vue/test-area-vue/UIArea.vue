@@ -38,18 +38,19 @@ const toastTest = (type) => {
     <h3 class="app-h3">UI動作確認</h3>
 
     <div class="mt-5">
-      <button class="app-btn-secondary mr-2" @click="loadingTest">
-        Loading
-      </button>
-      <button class="app-btn-secondary mr-2" @click="loadingInlineTest">
-        Loading inline
-      </button>
+      <div class="space-x-3">
+        <button class="app-btn-secondary" @click="loadingTest">Loading</button>
+        <button class="app-btn-secondary" @click="loadingInlineTest">
+          Loading inline
+        </button>
+      </div>
+
       <div v-if="inline">
         <LoadingInline />
       </div>
     </div>
 
-    <div class="mt-5 space-x-2">
+    <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2">
       <button class="app-btn-primary" @click="() => toastTest('notice')">
         Toast notice
       </button>
