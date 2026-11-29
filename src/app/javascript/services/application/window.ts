@@ -5,8 +5,11 @@
 import { setupRichtextEditor } from '@/services/richtext-editor/richtext-editor';
 import { setupFileDragAndDrop } from '@/services/form/drag-and-drop';
 import { setupPostalCodeSearch } from '@/services/postal-code/postal-code';
-import { writeClipboard } from "@/services/system/edit";
-import { checkFormChanges } from "@/services/form/check-form-changes";
+import { writeClipboard } from '@/services/system/edit';
+import {
+  checkFormChanges,
+  setIsDirty,
+} from '@/services/form/check-form-changes';
 
 export const App = {
   funcs: {
@@ -15,5 +18,6 @@ export const App = {
     setupPostalCodeSearch,
     writeClipboard,
     checkFormChanges,
+    setIsDirty,
   },
 };
