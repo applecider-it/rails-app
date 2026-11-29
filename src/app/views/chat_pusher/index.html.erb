@@ -11,7 +11,7 @@
       <% if @room.to_sym == key %>
         <span><%= value %></span>
       <% else %>
-        <%= link_to value, chat_index_path({room: key}), class: "app-link-normal" %>
+        <%= link_to value, chat_pusher_index_path({room: key}), class: "app-link-normal" %>
       <% end %>
     <% end %>
   </div>
