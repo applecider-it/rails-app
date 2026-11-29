@@ -1,17 +1,22 @@
 Rails.application.routes.draw do
-  # チャット
-  get "actioncable_chat/index"
-  post "actioncable_chat/store"
-  
+  # Defines the root path route ("/")
+  root "home#index"
+
   # チャット (Pusher)
   get "pusher_chat/index"
   post "pusher_chat/store"
 
-  # ツイート
-  resources :erb_tweets, only: [:index, :new, :create]
+  # チャット (ActionCable)
+  get "actioncable_chat/index"
+  post "actioncable_chat/store"
+
+  # ツイート (JS)
   resources :js_tweets, only: [:index, :create] do
     get :list, on: :collection
   end
+
+  # ツイート (ERB)
+  resources :erb_tweets, only: [:index, :new, :create]
 
   # ユーザー関連
   devise_for :users, controllers: {
@@ -35,9 +40,6 @@ Rails.application.routes.draw do
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  root "home#index"
 
   # お知らせページ
   get "info", to: "home#info"
