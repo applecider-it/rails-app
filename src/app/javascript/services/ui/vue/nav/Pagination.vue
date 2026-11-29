@@ -18,7 +18,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="flex items-center justify-between p-4">
+  <div class="flex items-center justify-between py-4">
     <span>
       <button
         v-if="paginationMeta.prev_page"
