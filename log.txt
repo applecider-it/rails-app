@@ -320,3 +320,8 @@ redis-cli keys '*'
 
 redis-cli HGETALL presence:chat_channel.default
 
+-----------------------------------
+
+bin/rails active_storage:install
+bin/rails db:migrate
+
