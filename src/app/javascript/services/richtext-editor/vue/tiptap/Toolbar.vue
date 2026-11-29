@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import type { Editor } from '@tiptap/vue-3';
-import {
-  COLORS,
-  BLOCK_OPTIONS,
-  btnClass,
-  btnActiveClass,
-  btnUnactiveClass,
-} from '../../tiptap/parts';
+
+import ListIcon from './icons/ListIcon.vue';
+import NumIcon from './icons/NumIcon.vue';
+
+import { COLORS, BLOCK_OPTIONS } from '../../tiptap/parts';
 
 interface Props {
   editor: Editor | undefined;
@@ -21,13 +19,24 @@ const emit = defineEmits<{
   (e: 'add-image'): void;
   (e: 'change-block', value: string): void;
 }>();
+
+/** ツールバーボタン共通のクラス */
+const btnClass =
+  'px-3 py-1.5 text-sm font-medium rounded-sm border transition-colors cursor-pointer';
+
+/** ボタンが有効状態のときのクラス */
+const btnActiveClass = 'bg-blue-600 text-white border-blue-600';
+
+/** ボタンが無効状態（未適用）のときのクラス */
+const btnUnactiveClass =
+  'bg-white text-gray-700 border-gray-300 hover:bg-gray-100';
 </script>
 
 <template>
   <div
     class="flex justify-between items-center px-4 py-2 bg-gray-50 border-b border-gray-200"
   >
-    <div v-if="!isCodeView && editor" class="flex gap-2">
+    <div v-if="!isCodeView && editor" class="flex gap-2 flex-wrap">
       <select
         :value="currentBlock()"
         @change="
@@ -70,7 +79,7 @@ const emit = defineEmits<{
         ]"
         type="button"
       >
-        List
+        <ListIcon class="size-4" />
       </button>
 
       <button
@@ -81,7 +90,7 @@ const emit = defineEmits<{
         ]"
         type="button"
       >
-        Num
+        <NumIcon class="size-4" />
       </button>
 
       <button

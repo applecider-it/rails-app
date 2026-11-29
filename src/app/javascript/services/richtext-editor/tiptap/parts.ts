@@ -30,17 +30,6 @@ export const COLORS = [
   { label: '緑', value: '#16a34a' },
 ];
 
-/** ツールバーボタン共通のクラス */
-export const btnClass =
-  'px-3 py-1.5 text-sm font-medium rounded-sm border transition-colors';
-
-/** ボタンが有効状態のときのクラス */
-export const btnActiveClass = 'bg-blue-600 text-white border-blue-600';
-
-/** ボタンが無効状態（未適用）のときのクラス */
-export const btnUnactiveClass =
-  'bg-white text-gray-700 border-gray-300 hover:bg-gray-100';
-
   /** 見出しボタンに表示するレベル */
 export const HEADING_LEVELS = [1, 2, 3, 4] as const;
 
