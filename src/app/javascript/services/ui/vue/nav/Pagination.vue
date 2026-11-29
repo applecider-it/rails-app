@@ -1,20 +1,29 @@
 <script setup lang="ts">
-type PaginationMeta = {
-  current_page: number;
-  next_page: number;
-  prev_page: number;
-  total_pages: number;
-  total_count: number;
-  per_page: number;
-};
+import { PaginationMeta } from '../../types';
 
-defineProps<{
+const props = defineProps<{
   paginationMeta: PaginationMeta;
+  isLoading: boolean;
 }>();
 
 const emit = defineEmits<{
   (e: 'change-page', page: number): void;
 }>();
+
+const changePage = (p: number) => {
+  if (props.isLoading) return;
+
+  console.log('changePage', p);
+
+  emit('change-page', p);
+};
+
+const btnClass = () => {
+  return [
+    'border p-2 rounded text-white transition-colors duration-300 ease-in-out cursor-pointer',
+    props.isLoading ? 'bg-gray-300' : 'bg-gray-500',
+  ];
+};
 </script>
 
 <template>
@@ -22,8 +31,8 @@ const emit = defineEmits<{
     <span>
       <button
         v-if="paginationMeta.prev_page"
-        @click="emit('change-page', paginationMeta.prev_page)"
-        class="app-btn-secondary"
+        @click="changePage(paginationMeta.prev_page)"
+        :class="btnClass()"
       >
         前のページ
       </button>
@@ -35,8 +44,8 @@ const emit = defineEmits<{
     <span>
       <button
         v-if="paginationMeta.next_page"
-        @click="emit('change-page', paginationMeta.next_page)"
-        class="app-btn-secondary"
+        @click="changePage(paginationMeta.next_page)"
+        :class="btnClass()"
       >
         次のページ
       </button>

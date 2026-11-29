@@ -4,6 +4,8 @@ import { ref, onMounted } from 'vue';
 import LoadingInline from '@/services/ui/vue/message/LoadingInline.vue';
 import Pagination from '@/services/ui/vue/nav/Pagination.vue';
 
+import { PaginationMeta } from '@/services/ui/types';
+
 import { TweetContainer, Tweet } from '../../types';
 import type TweetClient from '../../TweetClient';
 
@@ -12,14 +14,17 @@ const props = defineProps<{
 }>();
 
 const isInit = ref(false);
-const tweetContainers = ref<TweetContainer[] | null>(null);
+const isLoading = ref(false);
+const tweetContainers = ref<TweetContainer[]>([]);
 const page = ref(1);
 const keyword = ref('');
-const paginationMeta = ref<any>(null);
+const paginationMeta = ref<PaginationMeta | null>(null);
 
 /** 一覧を最新にする */
 const refreshList = async (): Promise<void> => {
+  isLoading.value = true;
   const data = await props.tweetClient.getList(page.value, keyword.value);
+  isLoading.value = false;
 
   console.log('refreshList', data);
 
@@ -77,7 +82,11 @@ onMounted(() => {
         </div>
       </div>
 
-      <Pagination :paginationMeta="paginationMeta" @change-page="changePage" />
+      <Pagination
+        :paginationMeta="paginationMeta"
+        @change-page="changePage"
+        :isLoading="isLoading"
+      />
     </div>
 
     <div v-else>

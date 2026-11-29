@@ -14,6 +14,8 @@ class TweetsJsController < ApplicationController
   def list
     list_service = TweetServices::ListService.new
 
+    #sleep 3 # JS動作確認用
+
     page = params[:page]
     keyword = params[:keyword]
     @tweets = list_service.get_list page, keyword
