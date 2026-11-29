@@ -1,4 +1,4 @@
-class ChatController < ApplicationController
+class PusherChatController < ApplicationController
   before_action :authenticate_user!
 
   # チャット画面
@@ -13,9 +13,9 @@ class ChatController < ApplicationController
     @room = ret[:room]
   end
 
-  # ActionCableによる送信
+  # Pusherによる送信
   def store
-    actioncable_service = ChatServices::ActioncableService.new
+    pusher_service = ChatServices::PusherService.new
     form = ChatForm.new
 
     form.assign_attributes({
@@ -23,7 +23,7 @@ class ChatController < ApplicationController
     })
 
     if form.valid?
-      actioncable_service.broadcast(params[:room], form.message, current_user)
+      pusher_service.broadcast(params[:room], form.message, current_user)
 
       render json: { status: 'OK' }
     else

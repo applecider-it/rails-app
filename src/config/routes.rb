@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
   # チャット
-  get "chat/index"
-  post "chat/store"
+  get "actioncable_chat/index"
+  post "actioncable_chat/store"
   
   # チャット (Pusher)
-  get "chat_pusher/index"
-  post "chat_pusher/store"
+  get "pusher_chat/index"
+  post "pusher_chat/store"
 
   # ツイート
   resources :erb_tweets, only: [:index, :new, :create]

@@ -1,8 +1,8 @@
-<%= vite_typescript_tag 'chat' %>
+<%= vite_typescript_tag 'pusher-chat' %>
 
 <div class="app-container-normal">
   <h2 class="app-h2">
-    Chat
+    Chat P
     ( room: <%= @rooms[@room.to_sym] %> )
   </h2>
 
@@ -11,7 +11,7 @@
       <% if @room.to_sym == key %>
         <span><%= value %></span>
       <% else %>
-        <%= link_to value, chat_index_path({room: key}), class: "app-link-normal" %>
+        <%= link_to value, pusher_chat_index_path({room: key}), class: "app-link-normal" %>
       <% end %>
     <% end %>
   </div>
