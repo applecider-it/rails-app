@@ -2,6 +2,8 @@
 import { ref, onMounted } from 'vue';
 
 import LoadingInline from '@/services/ui/vue/message/LoadingInline.vue';
+import Pagination from '@/services/ui/vue/nav/Pagination.vue';
+
 import { TweetContainer, Tweet } from '../../types';
 import type TweetClient from '../../TweetClient';
 
@@ -9,19 +11,37 @@ const props = defineProps<{
   tweetClient: TweetClient;
 }>();
 
+const isInit = ref(false);
 const tweetContainers = ref<TweetContainer[] | null>(null);
+const page = ref(1);
+const keyword = ref('');
+const paginationMeta = ref<any>(null);
 
 /** 一覧を最新にする */
 const refreshList = async (): Promise<void> => {
-  const tweets: Tweet[] = await props.tweetClient.getList();
+  const data = await props.tweetClient.getList(page.value, keyword.value);
 
-  console.log({ tweets });
+  console.log('refreshList', data);
+
+  const tweets: Tweet[] = data.tweets;
 
   const list: TweetContainer[] = tweets.map((tweet) => ({
     tweet,
   }));
 
   tweetContainers.value = list;
+
+  paginationMeta.value = data.pagination_meta;
+
+  isInit.value = true;
+};
+
+const changePage = (p: number) => {
+  console.log('changePage', p);
+
+  page.value = p;
+
+  refreshList();
 };
 
 onMounted(() => {
@@ -34,8 +54,13 @@ onMounted(() => {
   <div>
     <h3 class="app-h3">ツイート一覧</h3>
 
-    <div v-if="tweetContainers">
-      <div class="space-y-4 mt-10">
+    <div v-if="isInit" class="mt-10">
+      <div>
+        <input type="text" class="app-form-input w-auto" v-model="keyword" />
+        <button class="app-btn-primary ml-2" @click="refreshList">検索</button>
+      </div>
+
+      <div class="space-y-4 mt-3">
         <div
           v-for="tweetContainer in tweetContainers"
           :key="tweetContainer.tweet.id"
@@ -51,6 +76,8 @@ onMounted(() => {
           </p>
         </div>
       </div>
+
+      <Pagination :paginationMeta="paginationMeta" @change-page="changePage" />
     </div>
 
     <div v-else>
