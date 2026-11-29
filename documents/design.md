@@ -32,7 +32,11 @@ app/
     admin/ <- 管理画面
       admin_users/ <- devise関連
     users/ <- devise関連
-    tweets_controller.rb <- user_tweets_controller.rbにしないで、Tweetというドメインを表すようにしている。
+    erb_tweets_controller.rb
+    js_tweets_controller.rb
+      <-
+        user_tweets_controller.rbにしないで、Tweetというドメインを表すようにしている。
+        実装例のため、ERB, JSの２パターン実装している。
   javascript/
     entrypoints/ <- vite_railsのエントリーポイント
       フォルダを分けて管理ができなさそうなので、「___」を区切りに使っている。
