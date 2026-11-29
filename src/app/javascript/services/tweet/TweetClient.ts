@@ -13,14 +13,14 @@ export default class TweetClient {
   async sendTweet(content: string) {
     const data: any = { content };
 
-    const response = await sendApi('POST', '/tweets_js', data);
+    const response = await sendApi('POST', '/js_tweets', data);
     console.log('response.data', response.data);
     return response.data;
   }
 
   /** 一覧取得 */
   async getList(page: number, keyword: string) {
-    const response = await sendApi('GET', '/tweets_js/list', { page, keyword });
+    const response = await sendApi('GET', '/js_tweets/list', { page, keyword });
 
     return response.data;
   }

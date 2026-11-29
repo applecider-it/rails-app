@@ -8,8 +8,8 @@ Rails.application.routes.draw do
   post "chat_pusher/store"
 
   # ツイート
-  resources :tweets, only: [:index, :new, :create]
-  resources :tweets_js, only: [:index, :create] do
+  resources :erb_tweets, only: [:index, :new, :create]
+  resources :js_tweets, only: [:index, :create] do
     get :list, on: :collection
   end
 

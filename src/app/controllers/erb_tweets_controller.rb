@@ -1,8 +1,8 @@
-# ツイート管理コントローラー
+# ERBツイート管理コントローラー
 # 
 # ドキュメント
 # /documents/features/tweet.md
-class TweetsController < ApplicationController
+class ErbTweetsController < ApplicationController
   before_action :authenticate_user!
 
   # 一覧画面
@@ -34,7 +34,7 @@ class TweetsController < ApplicationController
         
         @tweet.save
 
-        redirect_to tweets_path, notice: "作成しました。"
+        redirect_to erb_tweets_path, notice: "作成しました。"
       else
         if confirm
           # 確認ボタンの時

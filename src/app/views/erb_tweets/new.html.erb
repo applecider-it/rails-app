@@ -1,7 +1,7 @@
 <div class="app-container-normal">
   <h2 class="app-h2">新規ツイート</h2>
 
-  <%= form_with(model: @tweet, url: tweets_path, scope: :tweet) do |form| %>
+  <%= form_with(model: @tweet, url: erb_tweets_path, scope: :tweet) do |form| %>
     <%= render "form", form: form, tweet: @tweet %>
 
     <div class="my-2">
@@ -12,6 +12,6 @@
   <br>
 
   <div>
-    <%= link_to "一覧", tweets_path, class: "app-link-normal" %>
+    <%= link_to "一覧", erb_tweets_path, class: "app-link-normal" %>
   </div>
 </div>
