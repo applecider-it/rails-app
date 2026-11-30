@@ -6,10 +6,23 @@ class Users::FilesController < ApplicationController
   # 一覧画面
   def index
     list_service = UserServices::FileServices::ListService.new
+    json_service = UserServices::FileServices::JsonService.new
 
     page = params[:page]
 
     @user_files = list_service.get_list(current_user, page)
+
+    respond_to do |format|
+      format.html { render }
+      format.json {
+        files_json = json_service.to_list_json(view_context, @user_files)
+
+        render json: {
+          user_files: files_json,
+          pagination_meta: DataServices::PaginationService.pagination_meta(@user_files),
+        }
+      }
+    end
   end
 
   # 詳細画面

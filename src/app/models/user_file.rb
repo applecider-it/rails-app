@@ -18,4 +18,9 @@ class UserFile < ApplicationRecord
       errors.add(:file, "は10MB以下にしてください")
     end
   end
+
+  # JSONで出力可能な項目
+  def self.public_json_attributes
+    %i[id title created_at]
+  end
 end

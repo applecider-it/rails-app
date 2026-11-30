@@ -1,22 +1,23 @@
-import { sleep } from '@/services/system/date';
+import { sendApi } from '@/services/api/http';
 
 /** 画像取得 */
 export async function getImages(page: number) {
   console.log('getImages', { page });
 
-  // 画面の挙動の確認用にスリープさせる
-  await sleep(1000 * 0.5);
+  const response = await sendApi('GET', '/users/files', { page });
+
+  const data =response.data;
+
+  console.log(data);
 
   const list = [];
-
-  // ダミーデータ
-  Array.from({ length: 5 }).forEach((_, index) => {
-    list.push('http://localhost:3000/icon.svg');
-    list.push('http://localhost:3000/icon.png');
-  });
+  for (const row of data.user_files) {
+    console.log(row.file_url)
+    list.push(row.file_url)
+  }
 
   return {
     list,
-    pageCount: 3,
+    pageCount: data.pagination_meta.total_pages,
   };
 }
