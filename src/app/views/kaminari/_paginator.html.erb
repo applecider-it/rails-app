@@ -19,15 +19,19 @@
   work_data[:css] = {
     primary: {
       link: {
-        a: "px-2 py-1 border rounded bg-blue-200 border-blue-400 text-gray-600",
-        span: "px-2 py-1 border rounded text-gray-400",
+        a: "rounded-full bg-indigo-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-indigo-500",
+        span: "rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50",
+      },
+      page_link: {
+        a: "rounded-full bg-indigo-600 px-2 py-1 text-sm font-medium text-white transition hover:bg-indigo-500",
+        span: "rounded-full border border-slate-300 bg-white px-2 py-1 text-sm font-medium text-slate-700 transition hover:bg-slate-50",
       }
     },
     responsive: {
       link: {
-        a: "px-3 py-2 border rounded bg-blue-200 border-blue-400 text-gray-600",
-        span: "px-3 py-2 border rounded text-gray-400",
-      }
+        a: "rounded-full bg-indigo-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-indigo-500",
+        span: "rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50",
+      },
     },
   }
 
@@ -85,9 +89,9 @@
           <% if page[:type] == :page -%>
             <span>
               <% if page[:current] %>
-                <span class="<%= work_data[:css][:primary][:link][:span] %>"><%= page[:page] %></span>
+                <span class="<%= work_data[:css][:primary][:page_link][:span] %>"><%= page[:page] %></span>
               <% else %>
-                <%= link_to page[:page], page_url_for(page[:page]), remote: remote, rel: page[:rel], class: work_data[:css][:primary][:link][:a]  %>
+                <%= link_to page[:page], page_url_for(page[:page]), remote: remote, rel: page[:rel], class: work_data[:css][:primary][:page_link][:a]  %>
               <% end %>
             </span>
           <% else -%>
@@ -126,8 +130,8 @@
         </span>
       </span>
 
-      <span>
-        <%= current_page %> / <%= total_pages %>
+      <span class="text-sm text-slate-500">
+        <span class="font-semibold text-slate-900"><%= current_page %></span> / <%= total_pages %>
       </span>
 
       <span>
