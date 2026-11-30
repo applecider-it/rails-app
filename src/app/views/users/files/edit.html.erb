@@ -2,7 +2,9 @@
   <h2 class="app-h2"><%= @user_file.title %></h2>
 
   <% if @user_file.file.attached? %>
-    <%= render "image_info" %>
+    <div class="mb-5">
+      <%= render "image_info" %>
+    </div>
   <% end %>
 
   <%= form_with url: users_file_path(@user_file), model: @user_file, local: true do |form| %>
