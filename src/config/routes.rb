@@ -65,6 +65,8 @@ Rails.application.routes.draw do
   get "development/media_test"
   match "development/richtext_editor_test", via: [:get, :post]
   get "development/slide_editor_test"
+  get "development/slide_editor_test_load"
+  post "development/slide_editor_test_save"
   get "development/map_test"
   get "development/router_test"
   post "development/upload_test"

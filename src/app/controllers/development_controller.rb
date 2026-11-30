@@ -93,9 +93,26 @@ class DevelopmentController < ApplicationController
     @content = params.fetch(:content, initail_content)
   end
 
-  # スライドエディター動作確認
-  def slide_editor_test
-    render layout: 'blank'
+  # スライドエディター動作確認 (Load)
+  def slide_editor_test_load
+    store_service = SlideEditorServices::StoreService.new
+
+    sleep 1 # JS動作確認用
+
+    render json: {content: store_service.load}
+  end
+
+  # スライドエディター動作確認 (Save)
+  def slide_editor_test_save
+    store_service = SlideEditorServices::StoreService.new
+
+    content = params[:content]
+
+    store_service.save(content)
+
+    sleep 1 # JS動作確認用
+
+    render json: {status: true}
   end
 
   # 地図動作確認

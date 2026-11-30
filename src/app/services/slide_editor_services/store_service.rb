@@ -1,0 +1,34 @@
+# frozen_string_literal: true
+
+# スライドエディターのデータ管理（ダミー）
+class SlideEditorServices::StoreService
+  # ダミーデータの保存場所
+  def self.file_path
+    Rails.root.join('tmp', 'slide_editor.json')
+  end
+
+  # ロード
+  def load
+    path = self.class.file_path
+
+    return default_data unless File.exist?(path)
+
+    raw = File.read(path, encoding: "UTF-8")
+    return default_data if raw.blank?
+
+    raw
+  end
+
+  # セーブ
+  def save(content)
+    path = self.class.file_path
+
+    File.write(path, content, encoding: "UTF-8")
+    true
+  end
+
+  # 初期値
+  def default_data
+    "[]"
+  end
+end
