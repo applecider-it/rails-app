@@ -15,7 +15,7 @@ class User < ApplicationRecord
   has_many :user_tweets
   has_many :user_files
 
-  before_discard :discard_all_relations
+  before_discard :quick_destory_all_relations
 
   validates :name, presence: true
 
@@ -53,8 +53,12 @@ class User < ApplicationRecord
     UserDeviseMailer
   end
 
-  # 関連テーブル全てを高速に論理削除
-  private def discard_all_relations
+  # 関連テーブル全てを高速に削除
+  private def quick_destory_all_relations
+    # ツイートは論理削除
     user_tweets.kept.update_all(discarded_at: Time.current)
+
+    # ファイルは物理削除
+    user_files.destroy_all
   end
 end
