@@ -5,15 +5,15 @@ crumb :users_home_index do
   link "アカウント設定", users_home_index_path
 end
 
-# ユーザー編集
+# ユーザー情報更新
 crumb :edit_user_registration do
-  link "ユーザー編集", edit_user_registration_path
+  link "ユーザー情報更新", edit_user_registration_path
   parent :users_home_index
 end
 
 # ファイル一覧
 crumb :users_files do
-  link "ファイル", users_files_path
+  link "ファイル管理", users_files_path
   parent :users_home_index
 end
 

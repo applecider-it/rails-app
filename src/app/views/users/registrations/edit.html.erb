@@ -2,7 +2,7 @@
 
 <div class="app-container-normal">
 
-  <h2 class="app-h2"><%= resource_name.to_s.humanize %>編集</h2>
+  <h2 class="app-h2"><%= resource_class.model_name.human %>情報更新</h2>
 
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
     <%= render "shared/message/error_messages", resource: resource %>
@@ -50,16 +50,16 @@
     </div>
   <% end %>
 
-  <h3 class="app-h3 mt-10">アカウントを削除する</h3>
+  <div class="my-10">
+    <%= link_to "Back", :back, class: "app-link-normal" %>
+  </div>
+
+  <h3 class="app-h3 mt-30">アカウントを削除する</h3>
 
   <div>
     <%= button_to "アカウントを削除する", registration_path(resource_name),
           class: "app-btn-danger",
           form: { onsubmit: "return confirm('本当に削除しますか？');" },
           method: :delete %></div>
-
-  <div class="my-10">
-    <%= link_to "Back", :back, class: "app-link-normal" %>
-  </div>
 
 </div>
