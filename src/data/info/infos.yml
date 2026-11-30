@@ -1,7 +1,17 @@
+##################################################
+# お知らせ用Yaml
+# 
+# Tailwind利用可能
+# Styleの直接指定可能
+# {{asset:path}} で、アセットパスを指定可能
+#
+# visibleがtrueのだけ表示される
+# 日付でソートされる
+##################################################
 - title: "新作が入荷しました!!"
   description: |
     新作が入荷しました。
-    <img src="{{asset:campaign/2026-03-13/Block.png}}" alt="新作" class="w-20">
+    <img src="{{asset:campaign/2026-03-13/Block.png}}" alt="新作" class="w-[123px]">
     ぜひご覧ください。
   date: 2026-10-22
   visible: true
