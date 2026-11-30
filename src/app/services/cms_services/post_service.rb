@@ -20,15 +20,23 @@ class CmsServices::PostService
     )
 
     res = @cms_service.http_get(uri)
+
+    # 対象のページのデータだけ
     posts = JSON.parse(res.body)
 
     Rails.logger.debug { "[WordPress] posts:\n#{JSON.pretty_generate(posts)}" }
 
-    {
-      posts: posts,
-      total: res["X-WP-Total"].to_i,
-      total_pages: res["X-WP-TotalPages"].to_i
-    }
+    total = res["X-WP-Total"].to_i
+    total_pages = res["X-WP-TotalPages"].to_i
+
+    Rails.logger.debug { "[WordPress] total:\n#{total}" }
+    Rails.logger.debug { "[WordPress] total_pages:\n#{total_pages}" }
+
+    # posts は現在のページ分だけで正常に動作します。
+    # total_count が posts.size より大きければ、Kaminari はその配列を「現在ページの中身」として扱います。
+    Kaminari.paginate_array(posts, total_count: total)
+      .page(page)
+      .per(per_page)
   end
 
   # 投稿1件取得(存在しないIDのときは nil を返す)

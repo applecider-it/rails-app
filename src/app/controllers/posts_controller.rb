@@ -6,7 +6,7 @@ class PostsController < ApplicationController
     
     @page = params.fetch(:page, 1).to_i.clamp(1, 1000)
     
-    @result = post_service.posts(1, @page)
+    @posts = post_service.posts(1, @page)
   end
 
   # ブログ詳細
