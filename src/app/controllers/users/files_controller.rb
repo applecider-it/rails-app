@@ -1,7 +1,7 @@
 # 画像管理コントローラー
 class Users::FilesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_user_file, only: [:show, :destroy]
+  before_action :set_user_file, only: %i[ edit update destroy ]
 
   # 一覧画面
   def index
@@ -27,13 +27,13 @@ class Users::FilesController < ApplicationController
     end
   end
 
-  # 詳細画面
-  def show
-  end
-
   # 新規作成画面
   def new
     @user_file = current_user.user_files.build
+  end
+
+  # 更新画面
+  def edit
   end
 
   # 新規作成処理
@@ -51,6 +51,23 @@ class Users::FilesController < ApplicationController
     end
   end
 
+  # 更新処理
+  def update
+    @user_file.assign_attributes(user_file_params_update)
+
+    if @user_file.valid?
+      # エラーがないとき
+
+      @user_file.save
+
+      redirect_to edit_users_file_path(@user_file), notice: "更新しました。", status: :see_other
+    else
+      # エラーがあるとき
+      
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   # 削除処理
   def destroy
     @user_file.destroy
@@ -65,5 +82,8 @@ class Users::FilesController < ApplicationController
   # 変更可能な項目だけを絞り込む
   private def user_file_params
     params.require(:user_file).permit(:title, :description, :file)
+  end
+  private def user_file_params_update
+    params.require(:user_file).permit(:title, :description)
   end
 end

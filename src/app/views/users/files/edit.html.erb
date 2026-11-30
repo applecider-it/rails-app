@@ -1,0 +1,20 @@
+<div class="app-container-normal">
+  <h2 class="app-h2"><%= @user_file.title %></h2>
+
+  <% if @user_file.file.attached? %>
+    <%= render "image_info" %>
+  <% end %>
+
+  <%= form_with url: users_file_path(@user_file), model: @user_file, local: true do |form| %>
+    <%= render "form_update", form: form, user_file: @user_file %>
+
+    <div class="my-2">
+      <%= form.submit "更新", class: "app-btn-primary" %>
+    </div>
+  <% end %>
+
+  <div class="mt-20">
+    <%= button_to "削除", users_file_path(@user_file), method: :delete,
+      onclick: "return confirm('本当に削除しますか？');", class: "app-btn-danger" %>
+  </div>
+</div>

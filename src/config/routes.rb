@@ -30,7 +30,7 @@ Rails.application.routes.draw do
 
   namespace :users do
     # ファイル管理
-    resources :files, only: [:index, :new, :create, :show, :destroy]
+    resources :files, except: [:show]
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
