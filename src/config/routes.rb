@@ -3,15 +3,15 @@ Rails.application.routes.draw do
   root "home#index"
 
   # チャット (Pusher)
-  get "pusher_chat/index"
-  post "pusher_chat/store"
+  get "chat/index"
+  post "chat/store"
 
   # チャット (ActionCable)
-  get "actioncable_chat/index"
-  post "actioncable_chat/store"
+  get "chat_ac/index"
+  post "chat_ac/store"
 
   # ツイート (JS)
-  resources :js_tweets, only: [:index, :create] do
+  resources :tweets, only: [:index, :create] do
     get :list, on: :collection
   end
 

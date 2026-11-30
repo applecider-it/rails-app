@@ -2,12 +2,11 @@
 # 
 # ドキュメント
 # /documents/features/tweet.md
-class JsTweetsController < ApplicationController
+class TweetsController < ApplicationController
   before_action :authenticate_user!
   wrap_parameters false
 
   def index
-    @user = current_user
   end
 
   # 一覧取得
@@ -35,6 +34,8 @@ class JsTweetsController < ApplicationController
   def create
     @tweet = UserTweet.new(tweet_params)
     @tweet.user = current_user
+
+    sleep 1 # JS動作確認用
 
     if @tweet.valid?
       # エラーがないとき

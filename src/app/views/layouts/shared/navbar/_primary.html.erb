@@ -13,10 +13,8 @@ link_style = "hover:text-indigo-500 text-gray-400"
 
     <nav class="flex space-x-7 text-gray-700 font-medium">
       <%= link_to 'Top', root_path, class: link_style %>
-      <%= link_to 'Tweet(J)', js_tweets_path, class: link_style %>
-      <%= link_to 'Tweet(E)', erb_tweets_path, class: link_style %>
-      <%= link_to 'Chat(P)', pusher_chat_index_path, class: link_style %>
-      <%= link_to 'Chat(A)', actioncable_chat_index_path, class: link_style %>
+      <%= link_to 'Tweet', tweets_path, class: link_style %>
+      <%= link_to 'Chat', chat_index_path, class: link_style %>
       <% if user_signed_in? %>
           <%= link_to users_home_index_path,
           title: current_user.name,

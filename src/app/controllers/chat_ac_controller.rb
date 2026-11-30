@@ -1,4 +1,4 @@
-class ActioncableChatController < ApplicationController
+class ChatAcController < ApplicationController
   before_action :authenticate_user!
 
   # チャット画面

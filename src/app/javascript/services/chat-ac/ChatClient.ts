@@ -102,7 +102,7 @@ export default class ChatClient {
     const data: any = { message, room: this.room };
     console.log(data);
 
-    const url = '/actioncable_chat/store';
+    const url = '/chat_ac/store';
 
     const response = await sendApi('POST', url, data);
 

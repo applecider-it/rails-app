@@ -120,7 +120,7 @@ export default class ChatClient {
     const data: any = { message, room: this.room };
     console.log(data);
 
-    const url = '/pusher_chat/store';
+    const url = '/chat/store';
 
     const response = await sendApi('POST', url, data);
 
