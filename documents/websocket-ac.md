@@ -6,6 +6,16 @@
 
 チャンネルベースID: `chat_channel`
 
+チャンネルIDの例: `chat_channel.default`
+
+#### ユーザー管理
+
+ActionCableでは、Pusherみたいに、ユーザー管理の仕組みがないので、Redisで管理している。
+
+Redisキーの構造: `presence:[チャンネルID]`
+
+Redisキーの例: `presence:chat_channel.default`
+
 #### 入室退室
 
 ```

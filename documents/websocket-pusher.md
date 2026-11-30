@@ -14,6 +14,8 @@
 
 チャンネルベースID: `presence-rails-chat-channel`
 
+チャンネルIDの例: `presence-rails-chat-channel---default`
+
 #### 入室退室ユーザー一覧取得時のユーザー情報
 
 ```
