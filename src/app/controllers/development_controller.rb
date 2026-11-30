@@ -7,29 +7,9 @@ class DevelopmentController < ApplicationController
 
   # Ruby動作確認
   def ruby_test
-    sample_service = SampleServices::SampleService.new
-    sample_service.test_exec("ruby_test")
+    ruby_service = DevelopmentServices::RubyService.new
 
-    user = current_user
-
-    p('user', user)
-    p('user.to_json', user.to_json)
-    p('user.as_json', user.as_json)
-    p('user.as_json(include: :user_tweets)', user.as_json(include: :user_tweets))
-
-    tweet = user.user_tweets.first
-
-    if tweet
-      p('tweet', tweet)
-      p('tweet.to_json(include: :user)', tweet.to_json(include: :user))
-      p('tweet.as_json(include: :user)', tweet.as_json(include: :user))
-    end
-
-    redis = DataServices::RedisService.get_redis
-    redis.set("redis_test", "token_value", ex: 3600)
-
-    memory_mb = `ps -o rss= -p #{Process.pid}`.to_i / 1024.0
-    Rails.logger.info "使用メモリ: #{memory_mb.round(2)} MB"
+    ruby_service.test current_user
 
     render :complate
   end
@@ -83,13 +63,8 @@ class DevelopmentController < ApplicationController
 
   # リッチテキストエディター動作確認
   def richtext_editor_test
-    initail_content = '<h1>見出し</h1>
-<p>こんにちは！<strong>リッチテキストエディタ</strong>へようあこそ。</p>
-<ol>
-  <li><p>箇条書き１</p></li>
-  <li><p>箇条書き２</p></li>
-</ol>
-<p></p>'
+    form_service = DevelopmentServices::FormService.new
+    initail_content = form_service.initail_content
     @content = params.fetch(:content, initail_content)
   end
 
@@ -127,13 +102,9 @@ class DevelopmentController < ApplicationController
   # アップロードテスト
   def upload_test
     uploaded_file = params[:attachment]
-    
-    file_name = uploaded_file.original_filename
-    file_content = uploaded_file.read
-    
-    File.open(Rails.root.join('tmp', 'upload_test___' + file_name), 'wb') do |file|
-      file.write(file_content)
-    end
+
+    form_service = DevelopmentServices::FormService.new
+    form_service.upload_test(uploaded_file)
 
     respond_to do |format|
       format.html { redirect_to development_view_test_path, notice: "アップロードが完了しました！" }
