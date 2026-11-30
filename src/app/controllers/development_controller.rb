@@ -77,7 +77,7 @@ class DevelopmentController < ApplicationController
   def slide_editor_test_load
     store_service = SlideEditorServices::StoreService.new
 
-    sleep 1 # JS動作確認用
+    #sleep 1 # JS動作確認用
 
     render json: {content: store_service.load}
   end
@@ -90,7 +90,7 @@ class DevelopmentController < ApplicationController
 
     store_service.save(content)
 
-    sleep 1 # JS動作確認用
+    #sleep 1 # JS動作確認用
 
     render json: {status: true}
   end

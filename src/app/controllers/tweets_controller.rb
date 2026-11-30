@@ -17,7 +17,7 @@ class TweetsController < ApplicationController
     keyword = params[:keyword]
     @tweets = list_service.get_list page, keyword
 
-    sleep 1 # JS動作確認用
+    #sleep 1 # JS動作確認用
 
     render json: {
       tweets: @tweets.as_json(
@@ -35,7 +35,7 @@ class TweetsController < ApplicationController
     @tweet = UserTweet.new(tweet_params)
     @tweet.user = current_user
 
-    sleep 1 # JS動作確認用
+    #sleep 1 # JS動作確認用
 
     if @tweet.valid?
       # エラーがないとき

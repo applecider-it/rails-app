@@ -18,7 +18,7 @@ class Users::FilesController < ApplicationController
       format.json {
         files_json = json_service.to_list_json(view_context, @user_files)
 
-        sleep 1 # JS動作確認用
+        #sleep 1 # JS動作確認用
 
         render json: {
           user_files: files_json,
