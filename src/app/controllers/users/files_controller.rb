@@ -1,7 +1,9 @@
+# 画像管理コントローラー
 class Users::FilesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_user_file, only: [:show, :destroy]
 
+  # 一覧画面
   def index
     list_service = UserServices::FileServices::ListService.new
 
@@ -10,13 +12,16 @@ class Users::FilesController < ApplicationController
     @user_files = list_service.get_list(current_user, page)
   end
 
+  # 詳細画面
   def show
   end
 
+  # 新規作成画面
   def new
     @user_file = current_user.user_files.build
   end
 
+  # 新規作成処理
   def create
     edit_service = UserServices::FileServices::EditService.new
 
@@ -31,15 +36,18 @@ class Users::FilesController < ApplicationController
     end
   end
 
+  # 削除処理
   def destroy
     @user_file.destroy
     redirect_to users_files_path, notice: "ファイルを削除しました。", status: :see_other
   end
 
+  # カレントデータの取得
   private def set_user_file
     @user_file = current_user.user_files.find(params[:id])
   end
 
+  # 変更可能な項目だけを絞り込む
   private def user_file_params
     params.require(:user_file).permit(:title, :description, :file)
   end
