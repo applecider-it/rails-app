@@ -93,6 +93,11 @@ class DevelopmentController < ApplicationController
     @content = params.fetch(:content, initail_content)
   end
 
+  # スライドエディター動作確認
+  def slide_editor_test
+    render layout: 'blank'
+  end
+
   # スライドエディター動作確認 (Load)
   def slide_editor_test_load
     store_service = SlideEditorServices::StoreService.new
