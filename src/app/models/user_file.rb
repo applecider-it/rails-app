@@ -12,6 +12,12 @@ class UserFile < ApplicationRecord
   validates :file, presence: true
   validate :file_size_validation
 
+  # 画像だけに絞るスコープ
+  scope :images_only, -> {
+    joins(:file_blob)
+      .where("active_storage_blobs.content_type LIKE ?", "image/%")
+  }
+
   # ファイルサイズ確認
   private def file_size_validation
     if file.attached? && file.blob.byte_size > 10.megabytes

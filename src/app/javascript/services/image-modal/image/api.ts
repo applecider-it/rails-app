@@ -4,19 +4,24 @@ import { sendApi } from '@/services/api/http';
 export async function getImages(page: number) {
   console.log('getImages', { page });
 
-  const response = await sendApi('GET', '/users/files', { page });
+  const data = {
+    page,
+    images_only: 1,
+  };
 
-  const data = response.data;
+  const response = await sendApi('GET', '/users/files', data);
 
-  console.log('getImages result', data);
+  const result = response.data;
+
+  console.log('getImages result', result);
 
   const list = [];
-  for (const row of data.user_files) {
+  for (const row of result.user_files) {
     list.push(row.file_url);
   }
 
   return {
     list,
-    pageCount: data.pagination_meta.total_pages,
+    pageCount: result.pagination_meta.total_pages,
   };
 }

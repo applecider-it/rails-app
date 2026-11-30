@@ -9,8 +9,9 @@ class Users::FilesController < ApplicationController
     json_service = UserServices::FileServices::JsonService.new
 
     page = params[:page]
+    images_only = params[:images_only]
 
-    @user_files = list_service.get_list(current_user, page)
+    @user_files = list_service.get_list(current_user, page, images_only)
 
     respond_to do |format|
       format.html { render }
