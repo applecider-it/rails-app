@@ -88,7 +88,7 @@ const cssClass = {
           @click="emit('deleteSelectedElement')"
           class="w-full py-2 px-3 text-xs font-medium bg-red-50 hover:bg-red-100 text-red-600 rounded border border-red-200 transition-colors flex items-center justify-center gap-1"
         >
-          🗑️ この要素を削除
+          この要素を削除
         </button>
       </div>
 
