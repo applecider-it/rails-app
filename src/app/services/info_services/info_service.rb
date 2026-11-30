@@ -7,8 +7,8 @@ class InfoServices::InfoService
   end
 
   # お知らせを返す
-  def get_infos
-    @infos.map do |info|
+  def get_infos(page)
+    infos = @infos.map do |info|
       days = Rails.configuration.x.info_new_days
       info.merge(
         description: convert_description(info[:description]),
@@ -17,6 +17,10 @@ class InfoServices::InfoService
     end
     .select { |info| info.fetch(:visible, false) }  # 表示可能なものだけ絞り込む(未指定は非表示扱い)
     .sort_by { |info| info[:date] }.reverse  # 日付でソート
+
+    Kaminari.paginate_array(infos)
+      .page(page)
+      .per(1)
   end
 
   # 詳細を変換

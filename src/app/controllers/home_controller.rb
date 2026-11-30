@@ -8,7 +8,9 @@ class HomeController < ApplicationController
   def info
     info_service = InfoServices::InfoService.new
 
-    @infos = info_service.get_infos
+    page = params[:page]
+
+    @infos = info_service.get_infos(page)
   end
 
   # Pusherの認証
