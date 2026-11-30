@@ -2,4 +2,16 @@
 
 websocket動作確認用。
 
-websocketは、Pusher(soketi), ActionCable。
+## Pusher(soketi)
+
+websocketはメモリが肥大化するので、こちらが無難そう。
+
+ユーザー管理をPusherがしてくれる。
+
+## ActionCable。
+
+ユーザー管理が自前になるので、ユーザー管理が不要なシンプルな機能の場合のみが無難そう。
+
+メモリが肥大化するので負荷がかなり低い場合だけ。
+
+開発者向けページから遷移できます。
