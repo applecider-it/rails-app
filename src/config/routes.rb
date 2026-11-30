@@ -87,6 +87,10 @@ Rails.application.routes.draw do
           patch :restore
         end
       end
+
+      scope module: :users, path: "users/:user_id", as: :users do
+        resources :tweets, only: [:index]
+      end
     end
   end
 end

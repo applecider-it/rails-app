@@ -1,7 +1,6 @@
 # ユーザー管理コントローラー
 class Admin::UsersController < Admin::BaseController
   before_action :set_user, only: %i[ edit update destroy restore ]
-  before_action :edit_common, only: %i[ edit update ]
 
   # 一覧画面
   def index
@@ -84,14 +83,5 @@ class Admin::UsersController < Admin::BaseController
   # 変更可能な項目だけを絞り込む
   private def user_params
     params.expect(user: [ :name, :email, :password, :password_confirmation ])
-  end
-
-  # 更新画面の共通処理
-  private def edit_common
-    list_service = AdminServices::UserServices::ListService.new
-
-    tweets_page = params[:tweets_page]
-    
-    @tweets = list_service.get_tweets(@user, tweets_page)
   end
 end

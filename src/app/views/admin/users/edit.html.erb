@@ -3,6 +3,10 @@
 <div class="app-container-normal">
   <h2 class="app-h2">ユーザー更新</h2>
 
+  <div class="my-10">
+    <%= link_to "ツイート", admin_users_tweets_path(user_id: @user.id), class: "app-link-normal" %>
+  </div>
+
   <script type="module">
       window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
   </script>
@@ -16,17 +20,6 @@
     </div>
   <% end %>
 
-
-  <div class="mt-5">
-    <%= render "tweets" %>
-  </div>
-
-  <div class="mt-5">
-    <%= paginate @tweets, param_name: :tweets_page %>
-  </div>
-
-
-
   <div class="mt-5">
     <%= link_to "一覧", admin_users_path, class: "app-link-normal" %>
   </div>
@@ -35,7 +28,7 @@
       window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
   </script>
 
-  <div class="mt-10">
+  <div class="mt-20">
     <% if @user.discarded? %>
       <%= button_to "復元", restore_admin_user_path(@user), method: :patch,
         class: "app-btn-secondary",

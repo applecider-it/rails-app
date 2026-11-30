@@ -10,12 +10,4 @@ class AdminServices::UserServices::ListService
       .page(page)
       .per(10)
   end
-
-  # ユーザーのツイート一覧取得
-  def get_tweets(user, tweets_page)
-    user.user_tweets
-      .order(id: :desc)
-      .page(tweets_page)
-      .per(5)
-  end
 end

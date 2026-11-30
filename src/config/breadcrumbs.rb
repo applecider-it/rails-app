@@ -53,3 +53,9 @@ crumb :edit_admin_user do |user|
   link user.email, edit_admin_user_path(user)
   parent :admin_users
 end
+
+# ユーザーツイート一覧
+crumb :admin_users_tweets do |user|
+  link "ツイート一覧", admin_users_tweets_path(user)
+  parent :edit_admin_user, user
+end
