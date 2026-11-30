@@ -1,3 +1,36 @@
+# サイト側
+
+# アカウント設定
+crumb :users_home_index do
+  link "アカウント設定", users_home_index_path
+end
+
+# ユーザー編集
+crumb :edit_user_registration do
+  link "ユーザー編集", edit_user_registration_path
+  parent :users_home_index
+end
+
+# ファイル一覧
+crumb :users_files do
+  link "ファイル", users_files_path
+  parent :users_home_index
+end
+
+# ファイル新規作成
+crumb :new_users_file do
+  link "新規作成", new_users_file_path
+  parent :users_files
+end
+
+# ファイル編集
+crumb :edit_users_file do |user_file|
+  link user_file.title, edit_users_file_path(user_file)
+  parent :users_files
+end
+
+# 管理画面
+
 # 管理画面ホーム
 crumb :admin do
   link "ダッシュボード", admin_path

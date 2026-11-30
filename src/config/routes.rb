@@ -31,6 +31,8 @@ Rails.application.routes.draw do
   namespace :users do
     # ファイル管理
     resources :files, except: [:show]
+
+    get "home/index"
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

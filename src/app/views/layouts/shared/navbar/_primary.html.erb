@@ -18,12 +18,11 @@ link_style = "hover:text-indigo-500 text-gray-400"
       <%= link_to 'Chat(P)', pusher_chat_index_path, class: link_style %>
       <%= link_to 'Chat(A)', actioncable_chat_index_path, class: link_style %>
       <% if user_signed_in? %>
-          <%= link_to edit_user_registration_path,
+          <%= link_to users_home_index_path,
           title: current_user.name,
           class: link_style + " size-6" do %>
             <%= render 'shared/icon/account' %>
           <% end %>
-          <%= link_to 'File', users_files_path, class: link_style %>
         <%= button_to 'Logout',
           destroy_user_session_path,
           method: :delete,
