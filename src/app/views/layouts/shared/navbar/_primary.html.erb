@@ -17,8 +17,6 @@ link_style = "hover:text-indigo-500"
       <%= link_to 'Tweet(E)', erb_tweets_path, class: link_style %>
       <%= link_to 'Chat(P)', pusher_chat_index_path, class: link_style %>
       <%= link_to 'Chat(A)', actioncable_chat_index_path, class: link_style %>
-      <%= link_to 'お知らせ', info_path, class: link_style %>
-      <%= link_to 'ブログ', posts_path, class: link_style %>
       <% if user_signed_in? %>
           <%= link_to edit_user_registration_path,
           title: current_user.name,
