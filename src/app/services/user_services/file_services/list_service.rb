@@ -7,7 +7,7 @@ class UserServices::FileServices::ListService
     @user_files = user
       .user_files
       .includes([:file_attachment])
-      .order(created_at: :desc)
+      .order(id: :desc)
       .page(page)
       .per(3)
     

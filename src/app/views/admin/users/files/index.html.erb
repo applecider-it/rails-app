@@ -1,0 +1,13 @@
+<% breadcrumb :admin_users_files, @user %>
+
+<div class="app-container-normal">
+  <h2 class="app-h2">ユーザーファイル一覧</h2>
+
+  <div class="mt-5">
+    <%= render "list" %>
+  </div>
+
+  <div class="mt-5">
+    <%= paginate @user_files %>
+  </div>
+</div>

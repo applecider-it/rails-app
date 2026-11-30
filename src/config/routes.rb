@@ -90,6 +90,7 @@ Rails.application.routes.draw do
 
       scope module: :users, path: "users/:user_id", as: :users do
         resources :tweets, only: [:index]
+        resources :files, only: [:index]
       end
     end
   end
