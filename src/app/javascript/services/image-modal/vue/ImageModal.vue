@@ -18,35 +18,36 @@ const props = defineProps<Props>();
 
     <h3 class="font-bold my-2">一覧から選択</h3>
 
-    <div v-if="imageModal.loading.value" class="px-4 py-6">&nbsp;</div>
-    <div v-else>
-      <div>
-        {{ imageModal.page.value }} / {{ imageModal.pageCount.value }}
+    <div class="min-h-20">
+      <div v-if="!imageModal.loading.value">
+        <div>
+          {{ imageModal.page.value }} / {{ imageModal.pageCount.value }}
 
-        <span
-          v-if="imageModal.hasPrev()"
-          class="app-link-normal ml-4"
-          @click="imageModal.prev"
-        >
-          前のページ
-        </span>
+          <span
+            v-if="imageModal.hasPrev()"
+            class="app-link-normal ml-4"
+            @click="imageModal.prev"
+          >
+            前のページ
+          </span>
 
-        <span
-          v-if="imageModal.hasNext()"
-          class="app-link-normal ml-4"
-          @click="imageModal.next"
-        >
-          次のページ
-        </span>
-      </div>
-      <div class="flex flex-wrap gap-1 items-center mt-2">
-        <img
-          v-for="(src, index) in imageModal.images.value"
-          :key="index"
-          :src="src"
-          class="w-10 object-cover"
-          @click="imageModal.onSelectImage(src)"
-        />
+          <span
+            v-if="imageModal.hasNext()"
+            class="app-link-normal ml-4"
+            @click="imageModal.next"
+          >
+            次のページ
+          </span>
+        </div>
+        <div class="flex flex-wrap gap-1 items-center mt-2">
+          <img
+            v-for="(src, index) in imageModal.images.value"
+            :key="index"
+            :src="src"
+            class="w-10 object-cover"
+            @click="imageModal.onSelectImage(src)"
+          />
+        </div>
       </div>
     </div>
 
