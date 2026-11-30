@@ -7,13 +7,14 @@
 #
 # visibleがtrueのだけ表示される
 # 日付でソートされる
+# 日付が新しいとnewアイコンがつく
 ##################################################
 - title: "新作が入荷しました!!"
   description: |
     新作が入荷しました。
-    <img src="{{asset:campaign/2026-03-13/Block.png}}" alt="新作" class="w-[123px]">
+    <img src="{{asset:campaign/2026-03-13/Block.png}}" alt="新作" class="w-[123.4px]">
     ぜひご覧ください。
-  date: 2026-10-22
+  date: 2026-11-30
   visible: true
 
 - title: "サマーセール開催中"
