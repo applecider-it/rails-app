@@ -32,11 +32,6 @@ app/
     admin/ <- 管理画面
       admin_users/ <- devise関連
     users/ <- devise関連
-    erb_tweets_controller.rb
-    js_tweets_controller.rb
-      <-
-        user_tweets_controller.rbにしないで、Tweetというドメインを表すようにしている。
-        実装例のため、ERB, JSの２パターン実装している。
   javascript/
     entrypoints/ <- vite_railsのエントリーポイント
       フォルダを分けて管理ができなさそうなので、「___」を区切りに使っている。
@@ -91,7 +86,7 @@ Railsのオートロードは、危なっかしいので、事故を減らすた
 
 ## Railswayじゃない部分
 
-- モデルはDB構成に連動させるべきですが、コントローラーはドメインの区切りに合わせるべきなので、user_tweets_controller.rbにしないで、tweets_controller.rbにして、UserTweetモデルとの連動を断っています。
+- モデルはDB構成に連動させるべきですが、コントローラーはドメインの区切りに合わせるべきなので、user_tweets_controller.rbにしないで、js_tweets_controller.rbなどにして、UserTweetモデルとの連動を断っています。
 
 - ビジネスロジックは、コントローラーやモデルやconcernに書かないで、サービスクラスにまとめています。
 
