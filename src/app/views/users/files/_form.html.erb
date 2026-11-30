@@ -1,0 +1,20 @@
+<%= render "shared/message/error_messages", resource: user_file %>
+
+<div class="my-3">
+  <%= form.label :title, "タイトル（空欄の場合はファイル名になります）", class: "app-form-label" %>
+  <%= form.text_field :title, class: "app-form-input" %>
+  <%= app_field_error(form, :title) %>
+</div>
+
+<div class="my-3">
+  <%= form.label :description, "メモ・説明", class: "app-form-label" %>
+  <%= form.text_area :description, class: "app-form-input" %>
+  <%= app_field_error(form, :description) %>
+</div>
+
+<div class="my-3">
+  <%= form.label :file, "ファイル選択", class: "app-form-label" %>
+  <%= form.file_field :file, class: "app-form-input w-auto" %>
+  <%= app_field_error(form, :file) %>
+</div>
+

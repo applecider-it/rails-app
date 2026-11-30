@@ -3,7 +3,11 @@ class Users::FilesController < ApplicationController
   before_action :set_user_file, only: [:show, :destroy]
 
   def index
-    @user_files = current_user.user_files.includes([:file_attachment]).order(created_at: :desc)
+    list_service = UserServices::FileServices::ListService.new
+
+    page = params[:page]
+
+    @user_files = list_service.get_list(current_user, page)
   end
 
   def show
@@ -14,12 +18,11 @@ class Users::FilesController < ApplicationController
   end
 
   def create
+    edit_service = UserServices::FileServices::EditService.new
+
     @user_file = current_user.user_files.build(user_file_params)
 
-    # タイトル未入力時はアップロードされたファイル名を自動設定
-    if @user_file.title.blank? && @user_file.file.attached?
-      @user_file.title = @user_file.file.filename.to_s
-    end
+    edit_service.update_user_file_attribute(@user_file)
 
     if @user_file.save
       redirect_to users_files_path, notice: "ファイルをアップロードしました。"

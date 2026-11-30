@@ -1,29 +1,11 @@
 <div class="app-container-normal">
   <h2 class="app-h2">ファイルアップロード</h2>
 
-  <%= form_with url: users_files_path, model: @user_file, local: true do |f| %>
-    <%= render "shared/message/error_messages", resource: @user_file %>
-
-    <div class="my-3">
-      <%= f.label :title, "タイトル（空欄の場合はファイル名になります）", class: "app-form-label" %>
-      <%= f.text_field :title, class: "app-form-input" %>
-      <%= app_field_error(f, :title) %>
-    </div>
-
-    <div class="my-3">
-      <%= f.label :description, "メモ・説明", class: "app-form-label" %>
-      <%= f.text_area :description, class: "app-form-input" %>
-      <%= app_field_error(f, :description) %>
-    </div>
-
-    <div class="my-3">
-      <%= f.label :file, "ファイル選択", class: "app-form-label" %>
-      <%= f.file_field :file, class: "app-form-input w-auto" %>
-      <%= app_field_error(f, :file) %>
-    </div>
+  <%= form_with url: users_files_path, model: @user_file, local: true do |form| %>
+    <%= render "form", form: form, user_file: @user_file %>
 
     <div class="my-2">
-      <%= f.submit "アップロード", class: "app-btn-primary" %>
+      <%= form.submit "アップロード", class: "app-btn-primary" %>
     </div>
   <% end %>
 </div>

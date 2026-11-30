@@ -5,37 +5,9 @@
     <%= link_to "新規アップロード", new_users_file_path, class: "app-btn-primary" %>
   </div>
 
-  <div class="app-table-container">
-    <table class="app-table-normal">
-      <thead>
-        <tr>
-          <th>タイトル</th>
-          <th>ファイル名</th>
-          <th>サイズ</th>
-          <th>アップロード日時</th>
-          <th colspan="2">操作</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @user_files.each do |user_file| %>
-          <tr>
-            <td><%= link_to user_file.title, users_file_path(user_file), class: "app-link-normal" %></td>
-            <td><%= user_file.file.filename if user_file.file.attached? %></td>
-            <td><%= number_to_human_size(user_file.file.byte_size) if user_file.file.attached? %></td>
-            <td><%= l(user_file.created_at, format: :long) %></td>
-            <td>
-              <% if user_file.file.attached? %>
-                <%# ダウンロードリンク %>
-                <%= link_to "ダウンロード", rails_blob_path(user_file.file, disposition: "attachment"), class: "app-btn-secondary" %>
-              <% end %>
-            </td>
-            <td>
-              <%= button_to "削除", users_file_path(user_file), method: :delete,
-                onclick: "return confirm('本当に削除しますか？');", class: "app-btn-danger" %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+  <%= render "list" %>
+
+  <div class="mt-5">
+    <%= paginate @user_files %>
   </div>
 </div>
