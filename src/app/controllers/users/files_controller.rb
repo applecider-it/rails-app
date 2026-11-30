@@ -1,9 +1,9 @@
-class UserFilesController < ApplicationController
+class Users::FilesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_user_file, only: [:show, :destroy]
 
   def index
-    @user_files = current_user.user_files.order(created_at: :desc)
+    @user_files = current_user.user_files.includes([:file_attachment]).order(created_at: :desc)
   end
 
   def show
@@ -22,7 +22,7 @@ class UserFilesController < ApplicationController
     end
 
     if @user_file.save
-      redirect_to user_files_path, notice: "ファイルをアップロードしました。"
+      redirect_to users_files_path, notice: "ファイルをアップロードしました。"
     else
       render :new, status: :unprocessable_entity
     end
@@ -30,7 +30,7 @@ class UserFilesController < ApplicationController
 
   def destroy
     @user_file.destroy
-    redirect_to user_files_path, notice: "ファイルを削除しました。", status: :see_other
+    redirect_to users_files_path, notice: "ファイルを削除しました。", status: :see_other
   end
 
   private def set_user_file

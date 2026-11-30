@@ -28,8 +28,10 @@ Rails.application.routes.draw do
     #omniauth_callbacks: "users/omniauth_callbacks"
   }
 
-  # ファイル管理
-  resources :user_files, only: [:index, :new, :create, :show, :destroy]
+  namespace :users do
+    # ファイル管理
+    resources :files, only: [:index, :new, :create, :show, :destroy]
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -54,6 +54,7 @@ ja:
     models:
       user: "ユーザー"
       user_tweet: "ツイート"
+      user_file: "ファイル"
       admin_user: "管理者"
     attributes:
       user:
@@ -64,6 +65,9 @@ ja:
         password_confirmation: "パスワードの確認"
       user_tweet:
         content: "投稿内容"
+      user_file:
+        title: "タイトル"
+        file: "ファイル"
       admin_user:
         name: "管理者名"
         email: "管理者メールアドレス"
