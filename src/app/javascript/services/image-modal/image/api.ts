@@ -8,11 +8,10 @@ export async function getImages(page: number) {
 
   const data =response.data;
 
-  console.log(data);
+  console.log('getImages result', data);
 
   const list = [];
   for (const row of data.user_files) {
-    console.log(row.file_url)
     list.push(row.file_url)
   }
 
