@@ -6,13 +6,13 @@ export async function getImages(page: number) {
 
   const response = await sendApi('GET', '/users/files', { page });
 
-  const data =response.data;
+  const data = response.data;
 
   console.log('getImages result', data);
 
   const list = [];
   for (const row of data.user_files) {
-    list.push(row.file_url)
+    list.push(row.file_url);
   }
 
   return {
