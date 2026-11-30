@@ -14,11 +14,11 @@ class JsTweetsController < ApplicationController
   def list
     list_service = TweetServices::ListService.new
 
-    #sleep 3 # JS動作確認用
-
     page = params[:page]
     keyword = params[:keyword]
     @tweets = list_service.get_list page, keyword
+
+    sleep 1 # JS動作確認用
 
     render json: {
       tweets: @tweets.as_json(
