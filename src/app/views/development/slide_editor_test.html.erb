@@ -2,7 +2,5 @@
 
 <div id="slide-editor" data-all="<%= {
 }.to_json %>">
-  <%= render 'shared/message/loading' %>
-  <%# 何も出力がないdivがあると、ページ遷移が遅くなる謎の現象が起きたため &nbsp;を追加している %>
-  &nbsp;
+  <%= render 'shared/message/loading_blank' %>
 </div>
