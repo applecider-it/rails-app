@@ -6,7 +6,8 @@
 # /documents/models/admin_user.md
 class AdminUser < ApplicationRecord
   devise :database_authenticatable, 
-         :validatable, :timeoutable, :lockable
+         :validatable,
+         :timeoutable, :lockable, :trackable
 
   # 失敗できるログイン回数
   # 
