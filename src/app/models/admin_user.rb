@@ -25,8 +25,12 @@ class AdminUser < ApplicationRecord
   # 
   # Devise が内部で使ってるメソッド
   def timeout_in
-    30.minutes
-    #1.second  # 動作確認用
+    if Rails.env.development?
+      1.week
+      #1.second  # 動作確認用
+    else
+      30.minutes
+    end
   end
 
   # アンロック方法
