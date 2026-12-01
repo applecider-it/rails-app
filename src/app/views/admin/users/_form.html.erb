@@ -1,6 +1,6 @@
 <%= render "shared/message/error_messages", resource: user %>
 
-<div class="my-3">
+<div>
   <%= form.label :name, class: "app-form-label" %>
   <%= form.text_field :name, autofocus: true, autocomplete: "name", class: "app-form-input" %>
   <%= app_field_error(form, :name) %>

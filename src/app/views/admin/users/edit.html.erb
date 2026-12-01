@@ -3,9 +3,9 @@
 <div class="app-container-normal">
   <h2 class="app-h2">ユーザー更新</h2>
 
-  <div class="my-10 flex flex-wrap gap-3">
-    <%= link_to "ツイート", admin_users_tweets_path(user_id: @user.id), class: "app-link-normal" %>
-    <%= link_to "ファイル", admin_users_files_path(user_id: @user.id), class: "app-link-normal" %>
+  <div class="mb-6 flex flex-wrap gap-3">
+    <%= link_to "ツイート一覧", admin_users_tweets_path(user_id: @user.id), class: "app-btn-white" %>
+    <%= link_to "ファイル一覧", admin_users_files_path(user_id: @user.id), class: "app-btn-white" %>
   </div>
 
   <script type="module">
@@ -14,7 +14,7 @@
   <%= form_with(model: @user, url: admin_user_path(@user), scope: :user, id: "edit-form") do |form| %>
     <%= render "form", form: form, user: @user %>
 
-    <div class="my-2">
+    <div class="my-7">
       <%= form.submit "確定", class: "app-btn-primary w-40" %>
     </div>
 
@@ -22,10 +22,6 @@
       <%= render "info", form: form, user: @user %>
     </div>
   <% end %>
-
-  <div class="mt-5">
-    <%= link_to "一覧", admin_users_path, class: "app-link-normal" %>
-  </div>
 
   <script type="module">
       window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});

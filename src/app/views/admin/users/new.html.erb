@@ -6,14 +6,8 @@
   <%= form_with(model: @user, url: admin_users_path, scope: :user) do |form| %>
     <%= render "form", form: form, user: @user %>
 
-    <div class="my-2">
+    <div class="my-7">
       <%= form.submit "確定", class: "app-btn-primary w-40", name: "confirm" %>
     </div>
   <% end %>
-
-  <br>
-
-  <div>
-    <%= link_to "一覧", admin_users_path, class: "app-link-normal" %>
-  </div>
 </div>

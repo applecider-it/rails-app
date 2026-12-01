@@ -1,35 +1,38 @@
-<div class="flex flex-wrap gap-5">
-  <div>
+<%
+  block_class = "border px-3 py-2"
+%>
+<div class="flex flex-wrap gap-3">
+  <div class="<%= block_class %>">
     <%= form.label :created_at, class: "app-form-label" %>
     <%= user.created_at.strftime("%Y-%m-%d %H:%M") %>
   </div>
 
-  <div>
+  <div class="<%= block_class %>">
     <%= form.label :discarded_at, class: "app-form-label" %>
     <%= user.discarded_at ? user.discarded_at.strftime("%Y-%m-%d %H:%M") : 'none' %>
   </div>
 
-  <div>
+  <div class="<%= block_class %>">
     <%= form.label :sign_in_count, class: "app-form-label" %>
     <%= user.sign_in_count %>
   </div>
 
-  <div>
+  <div class="<%= block_class %>">
     <%= form.label :current_sign_in_at, class: "app-form-label" %>
     <%= user.current_sign_in_at %>
   </div>
 
-  <div>
+  <div class="<%= block_class %>">
     <%= form.label :last_sign_in_at, class: "app-form-label" %>
     <%= user.last_sign_in_at %>
   </div>
 
-  <div>
+  <div class="<%= block_class %>">
     <%= form.label :current_sign_in_ip, class: "app-form-label" %>
     <%= user.current_sign_in_ip %>
   </div>
 
-  <div>
+  <div class="<%= block_class %>">
     <%= form.label :last_sign_in_ip, class: "app-form-label" %>
     <%= user.last_sign_in_ip %>
   </div>
