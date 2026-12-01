@@ -2,8 +2,8 @@
 
 require 'redis'
 
-# チャットのActionCable管理
-class ChatServices::ActioncableService
+# 開発者向けページのActionCable管理
+class DevelopmentServices::ActioncableService
   # ブロードキャスト
   def broadcast(room, message, user)
     channel_id = "chat_channel.#{room}"

@@ -3,18 +3,8 @@
 <div class="app-container-normal">
   <h2 class="app-h2">
     Chat AC
-    ( room: <%= @rooms[@room.to_sym] %> )
+    ( room: <%= @room %> )
   </h2>
-
-  <div class="space-x-2 my-5">
-    <% @rooms.each do |key, value| %>
-      <% if @room.to_sym == key %>
-        <span><%= value %></span>
-      <% else %>
-        <%= link_to value, development_ac_test_path({room: key}), class: "app-link-normal" %>
-      <% end %>
-    <% end %>
-  </div>
 
   <div id="chat-root"
     data-all="<%= {

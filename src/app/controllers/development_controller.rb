@@ -154,20 +154,13 @@ class DevelopmentController < ApplicationController
 
   # ActionCableテスト
   def ac_test
-    room_service = ChatServices::RoomService.new
-
-    room = params[:room]
-
-    ret = room_service.get_room_info(room)
-    
-    @rooms = ret[:rooms]
-    @room = ret[:room]
+    @room = "testroom"
   end
 
   # ActionCableテストの送信
   def ac_test_store
-    actioncable_service = ChatServices::ActioncableService.new
-    form = ChatForm.new
+    actioncable_service = DevelopmentServices::ActioncableService.new
+    form = AcTestForm.new
 
     form.assign_attributes({
       message: params[:message],
