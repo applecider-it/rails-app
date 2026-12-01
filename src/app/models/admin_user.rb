@@ -9,6 +9,11 @@ class AdminUser < ApplicationRecord
          :validatable,
          :timeoutable, :lockable, :trackable
 
+  # JSONで出力可能な項目
+  def self.public_json_attributes
+    %i[id email]
+  end
+
   # 失敗できるログイン回数
   # 
   # Devise が内部で使ってるメソッド
@@ -29,10 +34,5 @@ class AdminUser < ApplicationRecord
   # Devise が内部で使ってるメソッド
   def self.unlock_strategy
     :none
-  end
-
-  # JSONで出力可能な項目
-  def self.public_json_attributes
-    %i[id email]
   end
 end
