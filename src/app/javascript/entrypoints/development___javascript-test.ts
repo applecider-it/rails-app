@@ -1,1 +1,1 @@
-import '@/services/development/setup-javascript-test';
+import '@/services/development/javascript-test/setup-javascript-test';
