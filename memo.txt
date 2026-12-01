@@ -39,6 +39,9 @@ admin@example.com / adminadmin
 
 bin/rails db:seed
 
+アンロック
+
+bin/rails runner 'AdminUser.find(1).unlock_access!'
 
 -----------------------------------
 

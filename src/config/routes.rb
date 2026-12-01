@@ -76,7 +76,7 @@ Rails.application.routes.draw do
 
   # 管理画面
   scope "/admin_secret" do
-    devise_for :admin_users, controllers: {
+    devise_for :admin_users, skip: [:unlocks], controllers: {
       sessions: 'admin/admin_users/sessions',
     }
 

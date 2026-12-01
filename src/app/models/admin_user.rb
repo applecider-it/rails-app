@@ -5,10 +5,30 @@
 # ドキュメント
 # /documents/models/admin_user.md
 class AdminUser < ApplicationRecord
-  # Include default devise modules. Others available are:
-  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, 
-         :rememberable, :validatable
+         :validatable, :timeoutable, :lockable
+
+  # 失敗できるログイン回数
+  # 
+  # Devise が内部で使ってるメソッド
+  def self.maximum_attempts
+    3
+  end
+
+  # タイムアウトまでの時間
+  # 
+  # Devise が内部で使ってるメソッド
+  def timeout_in
+    30.minutes
+    #1.second  # 動作確認用
+  end
+
+  # アンロック方法
+  # 
+  # Devise が内部で使ってるメソッド
+  def self.unlock_strategy
+    :none
+  end
 
   # JSONで出力可能な項目
   def self.public_json_attributes
