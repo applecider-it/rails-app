@@ -9,24 +9,29 @@
 # 日付でソートされる
 # 日付が新しいとnewバッジがつく
 ##################################################
-- title: "新作が入荷しました!!"
+- title: "画像とTailwindの例"
   description: |
-    新作が入荷しました。
-    <img src="{{asset:campaign/2026-03-13/Block.png}}" alt="新作" class="w-[123.4px]">
-    ぜひご覧ください。
+    テキストテキストテキスト
+    <img src="{{asset:campaign/2026-03-13/Block.png}}" alt="テキスト" class="w-[123.4px]">
+    テキストテキストテキスト
   date: 2026-11-30
   visible: true
 
-- title: "サマーセール開催中"
-  description: "期間限定で人気商品が最大30%OFF。数量限定の商品もございますので、お早めにご利用ください。"
+- title: "visibleが指定されていない場合は非表示"
+  description: "テキストテキストテキストテキストテキストテキストテキストテキストテキスト"
   date: 2026-01-13
 
-- title: "配送遅延のお知らせ"
-  description: "現在ご注文が集中しているため、一部地域で配送に遅れが発生する場合がございます。ご理解のほどよろしくお願いいたします。"
+- title: "日付でソートされる例"
+  description: "テキストテキストテキストテキスト"
+  date: 2026-09-13
+  visible: true
+
+- title: "visible: falseは非表示"
+  description: "テキストテキスト"
   date: 2026-05-13
   visible: false
 
-- title: "新商品入荷のお知らせ"
-  description: "<span style='color: red; font-weight: bold;'>人気ブランド</span>の新作アイテムが入荷しました。ぜひ商品ページより最新ラインナップをご覧ください。"
-  date: 2026-04-13
+- title: "styleを直接指定した例"
+  description: "<span style='color: red; font-weight: bold;'>スタイルを指定しているテキスト</span>テキストテキストテキストテキストテキスト"
+  date: 2026-10-13
   visible: true

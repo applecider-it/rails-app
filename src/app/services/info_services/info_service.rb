@@ -20,7 +20,7 @@ class InfoServices::InfoService
 
     Kaminari.paginate_array(infos)
       .page(page)
-      .per(1)
+      .per(2)
   end
 
   # 詳細を変換
