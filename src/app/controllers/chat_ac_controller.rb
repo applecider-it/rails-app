@@ -1,3 +1,7 @@
+# チャットコントローラー (ActionCable)
+# 
+# ドキュメント
+# /documents/features/chat.md
 class ChatAcController < ApplicationController
   before_action :authenticate_user!
 

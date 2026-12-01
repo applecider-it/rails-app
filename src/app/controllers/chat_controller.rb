@@ -1,3 +1,7 @@
+# チャットコントローラー (Pusher)
+# 
+# ドキュメント
+# /documents/features/chat.md
 class ChatController < ApplicationController
   before_action :authenticate_user!
 

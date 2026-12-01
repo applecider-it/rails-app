@@ -1,5 +1,6 @@
+# アプリケーション共通のコントローラー
 class ApplicationController < ActionController::Base
-  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
+  # WebP画像、Webプッシュ、バッジ、インポートマップ、CSSネスティング、およびCSS `:has` に対応した、モダンブラウザのみを許可する。
   allow_browser versions: :modern
 
   # deviseのログイン後のパスを変更

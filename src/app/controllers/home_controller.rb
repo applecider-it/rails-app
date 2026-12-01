@@ -1,3 +1,6 @@
+# ホームコントローラー
+# 
+# 細かい機能をいろいろ配置している
 class HomeController < ApplicationController
   before_action :authenticate_user!, only: [:pusher_auth]
 

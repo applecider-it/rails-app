@@ -1,4 +1,6 @@
 # ブログ管理
+# 
+# ヘッドレスCMS
 class PostsController < ApplicationController
   # ブログ一覧
   def index
