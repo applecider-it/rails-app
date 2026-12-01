@@ -25,7 +25,7 @@ Rails.application.routes.draw do
     passwords: 'users/passwords',
     confirmations: 'users/confirmations',
     unlocks: 'users/unlocks',
-    #omniauth_callbacks: "users/omniauth_callbacks"
+    omniauth_callbacks: "users/omniauth_callbacks"
   }
 
   namespace :users do

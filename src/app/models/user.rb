@@ -11,7 +11,8 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
-         :confirmable, :lockable, :trackable
+         :confirmable, :lockable, :trackable,
+         :omniauthable, omniauth_providers: [:google_oauth2]
 
   has_many :user_tweets
   has_many :user_files

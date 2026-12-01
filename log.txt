@@ -333,3 +333,7 @@ bin/rails db:migrate
 bin/rails db:rollback STEP=7
 
 bin/rails db:migrate
+
+bin/rails generate migration AddOmniauthToUsers provider:string uid:string
+
+bin/rails db:migrate
