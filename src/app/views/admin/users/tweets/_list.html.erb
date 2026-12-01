@@ -4,15 +4,15 @@
       <tr>
         <th>ID</th>
         <th><%= UserTweet.human_attribute_name(:content) %></th>
-        <th>作成日時</th>
-        <th>削除日時</th>
+        <th><%= UserTweet.human_attribute_name(:created_at) %></th>
+        <th class="whitespace-nowrap"><%= UserTweet.human_attribute_name(:discarded_at) %></th>
       </tr>
     </thead>
     <tbody>
       <% @tweets.each do |tweet| %>
       <tr class="<% if tweet.discarded? %>bg-gray-300<% end %>">
         <td><%= tweet.id %></td>
-        <td><%= tweet.content %></td>
+        <td><div class="whitespace-pre-line wrap-break-word"><%= tweet.content %></div></td>
         <td><%= l(tweet.created_at, format: :long) %></td>
         <td><%= tweet.discarded_at ? l(tweet.discarded_at, format: :long) : '' %></td>
       </tr>
