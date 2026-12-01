@@ -341,3 +341,7 @@ bin/rails db:migrate
 
 https://console.cloud.google.com/
 
+-----------------------------------
+
+npm install -D vite-plugin-full-reload
+
