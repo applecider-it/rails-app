@@ -1,0 +1,13 @@
+<div class="app-container-normal">
+  <h2 class="app-h2">Formテスト</h2>
+
+  <div class="space-y-7">
+    <%= form_with model: @form, url: development_form_test_post_path, scope: :form do |form| %>
+      <%= render "form", form: form %>
+        
+      <div class="mt-5">
+        <%= form.submit "確認", class: "app-btn-primary w-40", name: "confirm" %>
+      </div>
+    <% end %>
+  </div>
+</div>

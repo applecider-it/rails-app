@@ -4,7 +4,7 @@
 class DevelopmentServices::FormService
   # テスト用フォームデータ
   def form_data
-    form = ViewTestForm.new
+    form = TestForm.new
     form.list_val = 2
     form.radio_val = "val1"
     form.datetime_val = "2026-02-15T14:30"
