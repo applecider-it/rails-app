@@ -15,9 +15,6 @@ Rails.application.routes.draw do
     get :list, on: :collection
   end
 
-  # ツイート (ERB)
-  resources :erb_tweets, only: [:index, :new, :create]
-
   # ユーザー関連
   devise_for :users, controllers: {
     sessions: 'users/sessions',
