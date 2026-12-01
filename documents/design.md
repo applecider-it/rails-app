@@ -4,7 +4,7 @@
 
 - RailsのハイブリッドMPAでアプリケーションを管理。
 
-- websocketはPusher(soketi)とActionCable。
+- websocketはPusher(soketi)。
 
   - soketiは、`tools`のサーバーを起動する必要がある。
 

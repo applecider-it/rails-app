@@ -2,9 +2,7 @@
 # Railsアプリケーション
 
 - [設計](./design.md)
-- websocket
-  - [Pusher](./websocket-pusher.md)
-  - [ActionCable](./websocket-ac.md)
+- [Pusher(soketi)](./websocket.md)
 
 ## 実装内容
 
@@ -37,6 +35,7 @@
   - お知らせ管理
   - PWAのトップ画面
   - 確認画面の実装例
+  - ActionCableの実装例
 - 部品
   - JS
     - ドラッグアンドドロップによるファイル指定
