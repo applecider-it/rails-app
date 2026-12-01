@@ -15,7 +15,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const blockStyle = 'border-gray-400 border-2 p-4 rounded-lg';
+const blockStyle = 'border-gray-600 border p-6 rounded-3xl shadow-lg';
 </script>
 
 <template>
