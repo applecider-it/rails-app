@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import 'leaflet/dist/leaflet.css';
 
-import Icon from './map-area/Icon.vue';
+import Spinner from './icons/Spinner.vue';
+import Target from './icons/Target.vue';
 
 import { useMap } from '../vue-hook/useMap';
 
@@ -18,7 +19,10 @@ const { moveToCurrentLocation, isLocating, mapContainer } = useMap();
         :disabled="isLocating"
         class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm transition duration-200 disabled:opacity-50 cursor-pointer"
       >
-        <Icon :isLocating="isLocating" />
+        <span class="h-4 w-4">
+          <Spinner v-if="isLocating" />
+          <Target v-else />
+        </span>
         <span>{{ isLocating ? '取得中...' : '現在地へ移動' }}</span>
       </button>
     </div>
