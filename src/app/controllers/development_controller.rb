@@ -1,6 +1,6 @@
 # 開発者向けページ
 class DevelopmentController < ApplicationController
-  before_action :authenticate_user!, only: [:ruby_test, :mail_test]
+  before_action :authenticate_user!, only: [:ruby_test, :mail_test, :ac_test]
 
   def index
   end
@@ -150,5 +150,35 @@ class DevelopmentController < ApplicationController
   def mail_test
     SampleMailer.sample_mail(current_user).deliver_later
     render :complate
+  end
+
+  # ActionCableテスト
+  def ac_test
+    room_service = ChatServices::RoomService.new
+
+    room = params[:room]
+
+    ret = room_service.get_room_info(room)
+    
+    @rooms = ret[:rooms]
+    @room = ret[:room]
+  end
+
+  # ActionCableテストの送信
+  def ac_test_store
+    actioncable_service = ChatServices::ActioncableService.new
+    form = ChatForm.new
+
+    form.assign_attributes({
+      message: params[:message],
+    })
+
+    if form.valid?
+      actioncable_service.broadcast(params[:room], form.message, current_user)
+
+      render json: { status: 'OK' }
+    else
+      render json: {errors: form.errors}, status: :unprocessable_entity
+    end
   end
 end

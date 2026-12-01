@@ -6,10 +6,6 @@ Rails.application.routes.draw do
   get "chat/index"
   post "chat/store"
 
-  # チャット (ActionCable)
-  get "chat_ac/index"
-  post "chat_ac/store"
-
   # ツイート (JS)
   resources :tweets, only: [:index, :create] do
     get :list, on: :collection
@@ -71,6 +67,8 @@ Rails.application.routes.draw do
   get "development/router_test"
   post "development/upload_test"
   get "development/mail_test"
+  get "development/ac_test"
+  post "development/ac_test_store"
 
   # 管理画面
   scope "/admin_secret" do

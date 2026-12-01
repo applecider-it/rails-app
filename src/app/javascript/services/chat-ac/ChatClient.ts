@@ -74,7 +74,7 @@ export default class ChatClient {
     const data: any = { message, room: this.room };
     console.log(data);
 
-    const url = '/chat_ac/store';
+    const url = '/development/ac_test_store';
 
     const response = await sendApi('POST', url, data);
 
