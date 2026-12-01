@@ -1,7 +1,7 @@
 <% breadcrumb :edit_users_file, @user_file %>
 
 <div class="app-container-normal">
-  <h2 class="app-h2"><%= @user_file.title %></h2>
+  <h2 class="app-h2 truncate"><%= @user_file.title %></h2>
 
   <% if @user_file.file.attached? %>
     <div class="mb-5">
