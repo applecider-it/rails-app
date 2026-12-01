@@ -12,11 +12,11 @@
   <% end %>
 
   <%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
-    <div><%= link_to "Didn't receive confirmation instructions?", new_confirmation_path(resource_name), class: "app-link-normal" %></div>
+    <div><%= link_to "確認手順の案内が届いていませんか？", new_confirmation_path(resource_name), class: "app-link-normal" %></div>
   <% end %>
 
   <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
-    <div><%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name), class: "app-link-normal" %></div>
+    <div><%= link_to "ロック解除の手順が届いていませんか？", new_unlock_path(resource_name), class: "app-link-normal" %></div>
   <% end %>
 
   <%- if devise_mapping.omniauthable? %>

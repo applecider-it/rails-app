@@ -1,10 +1,36 @@
-<div class="my-3">
-  <%= form.label :created_at, class: "app-form-label" %>
-  <%= user.created_at.strftime("%Y-%m-%d %H:%M") %>
-</div>
+<div class="flex flex-wrap gap-5">
+  <div>
+    <%= form.label :created_at, class: "app-form-label" %>
+    <%= user.created_at.strftime("%Y-%m-%d %H:%M") %>
+  </div>
 
-<div class="my-3">
-  <%= form.label :discarded_at, class: "app-form-label" %>
-  <%= user.discarded_at ? user.discarded_at.strftime("%Y-%m-%d %H:%M") : 'none' %>
-</div>
+  <div>
+    <%= form.label :discarded_at, class: "app-form-label" %>
+    <%= user.discarded_at ? user.discarded_at.strftime("%Y-%m-%d %H:%M") : 'none' %>
+  </div>
 
+  <div>
+    <%= form.label :sign_in_count, class: "app-form-label" %>
+    <%= user.sign_in_count %>
+  </div>
+
+  <div>
+    <%= form.label :current_sign_in_at, class: "app-form-label" %>
+    <%= user.current_sign_in_at %>
+  </div>
+
+  <div>
+    <%= form.label :last_sign_in_at, class: "app-form-label" %>
+    <%= user.last_sign_in_at %>
+  </div>
+
+  <div>
+    <%= form.label :current_sign_in_ip, class: "app-form-label" %>
+    <%= user.current_sign_in_ip %>
+  </div>
+
+  <div>
+    <%= form.label :last_sign_in_ip, class: "app-form-label" %>
+    <%= user.last_sign_in_ip %>
+  </div>
+</div>

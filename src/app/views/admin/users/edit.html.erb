@@ -14,10 +14,12 @@
   <%= form_with(model: @user, url: admin_user_path(@user), scope: :user, id: "edit-form") do |form| %>
     <%= render "form", form: form, user: @user %>
 
-    <%= render "info", form: form, user: @user %>
-
     <div class="my-2">
       <%= form.submit "確定", class: "app-btn-primary w-40" %>
+    </div>
+
+    <div class="my-4">
+      <%= render "info", form: form, user: @user %>
     </div>
   <% end %>
 
