@@ -71,11 +71,11 @@ onMounted(() => {
           :key="tweetContainer.tweet.id"
           class="border rounded-sm p-4"
         >
-          <p class="text-gray-800">
+          <p class="text-gray-800 whitespace-pre-line">
             {{ tweetContainer.tweet.content }}
           </p>
 
-          <p class="text-gray-500 text-sm">
+          <p class="text-gray-500 text-sm mt-4 text-right">
             by {{ tweetContainer.tweet.user.name }} -
             {{ new Date(tweetContainer.tweet.created_at).toLocaleString() }}
           </p>

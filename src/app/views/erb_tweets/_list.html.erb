@@ -1,15 +1,15 @@
 <% @tweets.each do |tweet| %>
   <div class="mb-5">
     <div id="<%= dom_id tweet %>" class="bg-white shadow-xs rounded-xl p-4 mb-4 border-2 border-gray-200">
-      <p class="text-sm text-gray-500">
+      <div class="text-sm text-gray-500">
         <strong class="font-semibold text-gray-700">User:</strong>
         <%= tweet.user.name %>
-      </p>
+      </div>
 
-      <p class="mt-2 text-gray-700">
+      <div class="mt-2 text-gray-700">
         <strong class="font-semibold">Content:</strong>
-        <%= tweet.content %>
-      </p>
+        <div class="whitespace-pre-line"><%= tweet.content %></div>
+      </div>
     </div>
   </div>
 <% end %>

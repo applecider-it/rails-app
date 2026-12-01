@@ -9,7 +9,7 @@ class UserTweet < ApplicationRecord
 
   belongs_to :user
 
-  validates :content, presence: true
+  validates :content, presence: true, length: { maximum: 140 }
 
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
