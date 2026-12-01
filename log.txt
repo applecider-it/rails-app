@@ -337,3 +337,7 @@ bin/rails db:migrate
 bin/rails generate migration AddOmniauthToUsers provider:string uid:string
 
 bin/rails db:migrate
+
+
+https://console.cloud.google.com/
+
