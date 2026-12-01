@@ -42,7 +42,7 @@ onMounted(() => {
   };
 
   props.chatClient.setUsers = (users: PusherUser[]) => {
-    console.log("users", users);
+    console.log('users', users);
     userList.value = [...users];
   };
 });
@@ -50,7 +50,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <div>
+    <div class="flex flex-wrap gap-3">
       <input
         type="text"
         class="app-form-input"
@@ -60,17 +60,14 @@ onMounted(() => {
         @keydown="onKeydown"
       />
 
-      <button
-        @click="sendMessage"
-        class="app-btn-primary w-auto ml-2 mt-2"
-      >
-        Send
-      </button>
+      <button @click="sendMessage" class="app-btn-primary">Send</button>
     </div>
 
-    <div class="h-72 my-5 overflow-y-scroll border-2">
-      <ul>
-        <li v-for="(msg, index) in reversedMessages" :key="index" class="p-1">
+    <div
+      class="h-72 my-5 overflow-y-scroll border p-3 border-cyan-600 shadow-xl"
+    >
+      <ul class="space-y-3">
+        <li v-for="(msg, index) in reversedMessages" :key="index">
           {{ msg.message }}
           <span class="ml-3 text-sm text-gray-500">
             by {{ msg.user.name }} ({{ msg.user.id }})
@@ -79,12 +76,16 @@ onMounted(() => {
       </ul>
     </div>
 
-    <div class="mt-5">
-      接続ユーザー一覧
-      <div class="border-2 border-gray-300 p-2 mb-2 h-40 mt-2 overflow-y-auto">
-        <p v-for="(user, index) in userList" :key="index">
-          {{ user.id }} {{ user.info.name }}
-        </p>
+    <div class="mt-7">
+      <div class="text-sm">ユーザー</div>
+      <div
+        class="border border-red-200 p-2 h-40 mt-2 overflow-y-scroll shadow-xl"
+      >
+        <ul class="space-y-3">
+          <li v-for="(user, index) in userList" :key="index">
+            {{ user.id }} {{ user.info.name }}
+          </li>
+        </ul>
       </div>
     </div>
   </div>
