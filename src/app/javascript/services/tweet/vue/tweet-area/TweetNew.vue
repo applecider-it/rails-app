@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
+
 import { setIsLoading, showToast } from '@/services/ui/message';
+import FieldError from '@/services/form/vue/FieldError.vue';
+
 import type TweetClient from '../../TweetClient';
 
 type Errors = {
@@ -54,10 +57,7 @@ const onSubmit = async () => {
         name="content"
         v-model="content"
       />
-
-      <div v-if="errors?.content" class="text-red-400">
-        {{ errors.content[0] }}
-      </div>
+      <FieldError :errors="errors" field="content" />
 
       <button type="submit" class="mt-2 app-btn-primary">確認</button>
     </form>
