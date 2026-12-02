@@ -1,5 +1,5 @@
 <%
-link_style = "block py-2 text-gray-700 hover:text-indigo-500"
+link_style = "block px-3 py-2 text-gray-600 bg-indigo-50 hover:text-indigo-500 cursor-pointer border border-gray-400 w-full text-center"
 %>
 <header class="bg-white shadow-md md:hidden" x-data="{ open:false }">
   <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
@@ -19,7 +19,7 @@ link_style = "block py-2 text-gray-700 hover:text-indigo-500"
   <div
     x-show="open"
     x-transition.duration.200ms
-    class="px-6 pb-4"
+    class="px-6 pb-5 pt-3 space-y-2"
     style="display: none;"
   >
     <%= link_to 'Top', root_path, class: link_style %>
