@@ -1,6 +1,7 @@
 ---
 ja:
   app:
+    name: "RailsApp"
     data:
       prefectures:
         1: "北海道"

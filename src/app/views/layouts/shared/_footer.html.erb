@@ -7,7 +7,7 @@ link_style = "hover:text-gray-300 transition-colors text-sm text-gray-400"
       <!-- ブランド名・ひとこと -->
       <div class="text-center md:text-left">
         <a href="/" class="text-lg font-bold bg-linear-to-r from-indigo-300 to-purple-300 bg-clip-text text-transparent">
-          MySite
+          <%= t("app.name") %>
         </a>
         <p class="text-xs text-gray-400 mt-1">
           ハイブリッドMPAの実装例
@@ -23,7 +23,7 @@ link_style = "hover:text-gray-300 transition-colors text-sm text-gray-400"
     </div>
 
     <div class="mt-6 pt-6 border-t border-gray-300 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-      <p>&copy; <%= Time.current.year %> MySite. All rights reserved.</p>
+      <p>&copy; <%= Time.current.year %> <%= t("app.name") %>. All rights reserved.</p>
       <p>Built with Ruby on Rails &amp; Tailwind CSS</p>
     </div>
   </div>
