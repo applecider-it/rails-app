@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /** vueテスト用コンポーネント */
 
-import ModalArea from './test-area-vue/ModalArea.vue';
-import UIArea from './test-area-vue/UIArea.vue';
-import FormArea from './test-area-vue/FormArea.vue';
-import RespondToArea from './test-area-vue/RespondToArea.vue';
-import DateArea from './test-area-vue/DateArea.vue';
-import AppliArea from './test-area-vue/AppliArea.vue';
-import UploadArea from './test-area-vue/UploadArea.vue';
+import ModalArea from './blocks/ModalArea.vue';
+import UIArea from './blocks/UIArea.vue';
+import FormArea from './blocks/FormArea.vue';
+import RespondToArea from './blocks/RespondToArea.vue';
+import DateArea from './blocks/DateArea.vue';
+import AppliArea from './blocks/AppliArea.vue';
+import UploadArea from './blocks/UploadArea.vue';
 
 interface Props {
   formData: any;
