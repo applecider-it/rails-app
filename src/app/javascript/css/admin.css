@@ -1,5 +1,23 @@
 @import url('./application.css');
 
+/* タイトル */
+
+@utility app-admin-h {
+  @apply text-gray-600;
+}
+
+@utility app-admin-h2 {
+  @apply app-admin-h text-2xl font-bold mb-7;
+}
+
+@utility app-admin-h3 {
+  @apply app-admin-h text-lg font-bold mb-4;
+}
+
+@utility app-admin-h4 {
+  @apply app-admin-h font-bold mb-2;
+}
+
 /* 管理画面の通常のコンテナ */
 @utility app-admin-container-normal {
   @apply mx-auto;

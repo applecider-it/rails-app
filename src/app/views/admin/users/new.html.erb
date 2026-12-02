@@ -1,7 +1,7 @@
 <% breadcrumb :new_admin_user %>
 
 <div class="app-admin-container-normal">
-  <h2 class="app-h2">新規ユーザー</h2>
+  <h2 class="app-admin-h2">新規ユーザー</h2>
 
   <%= form_with(model: @user, url: admin_users_path, scope: :user) do |form| %>
     <%= render "form", form: form, user: @user %>
