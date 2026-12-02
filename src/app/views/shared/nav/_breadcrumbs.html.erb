@@ -1,14 +1,14 @@
 <% breadcrumbs.tap do |links| %>
   <% if links.any? %>
-    <div class="text-sm mx-7 mt-5">
+    <div class="flex flex-wrap items-center text-sm mx-7 mt-5">
       <% links.each_with_index do |link, index| %>
         <% if index != 0 %>
-          <span class="px-1">></span>
+          <span class="mx-1 shrink-0">&gt;</span>
         <% end %>
         <% if link.current? %>
-          <%= link.text %>
+          <span class="truncate"><%= link.text %></span>
         <% else %>
-          <%= link_to link.text, link.url, class: "app-link-normal" %>
+          <%= link_to link.text, link.url, class: "app-link-normal truncate" %>
         <% end %>
       <% end %>
     </div>

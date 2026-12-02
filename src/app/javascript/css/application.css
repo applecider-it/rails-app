@@ -74,8 +74,9 @@
 /* 通常のコンテナ */
 @utility app-container-normal {
   @apply mx-auto;
-  @apply px-4 py-7;
-  @apply md:max-w-4xl md:px-6 md:py-10;
+  @apply px-3 py-5;
+  @apply sm:max-w-4xl sm:px-6 sm:py-10;
+  @apply xl:max-w-5xl;
 }
 
 /* テーブル */

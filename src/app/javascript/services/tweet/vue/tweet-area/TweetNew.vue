@@ -49,15 +49,15 @@ const onSubmit = async () => {
     <form @submit.prevent="onSubmit">
       <textarea
         rows="3"
-        class="w-full border rounded-sm p-2"
+        class="app-form-input"
         placeholder="What's happening?"
         name="content"
         v-model="content"
       />
 
-      <p v-if="errors?.content" class="text-red-600">
+      <div v-if="errors?.content" class="text-red-400">
         {{ errors.content[0] }}
-      </p>
+      </div>
 
       <button type="submit" class="mt-2 app-btn-primary">確認</button>
     </form>
