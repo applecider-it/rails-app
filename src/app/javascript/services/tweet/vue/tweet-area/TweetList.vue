@@ -59,17 +59,17 @@ onMounted(() => {
   <div>
     <h3 class="app-h3">ツイート一覧</h3>
 
-    <div v-if="isInit" class="mt-10">
+    <div v-if="isInit">
       <div>
         <input type="text" class="app-form-input w-auto" v-model="keyword" />
         <button class="app-btn-primary ml-2" @click="refreshList">検索</button>
       </div>
 
-      <div class="space-y-4 mt-3">
+      <div class="space-y-7 mt-7">
         <div
           v-for="tweetContainer in tweetContainers"
           :key="tweetContainer.tweet.id"
-          class="border rounded-sm p-4"
+          class="border rounded-2xl p-6 border-emerald-200 shadow-lg"
         >
           <p class="text-gray-800 whitespace-pre-line">
             {{ tweetContainer.tweet.content }}

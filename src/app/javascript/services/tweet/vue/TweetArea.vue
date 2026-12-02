@@ -13,6 +13,7 @@ const props = defineProps<{
     <h2 class="app-h2">ツイート</h2>
 
     <TweetNew :tweetClient="tweetClient" />
-    <TweetList :tweetClient="tweetClient" />
+
+    <TweetList :tweetClient="tweetClient" class="mt-10" />
   </div>
 </template>

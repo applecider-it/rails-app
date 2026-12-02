@@ -46,7 +46,7 @@ const onSubmit = async () => {
   <div>
     <h3 class="app-h3">新規ツイート</h3>
 
-    <form @submit.prevent="onSubmit" class="mb-4 mt-10">
+    <form @submit.prevent="onSubmit">
       <textarea
         rows="3"
         class="w-full border rounded-sm p-2"

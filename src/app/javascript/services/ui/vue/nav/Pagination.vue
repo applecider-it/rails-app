@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import { PaginationMeta } from '../../types';
 
 const props = defineProps<{
@@ -18,37 +20,51 @@ const changePage = (p: number) => {
   emit('change-page', p);
 };
 
-const btnClass = () => {
-  return [
-    'border p-2 rounded text-white transition-colors duration-300 ease-in-out cursor-pointer',
-    props.isLoading ? 'bg-gray-300' : 'bg-gray-500',
-  ];
+const cssClasses = {
+  link: {
+    btnBase:
+      'rounded-full px-5 py-3 text-sm font-medium text-white transition cursor-pointer',
+    span: 'rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50',
+  },
 };
+
+const btnClass = computed(() => {
+  return [
+    cssClasses.link.btnBase,
+    props.isLoading ? 'bg-gray-300' : 'bg-indigo-600 hover:bg-indigo-500',
+  ];
+});
 </script>
 
 <template>
-  <div class="flex items-center justify-between py-4">
+  <div class="flex items-center justify-between py-10">
     <span>
       <button
         v-if="paginationMeta.prev_page"
         @click="changePage(paginationMeta.prev_page)"
-        :class="btnClass()"
+        :class="btnClass"
       >
         前のページ
       </button>
+      <span v-else :class="cssClasses.link.span"> 前のページ </span>
     </span>
-    <span>
-      {{ paginationMeta.current_page }} / {{ paginationMeta.total_pages }} (
-      {{ paginationMeta.total_count }} )
+
+    <span class="text-sm text-slate-500">
+      <span class="font-semibold text-slate-900"
+        >{{ paginationMeta.current_page }}
+      </span>
+      / {{ paginationMeta.total_pages }}
     </span>
+
     <span>
       <button
         v-if="paginationMeta.next_page"
         @click="changePage(paginationMeta.next_page)"
-        :class="btnClass()"
+        :class="btnClass"
       >
         次のページ
       </button>
+      <span v-else :class="cssClasses.link.span"> 次のページ </span>
     </span>
   </div>
 </template>
