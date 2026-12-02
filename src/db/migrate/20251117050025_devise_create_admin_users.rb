@@ -29,7 +29,7 @@ class DeviseCreateAdminUsers < ActiveRecord::Migration[8.0]
 
       ## Lockable
       t.integer  :failed_attempts, default: 0, null: false # Only if lock strategy is :failed_attempts
-      t.string   :unlock_token # Only if unlock strategy is :email or :both
+      #t.string   :unlock_token # Only if unlock strategy is :email or :both
       t.datetime :locked_at
 
 
@@ -39,6 +39,6 @@ class DeviseCreateAdminUsers < ActiveRecord::Migration[8.0]
     add_index :admin_users, :email,                unique: true
     # add_index :admin_users, :reset_password_token, unique: true
     # add_index :admin_users, :confirmation_token,   unique: true
-    add_index :admin_users, :unlock_token,         unique: true
+    # add_index :admin_users, :unlock_token,         unique: true
   end
 end

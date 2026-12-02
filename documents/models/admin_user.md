@@ -12,6 +12,5 @@
 | current_sign_in_ip | 今回のIPアドレス | string | devise標準 |
 | last_sign_in_ip | 前回のIPアドレス | string | devise標準 |
 | failed_attempts | 失敗回数 | integer | devise標準 |
-| unlock_token | アンロックトークン | string | devise標準 |
 | locked_at | ロック日時 | datetime | devise標準 |
 
