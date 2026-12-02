@@ -20,34 +20,37 @@ const props = defineProps<Props>();
 
     <div class="min-h-20">
       <div v-if="!imageModal.loading.value">
-        <div>
-          {{ imageModal.page.value }} / {{ imageModal.pageCount.value }}
+        <div v-if="imageModal.pageCount.value > 0">
+          <div>
+            {{ imageModal.page.value }} / {{ imageModal.pageCount.value }}
 
-          <span
-            v-if="imageModal.hasPrev()"
-            class="app-link-normal ml-4"
-            @click="imageModal.prev"
-          >
-            前のページ
-          </span>
+            <span
+              v-if="imageModal.hasPrev()"
+              class="app-link-normal ml-4"
+              @click="imageModal.prev"
+            >
+              前のページ
+            </span>
 
-          <span
-            v-if="imageModal.hasNext()"
-            class="app-link-normal ml-4"
-            @click="imageModal.next"
-          >
-            次のページ
-          </span>
+            <span
+              v-if="imageModal.hasNext()"
+              class="app-link-normal ml-4"
+              @click="imageModal.next"
+            >
+              次のページ
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1 items-center mt-2">
+            <img
+              v-for="(src, index) in imageModal.images.value"
+              :key="index"
+              :src="src"
+              class="w-10 object-cover"
+              @click="imageModal.onSelectImage(src)"
+            />
+          </div>
         </div>
-        <div class="flex flex-wrap gap-1 items-center mt-2">
-          <img
-            v-for="(src, index) in imageModal.images.value"
-            :key="index"
-            :src="src"
-            class="w-10 object-cover"
-            @click="imageModal.onSelectImage(src)"
-          />
-        </div>
+        <div v-else>画像がありません。</div>
       </div>
     </div>
 
