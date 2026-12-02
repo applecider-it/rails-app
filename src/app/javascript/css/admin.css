@@ -1,1 +1,9 @@
 @import url('./application.css');
+
+/* 管理画面の通常のコンテナ */
+@utility app-admin-container-normal {
+  @apply mx-auto;
+  @apply px-3 py-5;
+  @apply max-w-6xl;
+}
+
