@@ -23,12 +23,8 @@ link_style = "block px-3 py-2 text-gray-600 bg-indigo-50 hover:text-indigo-500 c
     style="display: none;"
   >
     <%= link_to 'Top', root_path, class: link_style %>
-    <%= link_to 'Dummy', root_path, class: link_style %>
-    <%= link_to 'Dummy', root_path, class: link_style %>
-    <%= link_to 'Dummy', root_path, class: link_style %>
-    <%= link_to 'Dummy', root_path, class: link_style %>
-    <%= link_to 'Dummy', root_path, class: link_style %>
-    <%= link_to 'Dummy', root_path, class: link_style %>
+    <%= link_to 'ツイート', tweets_path, class: link_style %>
+    <%= link_to 'チャット', chat_index_path, class: link_style %>
 
     <% if user_signed_in? %>
         <%= link_to 'アカウント設定', users_home_index_path, title: current_user.name, class: link_style %>

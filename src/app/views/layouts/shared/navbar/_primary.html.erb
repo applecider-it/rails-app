@@ -21,6 +21,7 @@ link_style = "hover:text-indigo-500 text-gray-400 cursor-pointer"
       <%= link_to chat_index_path, class: link_style + " size-6", title: "チャット" do %>
           <%= render 'shared/icon/chat' %>
       <% end %>
+      
       <% if user_signed_in? %>
           <%= link_to users_home_index_path,
           title: current_user.name,
