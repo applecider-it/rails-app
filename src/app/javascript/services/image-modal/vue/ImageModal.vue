@@ -56,8 +56,8 @@ const props = defineProps<Props>();
 
     <h3 class="font-bold my-2">URL指定</h3>
 
-    <div class="my-4 text-nowrap">
-      URL:
+    <div class="my-4 flex flex-wrap gap-1 items-center">
+      <div>URL:</div>
       <input
         type="text"
         class="app-form-input w-auto"
