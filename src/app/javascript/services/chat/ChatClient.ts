@@ -4,12 +4,7 @@ import { showToast } from '@/services/ui/message';
 import { pusher, delimiterString } from '@/services/api/pusher';
 import { sendApi } from '@/services/api/http';
 
-import { ChatMessage, PusherUserInfo, PusherUser } from './types';
-
-type PusherUserSending = {
-  id: string;
-  info: PusherUserInfo;
-};
+import { ChatMessage, PusherUserSending, PusherUser } from './types';
 
 /**
  * チャットクライアント
@@ -63,7 +58,7 @@ export default class ChatClient {
   /** 通信用のPusherユーザー情報を内部処理用に変換 */
   private conertPusherUser(m: PusherUserSending): PusherUser {
     return {
-      info: m.info,
+      name: m.info.name,
       id: Number(m.id),
     };
   }
@@ -82,7 +77,7 @@ export default class ChatClient {
       console.log('push user', user);
       this.users.push(user);
 
-      showToast(`${user.info.name}さんが、入室しました。`);
+      showToast(`${user.name}さんが、入室しました。`);
 
       this.refreshUsers();
     }
@@ -92,7 +87,7 @@ export default class ChatClient {
   private removeUser(user: PusherUser) {
     this.users = this.users.filter((u) => u.id !== user.id);
 
-    showToast(`${user.info.name}さんが、退室しました。`);
+    showToast(`${user.name}さんが、退室しました。`);
 
     this.refreshUsers();
   }

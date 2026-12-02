@@ -83,7 +83,7 @@ onMounted(() => {
       >
         <ul class="space-y-3">
           <li v-for="(user, index) in userList" :key="index">
-            {{ user.info.name }}
+            {{ user.name }}
           </li>
         </ul>
       </div>

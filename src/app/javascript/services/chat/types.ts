@@ -7,11 +7,14 @@ export type ChatMessage = {
   };
 };
 
-export type PusherUserInfo = {
+export type PusherUser = {
+  id: number;
   name: string;
 };
 
-export type PusherUser = {
-  id: number;
-  info: PusherUserInfo;
+export type PusherUserSending = {
+  id: string;
+  info: {
+    name: string;
+  };
 };
