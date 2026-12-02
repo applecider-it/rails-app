@@ -20,7 +20,9 @@ class WebsocketServices::PusherService
       channel_name,
       socket_id,
       user_id: user.id.to_s, # 文字列で渡す
-      user_info: { name: user.name, email: user.email }
+      user_info: {
+        name: user.name,
+      }
     )
   end
 

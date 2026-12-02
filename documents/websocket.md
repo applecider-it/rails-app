@@ -23,7 +23,6 @@
   id: string, <- Pusherの内部的な理由で文字列になっている
   {
     name: string,
-    email: string,
   }
 }
 ```
@@ -37,7 +36,6 @@
   message: string,
   user: {
     id: integer,
-    email: string,
     name: string,
   }
 }
