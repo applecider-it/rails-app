@@ -70,7 +70,7 @@ onMounted(() => {
         <li v-for="(msg, index) in reversedMessages" :key="index">
           {{ msg.message }}
           <span class="ml-3 text-sm text-gray-500">
-            by {{ msg.user.name }} ({{ msg.user.id }})
+            by {{ msg.user.name }}
           </span>
         </li>
       </ul>
@@ -83,7 +83,7 @@ onMounted(() => {
       >
         <ul class="space-y-3">
           <li v-for="(user, index) in userList" :key="index">
-            {{ user.id }} {{ user.info.name }}
+            {{ user.info.name }}
           </li>
         </ul>
       </div>
