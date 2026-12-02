@@ -16,7 +16,10 @@ function computedClass(toast: Toast) {
 
   return [
     'relative', // これがないと、.toast-leave-active適用時にposition: absoluteの影響で消えるトーストが前面になることがある
-    'whitespace-nowrap',  // これがないと、.toast-leave-active適用時にposition: absoluteの影響で潰れてしまう
+    'w-max', // これがないと、.toast-leave-active適用時にposition: absoluteの影響で潰れてしまう
+    'max-w-[calc(100vw-3rem)]',
+    'whitespace-pre-line',
+    'break-words', // アスキー文字の改行で必要
     'text-sm',
     'border-2',
     'text-black',

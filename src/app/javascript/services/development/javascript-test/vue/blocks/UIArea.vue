@@ -24,13 +24,6 @@ const loadingInlineTest = () => {
     inline.value = false;
   }, 4000);
 };
-
-/** トーストの動作確認 */
-const toastTest = (type) => {
-  const msg = `トーストテスト type:${type}`;
-  console.log(msg);
-  showToast(msg, type);
-};
 </script>
 
 <template>
@@ -51,25 +44,64 @@ const toastTest = (type) => {
     </div>
 
     <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-      <button class="app-btn-primary" @click="() => toastTest('notice')">
+      <button
+        class="app-btn-primary"
+        @click="showToast('トーストテスト type:notice')"
+      >
         Toast notice
       </button>
-      <button class="app-btn-primary" @click="() => toastTest('alert')">
+      <button
+        class="app-btn-primary"
+        @click="showToast('トーストテスト type:alert', 'alert')"
+      >
         Toast alert
       </button>
-      <button class="app-btn-primary" @click="() => toastTest('invalidtype')">
+      <button
+        class="app-btn-primary"
+        @click="showToast('トーストテスト type:invalidtype', 'invalidtype')"
+      >
         Toast invalidtype
       </button>
       <button
         class="app-btn-primary"
         @click="
           () => {
-            toastTest('notice');
-            toastTest('alert');
+            showToast('２つ同時のトーストテスト type:notice');
+            showToast('２つ同時のトーストテスト type:alert', 'alert');
           }
         "
       >
         Toast 2
+      </button>
+      <button
+        class="app-btn-primary"
+        @click="
+          showToast(
+            '長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト長文トーストテスト',
+          )
+        "
+      >
+        Toast 長文
+      </button>
+      <button
+        class="app-btn-primary"
+        @click="
+          showToast(
+            'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+          )
+        "
+      >
+        Toast 長文(アスキー)
+      </button>
+      <button
+        class="app-btn-primary"
+        @click="
+          showToast(
+            '改行トーストテスト\n改行トーストテスト\n改行トーストテスト\n',
+          )
+        "
+      >
+        Toast 改行
       </button>
     </div>
   </div>
