@@ -1,7 +1,6 @@
 /** チャットユーザー */
 export type ChatUser = {
   id: number;
-  email: string;
   name: string;
 };
 
