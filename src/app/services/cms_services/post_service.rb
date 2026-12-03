@@ -16,7 +16,7 @@ class CmsServices::PostService
     uri.query = URI.encode_www_form(
       per_page: per_page,
       page: page,
-      _fields: "id,date,title,excerpt"
+      _fields: "id,slug,date,title,excerpt"
     )
 
     res = @cms_service.http_get(uri)
@@ -39,27 +39,23 @@ class CmsServices::PostService
       .per(per_page)
   end
 
-  # 投稿1件取得(存在しないIDのときは nil を返す)
-  def post(id)
-    # 記事IDをパスに付けると1件だけ取得できる
-    uri = URI("#{@cms_service.base_url}/wp-json/wp/v2/posts/#{Integer(id)}")
+  # 投稿1件取得
+  # 
+  # 存在しないときは nil を返す
+  def post(slug)
+    uri = URI("#{@cms_service.base_url}/wp-json/wp/v2/posts")
 
-    # 詳細表示に必要な項目だけを指定する(本文 content を含める)
+    # slug で絞り込む場合は結果は配列で返る
     uri.query = URI.encode_www_form(
+      slug: slug.to_s,
       _fields: "id,date,title,content"
     )
 
     res = @cms_service.http_get(uri)
-    post = JSON.parse(res.body)
+    posts = JSON.parse(res.body)
 
-    Rails.logger.debug { "[WordPress] post:\n#{JSON.pretty_generate(post)}" }
+    Rails.logger.debug { "[WordPress] posts:\n#{JSON.pretty_generate(posts)}" }
 
-    # レコードが見つからないときはnil
-    if res.is_a?(Net::HTTPNotFound)
-      Rails.logger.info("[WordPress] post not found: id=#{id}")
-      return nil
-    end
-
-    post
+    posts.first
   end
 end
