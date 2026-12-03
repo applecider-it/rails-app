@@ -1,5 +1,48 @@
 <%
   id_name = 'home-swiper-test'
+  common_path = content_path(:product1)
+  products = [
+    {
+      badge: 'NEW',
+      name: 'SoundBuds Air',
+      summary: '軽さ、極まる。音も、極まる。ノイズキャンセリングと最大40時間再生を両立。',
+      price: '¥29,800〜',
+      image_url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
+      path: common_path
+    },
+    {
+      badge: 'POPULAR',
+      name: 'SoundBuds Studio',
+      summary: 'スタジオ基準の解像度を日常へ。長時間の作業でも疲れにくい軽量アーチ設計。',
+      price: '¥39,800〜',
+      image_url: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80',
+      path: common_path
+    },
+    {
+      badge: 'LIMITED',
+      name: 'SoundBuds Lite',
+      summary: '必要十分な機能をスリムに凝縮。通勤や散歩に気軽に持ち出せるエントリーモデル。',
+      price: '¥19,800〜',
+      image_url: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80',
+      path: common_path
+    },
+    {
+      badge: 'PRO',
+      name: 'SoundBuds Max',
+      summary: '空間オーディオと高精細ドライバーを搭載。自宅でも移動中でも没入感を最大化。',
+      price: '¥49,800〜',
+      image_url: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80',
+      path: common_path
+    },
+    {
+      badge: 'DAILY',
+      name: 'SoundBuds Mini',
+      summary: 'ポケットに収まるミニマルサイズ。ワンタッチ接続でいつでもすぐ音楽へ。',
+      price: '¥14,800〜',
+      image_url: 'https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=900&q=80',
+      path: common_path
+    }
+  ]
 %>
 <script type="module">
 const el = document.getElementById('<%= id_name %>');
@@ -23,22 +66,70 @@ new window.Swiper(el, {
   #<%= id_name %> .swiper-button-disabled {
     display: none;
   }
+  #<%= id_name %> .swiper-pagination {
+    position: static;
+    margin-top: 2rem;
+  }
+  #<%= id_name %> .swiper-pagination-bullet-active {
+    background-color: #171717;
+  }
 </style>
-<section class="px-6 py-16">
-  <h2 class="text-2xl font-bold text-center text-gray-900">Swiper動作確認用</h2>
 
-  <div class="mt-12 swiper [--swiper-navigation-size:30px] md:[--swiper-navigation-size:40px]" id="<%= id_name %>">
-    <div class="swiper-wrapper">
-      <% 3.times do %>
-        <div class="swiper-slide">
-          <a href="<%= root_path  %>" class="block rounded-2xl border border-slate-300 bg-white p-10 mx-1">
-            注目の商品の紹介など
-          </a>
-        </div>
-      <% end %>
+<section class="bg-neutral-50 px-6 py-20 text-neutral-900 sm:py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="text-center">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-600">
+        LINEUP
+      </p>
+      <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+        注目のプロダクト
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm text-neutral-500 sm:text-base">
+        日常の体験をシンプルにアップデートするラインナップ。
+      </p>
     </div>
-    <div class="swiper-pagination"></div>
-    <div class="swiper-button-prev"></div>
-    <div class="swiper-button-next"></div>
+
+    <div class="swiper mt-12 [--swiper-navigation-size:28px] md:[--swiper-navigation-size:34px]" id="<%= id_name %>">
+      <div class="swiper-wrapper">
+        <% products.each do |product| %>
+          <div class="swiper-slide h-auto">
+            <a href="<%= product[:path] %>"
+               class="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/80 bg-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+              <div>
+                <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                  <img src="<%= product[:image_url] %>"
+                       alt="<%= product[:name] %>"
+                       class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="p-6 sm:p-7">
+                  <p class="text-xs font-semibold tracking-wide text-orange-600">
+                    <%= product[:badge] %>
+                  </p>
+                  <h3 class="mt-1.5 text-xl font-semibold tracking-tight text-neutral-900">
+                    <%= product[:name] %>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-neutral-500">
+                    <%= product[:summary] %>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between border-t border-neutral-100 px-6 py-4 sm:px-7">
+                <span class="text-sm font-semibold text-neutral-900">
+                  <%= product[:price] %>
+                </span>
+                <span class="inline-flex items-center text-sm font-medium text-blue-600 group-hover:underline">
+                  詳しく見る &rsaquo;
+                </span>
+              </div>
+            </a>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev !text-neutral-800 after:!font-semibold"></div>
+      <div class="swiper-button-next !text-neutral-800 after:!font-semibold"></div>
+    </div>
   </div>
 </section>

@@ -30,6 +30,18 @@ class HomeController < ApplicationController
     end
   end
 
+  # 各種ページ
+  def content
+    slug = params[:slug]
+    contents = [
+      "product1",
+    ]
+
+    raise ActionController::RoutingError, "Not Found" unless contents.include?(slug)
+
+    render "content/#{slug}"
+  end
+
   # アプリの開始画面
   def appli_start
     render layout: 'blank'
