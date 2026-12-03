@@ -17,7 +17,7 @@
               <%= Time.zone.parse(post["date"]).strftime("%Y/%m/%d") %>
             </div>
             <h3 class="mt-3 text-xl font-semibold leading-snug text-slate-900 sm:text-2xl hover:underline">
-              <%= link_to sanitize(post["title"]["rendered"], tags: []), post_path(id: post["slug"]) %>
+              <%= link_to sanitize(post["title"]["rendered"], tags: []), post_path(post["slug"]) %>
             </h3>
           </div>
 
