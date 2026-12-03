@@ -21,7 +21,7 @@ class Admin::StoredFilesController < Admin::BaseController
 
         render json: {
           stored_files: stored_files_json,
-          pagination_meta: DataServices::PaginationService.pagination_meta(@stored_files, view_context),
+          pagination_meta: DataServices::PaginationService.pagination_meta(@stored_files),
         }
       }
     end

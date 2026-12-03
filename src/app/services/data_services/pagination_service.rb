@@ -1,21 +1,10 @@
 # frozen_string_literal: true
 
 # kaminari関連管理
-# 
-# scope:    Kaminariでページング済みのリレーション
-# template: コントローラーから渡すview_context
-# options:  paginateヘルパーに渡している window / outer_window / left / right など
 #
-# 参考
+# 参考（構造の元）
 # gems/kaminari-core-*/lib/kaminari/helpers/paginator.rb
 class DataServices::PaginationService
-  # ページリンクを生成
-  def self.get_pages(scope, template, **options)
-    paginator = get_paginator(scope, template, **options)
-
-    make_pages(paginator)
-  end
-
   # ページネーターからページリンクデータ生成
   # 
   # ページリンクの処理がカオスなため、変な処理になっている。
@@ -44,9 +33,7 @@ class DataServices::PaginationService
   end
 
   # ページネーションのメタ情報
-  def self.pagination_meta(collection, view_context)
-    pages = get_pages(collection, view_context)
-
+  def self.pagination_meta(collection, **options)
     {
       current_page: collection.current_page,
       next_page: collection.next_page,
@@ -57,20 +44,38 @@ class DataServices::PaginationService
       is_out_of_range: collection.out_of_range?,
       is_first_page: collection.first_page?,
       is_last_page: collection.last_page?,
-      pages: pages,
+      pages: get_pages(collection, **options),
     }
   end
 
-  # ページネーター生成
-  def self.get_paginator(scope, template, **options)
-    Kaminari::Helpers::Paginator.new(
-      template,
+  # ページリンクを生成
+  # 
+  # 変な構造になっている理由は、ライブラリーと同じ構造を再現してるから
+  def self.get_pages(scope, **options)
+    paginator = PaginatorForPagelink.new(
       current_page: scope.current_page,
       total_pages: scope.total_pages,
-      per_page: scope.limit_value,
-      remote: false,
       **options
     )
+
+    pages = []
+
+    paginator.each_page do |page|
+      if page.display_tag?
+        paginator.page_tag
+        pages << {
+          type: :page,
+          page: page.to_i,
+          current: page.current?,
+          rel: page.rel,
+        }
+      elsif !page.was_truncated?
+        paginator.gap_tag
+        pages << { type: :gap }
+      end
+    end
+
+    pages
   end
-  private_class_method :get_paginator
+  private_class_method :get_pages
 end
