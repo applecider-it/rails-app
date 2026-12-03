@@ -5,7 +5,7 @@ import { PaginationMeta } from '@/services/ui/types';
 
 import { StoredFile } from '../types';
 
-/** 画像取得 */
+/** ファイル取得 */
 export async function getFiles(page: number) {
   console.log('getFiles', { page });
 

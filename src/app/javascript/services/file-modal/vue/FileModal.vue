@@ -14,7 +14,7 @@ const props = defineProps<Props>();
     :isOpen="fileModal.modal.isOpen.value"
     :onClose="fileModal.modal.onCancel"
   >
-    <h2 class="text-xl font-bold mb-2">画像</h2>
+    <h2 class="text-xl font-bold mb-2">ファイル</h2>
 
     <h3 class="font-bold my-2">一覧から選択</h3>
 
@@ -61,7 +61,7 @@ const props = defineProps<Props>();
             </template>
           </div>
         </div>
-        <div v-else>画像がありません。</div>
+        <div v-else>ファイルがありません。</div>
       </div>
     </div>
 

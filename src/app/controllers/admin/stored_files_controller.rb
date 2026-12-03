@@ -1,4 +1,4 @@
-# 画像管理コントローラー
+# ファイル管理コントローラー
 class Admin::StoredFilesController < Admin::BaseController
   before_action :set_stored_file, only: %i[ edit update destroy ]
 
