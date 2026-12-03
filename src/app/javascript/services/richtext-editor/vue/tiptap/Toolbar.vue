@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { Editor } from '@tiptap/vue-3';
 
-import ListIcon from './icons/ListIcon.vue';
-import NumIcon from './icons/NumIcon.vue';
+import ListIcon from '@/services/ui/vue/icon/ListIcon.vue';
+import NumIcon from '@/services/ui/vue/icon/NumIcon.vue';
+import FileIcon from '@/services/ui/vue/icon/FileIcon.vue';
 
 import { COLORS, BLOCK_OPTIONS } from '../../tiptap/parts';
 
@@ -98,7 +99,7 @@ const btnUnactiveClass =
         :class="[btnClass, btnUnactiveClass]"
         type="button"
       >
-        File
+        <FileIcon class="size-4" />
       </button>
 
       <div class="flex items-center gap-1">
