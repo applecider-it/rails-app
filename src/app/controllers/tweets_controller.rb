@@ -27,6 +27,7 @@ class TweetsController < ApplicationController
         }
       ),
       pagination_meta: DataServices::PaginationService.pagination_meta(@tweets),
+      #pagination_meta: DataServices::PaginationService.pagination_meta_by_lib(@tweets, view_context),
     }
   end
 

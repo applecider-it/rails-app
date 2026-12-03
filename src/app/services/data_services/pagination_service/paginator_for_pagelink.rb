@@ -35,7 +35,7 @@ class DataServices::PaginationService::PaginatorForPagelink
   end
 
   # 直前に出力したタグを記録する（was_truncated? の判定に使われる）
-  def page_tag
+  def page_tag(_page)
     @last = :page
   end
 
