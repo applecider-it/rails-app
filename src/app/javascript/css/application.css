@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 
-@import url('./wordpress.css');
-
 @theme {
   --font-sans:
     ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
