@@ -32,6 +32,13 @@ export function getMetaJson(name: string) {
   return null;
 }
 
+/**
+ * アプリケーション情報を返す。
+ */
+export function getAppInfo(): { stored_files_api_url: string } {
+  return getMetaJson('app-info');
+}
+
 /** HTMLをフォーマット */
 export const formatHtml = async (val: string) => {
   return await format(val, {

@@ -1,0 +1,12 @@
+# 開発者向けページ
+class Admin::DevelopmentController < Admin::BaseController
+  def index
+  end
+
+  # リッチテキストエディター動作確認
+  def richtext_editor_test
+    form_service = DevelopmentServices::FormService.new
+    initail_content = form_service.initail_content
+    @content = params.fetch(:content, initail_content)
+  end
+end

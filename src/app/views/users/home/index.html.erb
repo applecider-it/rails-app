@@ -19,17 +19,5 @@ desc_style = "block text-sm text-gray-400"
         <span class="<%= desc_style %>">メールアドレスやパスワードの変更</span>
       </span>
     <% end %>
-
-    <%= link_to admin_stored_files_path, class: card_style do %>
-      <span class="<%= icon_style %>">
-        <span class="w-6 h-6">
-          <%= render 'shared/icon/file' %>
-        </span>
-      </span>
-      <span class="flex-1">
-        <span class="<%= title_style %>">ファイル管理</span>
-        <span class="<%= desc_style %>">アップロードしたファイルの確認・削除</span>
-      </span>
-    <% end %>
   </div>
 </div>

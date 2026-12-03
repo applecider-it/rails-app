@@ -53,7 +53,6 @@ Rails.application.routes.draw do
   get "development/javascript_test"
   post "development/respond_to_test"
   get "development/media_test"
-  match "development/richtext_editor_test", via: [:get, :post]
   get "development/slide_editor_test"
   get "development/slide_editor_test_load"
   post "development/slide_editor_test_save"
@@ -72,6 +71,8 @@ Rails.application.routes.draw do
 
     scope as: "admin", module: "admin" do
       get "", to: "home#index"
+
+      # ユーザー管理
       resources :users, except: [:show] do
         member do
           patch :restore
@@ -84,6 +85,9 @@ Rails.application.routes.draw do
       scope module: :users, path: "users/:user_id", as: :users do
         resources :tweets, only: [:index]
       end
+
+      get "development/index"
+      match "development/richtext_editor_test", via: [:get, :post]
     end
   end
 end

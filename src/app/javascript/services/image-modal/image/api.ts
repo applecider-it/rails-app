@@ -1,4 +1,5 @@
 import { sendApi } from '@/services/api/http';
+import { getAppInfo } from '@/services/data/html';
 
 /** 画像取得 */
 export async function getImages(page: number) {
@@ -9,7 +10,7 @@ export async function getImages(page: number) {
     images_only: 1,
   };
 
-  const response = await sendApi('GET', '/users/files', data);
+  const response = await sendApi('GET', getAppInfo().stored_files_api_url, data);
 
   const result = response.data;
 

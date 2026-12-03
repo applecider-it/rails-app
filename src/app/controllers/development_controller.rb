@@ -95,13 +95,6 @@ class DevelopmentController < ApplicationController
   def router_test
   end
 
-  # リッチテキストエディター動作確認
-  def richtext_editor_test
-    form_service = DevelopmentServices::FormService.new
-    initail_content = form_service.initail_content
-    @content = params.fetch(:content, initail_content)
-  end
-
   # スライドエディター動作確認
   def slide_editor_test
     render layout: 'blank'
