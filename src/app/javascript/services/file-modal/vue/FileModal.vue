@@ -54,7 +54,7 @@ const props = defineProps<Props>();
               <span
                 @click="fileModal.onSelectFile(row.download_url)"
                 v-else
-                class="w-10 h-10 object-cover border cursor-pointer text-center"
+                class="text-gray-400 flex h-10 w-10 cursor-pointer items-center justify-center border text-center"
               >
                 File
               </span>
