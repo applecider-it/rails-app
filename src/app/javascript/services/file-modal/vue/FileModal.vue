@@ -41,13 +41,24 @@ const props = defineProps<Props>();
             </span>
           </div>
           <div class="flex flex-wrap gap-1 items-center mt-2">
-            <img
-              v-for="(src, index) in fileModal.images.value"
+            <template
+              v-for="(row, index) in fileModal.files.value"
               :key="index"
-              :src="src"
-              class="w-10 object-cover"
-              @click="fileModal.onSelectImage(src)"
-            />
+            >
+              <img
+                v-if="row.is_image"
+                :src="row.file_url"
+                class="max-w-10 max-h-10 object-cover border cursor-pointer"
+                @click="fileModal.onSelectFile(row.file_url)"
+              />
+              <span
+                @click="fileModal.onSelectFile(row.download_url)"
+                v-else
+                class="w-10 h-10 object-cover border cursor-pointer text-center"
+              >
+                File
+              </span>
+            </template>
           </div>
         </div>
         <div v-else>画像がありません。</div>

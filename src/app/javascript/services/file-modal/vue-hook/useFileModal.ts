@@ -2,45 +2,47 @@ import { ref } from 'vue';
 import { useModal } from '@/services/ui/vue-hook/useModal';
 import { getFiles } from '../file/api';
 
+import { StoredFile } from '../types';
+
 /**
- * 画像用モーダル
+ * ファイル用モーダル
  */
 export function useFileModal() {
   const modal = useModal<string>({
     onOpened: async () => {
-      setImages();
+      setFiles();
     },
   });
 
   const page = ref<number>(0);
   const pageCount = ref<number>(0);
 
-  const images = ref<string[]>([]);
+  const files = ref<StoredFile[]>([]);
 
   const loading = ref<boolean>(false);
 
-  /** 画像を設定 */
-  const setImages = async () => {
+  /** ファイルを設定 */
+  const setFiles = async () => {
     const result = await getFiles(page.value);
 
     console.log({ result });
 
-    images.value = result.list;
-    pageCount.value = result.pageCount;
+    files.value = result.stored_files;
+    pageCount.value = result.pagination_meta.total_pages;
 
     loading.value = false;
   };
 
-  /** 画像選択時 */
-  const onSelectImage = (src: string) => {
+  /** ファイル選択時 */
+  const onSelectFile = (src: string) => {
     console.log('onSelectImage', src);
     modal.value.value = src;
     modal.onCommit();
   };
 
-  /** 画像モーダルを開く */
+  /** ファイルモーダルを開く */
   const open = async (initialValue: string) => {
-    images.value = [];
+    files.value = [];
     loading.value = true;
     page.value = 1;
     pageCount.value = 1;
@@ -62,20 +64,20 @@ export function useFileModal() {
   const next = () => {
     loading.value = true;
     page.value++;
-    setImages();
+    setFiles();
   };
 
   /** 前のページに移動 */
   const prev = () => {
     loading.value = true;
     page.value--;
-    setImages();
+    setFiles();
   };
 
   return {
     modal,
-    onSelectImage,
-    images,
+    onSelectFile,
+    files,
     open,
     loading,
     page,

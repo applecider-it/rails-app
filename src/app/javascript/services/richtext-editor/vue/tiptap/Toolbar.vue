@@ -16,7 +16,7 @@ const props = defineProps<Props>();
 
 const emit = defineEmits<{
   (e: 'toggle-view'): void;
-  (e: 'add-image'): void;
+  (e: 'add-file'): void;
   (e: 'change-block', value: string): void;
 }>();
 
@@ -94,11 +94,11 @@ const btnUnactiveClass =
       </button>
 
       <button
-        @click="emit('add-image')"
+        @click="emit('add-file')"
         :class="[btnClass, btnUnactiveClass]"
         type="button"
       >
-        画像
+        File
       </button>
 
       <div class="flex items-center gap-1">

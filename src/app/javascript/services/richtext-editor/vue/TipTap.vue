@@ -16,13 +16,13 @@ const {
   isCodeView,
   htmlContent,
   toggleView,
-  addImage,
+  addFile,
   currentBlock,
   changeBlock,
 } = useRichtextEditor(props.initialValue, props.callback);
 
 onMounted(() => {
-  //addImage(); // 画像処理実装時に有効化すると便利
+  //addFile(); // File処理実装時に有効化すると便利
 });
 </script>
 
@@ -35,7 +35,7 @@ onMounted(() => {
       :is-code-view="isCodeView"
       :currentBlock="currentBlock"
       @toggle-view="toggleView"
-      @add-image="addImage"
+      @add-file="addFile"
       @change-block="changeBlock"
     />
 

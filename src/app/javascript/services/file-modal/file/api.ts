@@ -1,6 +1,10 @@
 import { sendApi } from '@/services/api/http';
 import { getAppInfo } from '@/services/data/html';
 
+import { PaginationMeta } from '@/services/ui/types';
+
+import { StoredFile } from '../types';
+
 /** 画像取得 */
 export async function getFiles(page: number) {
   console.log('getFiles', { page });
@@ -10,19 +14,18 @@ export async function getFiles(page: number) {
     //images_only: 1,
   };
 
-  const response = await sendApi('GET', getAppInfo().stored_files_api_url, data);
+  const response = await sendApi(
+    'GET',
+    getAppInfo().stored_files_api_url,
+    data,
+  );
 
-  const result = response.data;
+  const result = response.data as {
+    pagination_meta: PaginationMeta;
+    stored_files: StoredFile[];
+  };
 
   console.log('getFiles result', result);
 
-  const list = [];
-  for (const row of result.stored_files) {
-    list.push(row.file_url);
-  }
-
-  return {
-    list,
-    pageCount: result.pagination_meta.total_pages,
-  };
+  return result;
 }
