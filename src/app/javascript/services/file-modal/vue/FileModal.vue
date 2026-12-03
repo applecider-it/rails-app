@@ -42,21 +42,23 @@ const props = defineProps<Props>();
           </div>
           <div class="flex flex-wrap gap-1 items-center mt-2">
             <template
-              v-for="(row, index) in fileModal.files.value"
+              v-for="(file, index) in fileModal.files.value"
               :key="index"
             >
               <img
-                v-if="row.is_image"
-                :src="row.file_url"
+                v-if="file.is_image"
+                :src="file.file_url"
+                :title="file.title"
                 class="max-w-10 max-h-10 object-cover border cursor-pointer"
-                @click="fileModal.onSelectFile(row.file_url)"
+                @click="fileModal.onSelectFile(file)"
               />
               <span
-                @click="fileModal.onSelectFile(row.download_url)"
                 v-else
+                :title="file.title"
                 class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden border px-0.2 text-center text-[9px] leading-tight break-all text-gray-600"
+                @click="fileModal.onSelectFile(file)"
               >
-                <span class="line-clamp-3">{{ row.title }}</span>
+                <span class="line-clamp-3">{{ file.title }}</span>
               </span>
             </template>
           </div>

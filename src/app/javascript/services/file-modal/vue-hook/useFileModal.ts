@@ -1,5 +1,6 @@
 import { ref } from 'vue';
 import { useModal } from '@/services/ui/vue-hook/useModal';
+import { cloneJson } from '@/services/data/json';
 import { getFiles } from '../file/api';
 
 import { StoredFile } from '../types';
@@ -34,9 +35,9 @@ export function useFileModal() {
   };
 
   /** ファイル選択時 */
-  const onSelectFile = (src: string) => {
-    console.log('onSelectImage', src);
-    modal.value.value = src;
+  const onSelectFile = (file: StoredFile) => {
+    console.log('onSelectImage', cloneJson(file));
+    modal.value.value = file.is_image ? file.file_url : file.download_url;
     modal.onCommit();
   };
 
