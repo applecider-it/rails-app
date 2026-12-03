@@ -22,7 +22,7 @@ class Users::FilesController < ApplicationController
 
         render json: {
           user_files: files_json,
-          pagination_meta: DataServices::PaginationService.pagination_meta(@user_files),
+          pagination_meta: DataServices::PaginationService.pagination_meta(@user_files, view_context),
         }
       }
     end

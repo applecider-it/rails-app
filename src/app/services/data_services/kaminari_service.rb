@@ -1,0 +1,56 @@
+# kaminari関連管理
+# 
+# scope:    Kaminariでページング済みのリレーション
+# template: コントローラーから渡すview_context
+# options:  paginateヘルパーに渡している window / outer_window / left / right など
+#
+# 参考
+# gems/kaminari-core-*/lib/kaminari/helpers/paginator.rb
+class DataServices::KaminariService
+  # ページリンクを生成
+  def self.get_pages(scope, template, **options)
+    paginator = get_paginator(scope, template, **options)
+
+    make_pages(paginator)
+  end
+
+  # ページネーターからページリンクデータ生成
+  # 
+  # ページリンクの処理がカオスなため、変な処理になっている。
+  # 具体的には、描画部分でデータ生成のようなことをしている。
+  # ライブラリーは、内部的に*_tagで使うクラスを保存し、was_truncated?で、それに合わせた処理があるため、
+  # 空でも*_tagの実行が必要なので注意。
+  def self.make_pages(paginator)
+    pages = []
+
+    paginator.each_page do |page|
+      if page.display_tag?
+        paginator.page_tag(page)
+        pages << {
+          type: :page,
+          page: page.to_i,
+          current: page.current?,
+          rel: page.rel,
+        }
+      elsif !page.was_truncated?
+        paginator.gap_tag
+        pages << { type: :gap }
+      end
+    end
+
+    pages
+  end
+
+  # ページネーター生成
+  def self.get_paginator(scope, template, **options)
+    Kaminari::Helpers::Paginator.new(
+      template,
+      current_page: scope.current_page,
+      total_pages: scope.total_pages,
+      per_page: scope.limit_value,
+      remote: false,
+      **options
+    )
+  end
+  private_class_method :get_paginator
+end

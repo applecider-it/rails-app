@@ -38,30 +38,7 @@
 %>
 <%= paginator.render do -%>
   <%
-    # ページリンクの処理がカオスなため、あらかじめデータを生成する。
-    # 具体的には、描画部分でデータ生成のようなことをしている。
-    # ライブラリーは、内部的に*_tagで使うクラスを保存し、was_truncated?で、それに合わせた処理があるため、
-    # 空でも*_tagの実行が必要なので注意。
-    #
-    # 参考
-    # gems/kaminari-core-*/lib/kaminari/helpers/paginator.rb
-    work_data[:pages] = []
-    each_page do |page|
-      if page.display_tag?
-        page_tag page
-        work_data[:pages] << {
-          type: :page,
-          page: page.to_i,
-          current: page.current?,
-          rel: page.rel,
-        }
-      elsif !page.was_truncated?
-        gap_tag
-        work_data[:pages] << {
-          type: :gap,
-        }
-      end
-    end
+    work_data[:pages] = DataServices::KaminariService.make_pages(self)
   %>
 
   <% unless current_page.out_of_range? %>

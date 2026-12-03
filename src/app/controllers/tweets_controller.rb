@@ -26,7 +26,7 @@ class TweetsController < ApplicationController
           user: { only: User.public_json_attributes }
         }
       ),
-      pagination_meta: DataServices::PaginationService.pagination_meta(@tweets),
+      pagination_meta: DataServices::PaginationService.pagination_meta(@tweets, view_context),
     }
   end
 
