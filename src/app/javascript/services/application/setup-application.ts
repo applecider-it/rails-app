@@ -1,6 +1,7 @@
 import './bootstrap/alpinejs';
 import './bootstrap/container';
 import './bootstrap/window';
+import './bootstrap/swiper';
 
 // 動作確認
 import { showToast, setIsLoading } from '@/services/ui/message';
