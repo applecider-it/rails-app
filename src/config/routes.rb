@@ -50,6 +50,9 @@ Rails.application.routes.draw do
   # ブログ
   resources :posts, path: 'blog', only: [:index, :show]
 
+  # 固定ページ
+  resources :pages, path: 'content', only: [:show]
+
   # 開発者向けページ
   get "development/index"
   get "development/ruby_test"
