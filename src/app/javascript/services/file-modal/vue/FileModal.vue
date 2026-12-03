@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import Modal from '@/services/ui/vue/popup/Modal.vue';
-import type { useImageModal } from '../vue-hook/useImageModal';
+import type { useFileModal } from '../vue-hook/useFileModal';
 
 interface Props {
-  imageModal: ReturnType<typeof useImageModal>;
+  fileModal: ReturnType<typeof useFileModal>;
 }
 
 const props = defineProps<Props>();
@@ -11,42 +11,42 @@ const props = defineProps<Props>();
 
 <template>
   <Modal
-    :isOpen="imageModal.modal.isOpen.value"
-    :onClose="imageModal.modal.onCancel"
+    :isOpen="fileModal.modal.isOpen.value"
+    :onClose="fileModal.modal.onCancel"
   >
     <h2 class="text-xl font-bold mb-2">画像</h2>
 
     <h3 class="font-bold my-2">一覧から選択</h3>
 
     <div class="min-h-20">
-      <div v-if="!imageModal.loading.value">
-        <div v-if="imageModal.pageCount.value > 0">
+      <div v-if="!fileModal.loading.value">
+        <div v-if="fileModal.pageCount.value > 0">
           <div>
-            {{ imageModal.page.value }} / {{ imageModal.pageCount.value }}
+            {{ fileModal.page.value }} / {{ fileModal.pageCount.value }}
 
             <span
-              v-if="imageModal.hasPrev()"
+              v-if="fileModal.hasPrev()"
               class="app-link-normal ml-4"
-              @click="imageModal.prev"
+              @click="fileModal.prev"
             >
               前のページ
             </span>
 
             <span
-              v-if="imageModal.hasNext()"
+              v-if="fileModal.hasNext()"
               class="app-link-normal ml-4"
-              @click="imageModal.next"
+              @click="fileModal.next"
             >
               次のページ
             </span>
           </div>
           <div class="flex flex-wrap gap-1 items-center mt-2">
             <img
-              v-for="(src, index) in imageModal.images.value"
+              v-for="(src, index) in fileModal.images.value"
               :key="index"
               :src="src"
               class="w-10 object-cover"
-              @click="imageModal.onSelectImage(src)"
+              @click="fileModal.onSelectImage(src)"
             />
           </div>
         </div>
@@ -61,11 +61,11 @@ const props = defineProps<Props>();
       <input
         type="text"
         class="app-form-input w-auto"
-        v-model="imageModal.modal.value.value"
+        v-model="fileModal.modal.value.value"
       />
 
       <button
-        @click="imageModal.modal.onCommit"
+        @click="fileModal.modal.onCommit"
         class="app-btn-primary mr-2"
         type="button"
       >
@@ -74,7 +74,7 @@ const props = defineProps<Props>();
     </div>
 
     <button
-      @click="imageModal.modal.onCancel"
+      @click="fileModal.modal.onCancel"
       class="app-btn-secondary"
       type="button"
     >

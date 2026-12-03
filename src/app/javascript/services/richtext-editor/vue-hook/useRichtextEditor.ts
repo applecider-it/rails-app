@@ -4,7 +4,7 @@ import StarterKit from '@tiptap/starter-kit';
 import { TextStyle, Color } from '@tiptap/extension-text-style';
 
 import { formatHtml } from '@/services/data/html';
-import { openImage } from '@/services/image-modal/image';
+import { openFile } from '@/services/file-modal/file';
 
 import { CustomImage, HEADING_LEVELS } from '../tiptap/parts';
 
@@ -57,7 +57,7 @@ export function useRichtextEditor(
   /** URLを入力させて、カーソル位置に画像を挿入する */
   const addImage = async () => {
     if (!editor.value) return;
-    const url = await openImage('');
+    const url = await openFile('');
     if (!url) return;
     editor.value.chain().focus().setImage({ src: url }).run();
   };

@@ -1,11 +1,11 @@
 import { ref } from 'vue';
 import { useModal } from '@/services/ui/vue-hook/useModal';
-import { getImages } from '../image/api';
+import { getFiles } from '../file/api';
 
 /**
  * 画像用モーダル
  */
-export function useImageModal() {
+export function useFileModal() {
   const modal = useModal<string>({
     onOpened: async () => {
       setImages();
@@ -21,7 +21,7 @@ export function useImageModal() {
 
   /** 画像を設定 */
   const setImages = async () => {
-    const result = await getImages(page.value);
+    const result = await getFiles(page.value);
 
     console.log({ result });
 

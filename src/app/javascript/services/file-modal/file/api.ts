@@ -2,19 +2,19 @@ import { sendApi } from '@/services/api/http';
 import { getAppInfo } from '@/services/data/html';
 
 /** 画像取得 */
-export async function getImages(page: number) {
-  console.log('getImages', { page });
+export async function getFiles(page: number) {
+  console.log('getFiles', { page });
 
   const data = {
     page,
-    images_only: 1,
+    //images_only: 1,
   };
 
   const response = await sendApi('GET', getAppInfo().stored_files_api_url, data);
 
   const result = response.data;
 
-  console.log('getImages result', result);
+  console.log('getFiles result', result);
 
   const list = [];
   for (const row of result.stored_files) {

@@ -5,15 +5,15 @@ import Toasts from '@/services/ui/vue/message/Toasts.vue';
 import Loading from '@/services/ui/vue/message/Loading.vue';
 import { useToast } from '@/services/ui/vue-hook/useToast';
 import { setupMessage } from '@/services/ui/message';
-import { setupImage } from '@/services/image-modal/image';
-import ImageModal from '@/services/image-modal/vue/ImageModal.vue';
-import { useImageModal } from '@/services/image-modal/vue-hook/useImageModal';
+import { setupFile } from '@/services/file-modal/file';
+import FileModal from '@/services/file-modal/vue/FileModal.vue';
+import { useFileModal } from '@/services/file-modal/vue-hook/useFileModal';
 
 const { toasts, showToast } = useToast();
 
 const isLoading = ref(false);
 
-const imageModal = useImageModal();
+const fileModal = useFileModal();
 
 const setIsLoading = (value: boolean) => {
   isLoading.value = value;
@@ -21,13 +21,13 @@ const setIsLoading = (value: boolean) => {
 
 onMounted(() => {
   setupMessage(showToast, setIsLoading);
-  setupImage(imageModal);
+  setupFile(fileModal);
 });
 </script>
 
 <template>
   <div>
-    <ImageModal :imageModal="imageModal" />
+    <FileModal :fileModal="fileModal" />
 
     <Toasts :toasts="toasts" />
     <Loading :isLoading="isLoading" />
