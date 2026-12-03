@@ -47,12 +47,6 @@ Rails.application.routes.draw do
   # アプリの開始画面
   get "appli_start", to: "home#appli_start", as: :appli_start
 
-  # ブログ
-  resources :posts, path: 'blog', only: [:index, :show]
-
-  # 固定ページ
-  resources :pages, path: 'content', only: [:show]
-
   # 開発者向けページ
   get "development/index"
   get "development/ruby_test"

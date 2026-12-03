@@ -8,10 +8,6 @@
 
   - soketiは、`tools`のサーバーを起動する必要がある。
 
-- ヘッドレスCMSはwordpress API。
-
-  - wordpressサーバーは、`tools`のサーバーを起動する必要がある。
-
 - アプリ化対応はPWA。
 
 ## Rails設計概要
