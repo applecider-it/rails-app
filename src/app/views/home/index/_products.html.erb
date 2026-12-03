@@ -22,21 +22,13 @@ new window.Swiper(el, {
 
   <div class="swiper" id="products">
     <div class="swiper-wrapper">
+      <% 3.times do %>
         <div class="swiper-slide">
-          <a href="<%= page_path("test") %>" class="block rounded-2xl border border-slate-300 bg-white p-6">
+          <a href="<%= page_path("test") %>" class="block rounded-2xl border border-slate-300 bg-white p-6 mx-1">
             注目の商品！！
           </a>
         </div>
-        <div class="swiper-slide">
-          <a href="<%= page_path("test") %>" class="block rounded-2xl border border-slate-300 bg-white p-6">
-            注目の商品！！
-          </a>
-        </div>
-        <div class="swiper-slide">
-          <a href="<%= page_path("test") %>" class="block rounded-2xl border border-slate-300 bg-white p-6">
-            注目の商品！！
-          </a>
-        </div>
+      <% end %>
     </div>
     <div class="swiper-pagination"></div>
     <div class="swiper-button-prev"></div>
