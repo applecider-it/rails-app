@@ -5,4 +5,5 @@ export type StoredFile = {
   file_url: string;
   download_url: string;
   is_image: boolean;
+  file_name: string;
 };

@@ -54,9 +54,9 @@ const props = defineProps<Props>();
               <span
                 @click="fileModal.onSelectFile(row.download_url)"
                 v-else
-                class="text-gray-400 flex h-10 w-10 cursor-pointer items-center justify-center border text-center"
+                class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden border px-0.2 text-center text-[9px] leading-tight break-all text-gray-600"
               >
-                File
+                <span class="line-clamp-3">{{ row.title }}</span>
               </span>
             </template>
           </div>
