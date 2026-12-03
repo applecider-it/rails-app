@@ -21,40 +21,41 @@ const changePage = (p: number) => {
 };
 
 const cssClasses = {
-  // プライマリー（md以上）
   primary: {
-    btnBase:
-      'rounded-full px-5 py-2 text-sm font-medium text-white transition cursor-pointer',
-    span: 'rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50',
-    pageBtnBase:
-      'rounded-full px-2 py-1 text-sm font-medium text-white transition cursor-pointer',
-    pageSpan:
-      'rounded-full border border-slate-300 bg-white px-2 py-1 text-sm font-medium text-slate-700 transition hover:bg-slate-50',
+    btn: {
+      btnBase:
+        'rounded-full px-5 py-2 text-sm font-medium text-white transition cursor-pointer',
+      span: 'rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50',
+    },
+    pageBtn: {
+      btnBase:
+        'rounded-full px-2 py-1 text-sm font-medium text-white transition cursor-pointer',
+      span: 'rounded-full border border-slate-300 bg-white px-2 py-1 text-sm font-medium text-slate-700 transition hover:bg-slate-50',
+    },
   },
-  // レスポンシブ（md未満）
   responsive: {
-    btnBase:
-      'rounded-full px-5 py-3 text-sm font-medium text-white transition cursor-pointer',
-    span: 'rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50',
+    btn: {
+      btnBase:
+        'rounded-full px-5 py-3 text-sm font-medium text-white transition cursor-pointer',
+      span: 'rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50',
+    },
   },
 };
 
 const stateClass = computed(() =>
-  props.isLoading
-    ? 'bg-gray-300 cursor-not-allowed'
-    : 'bg-indigo-600 hover:bg-indigo-500',
+  props.isLoading ? 'bg-gray-300' : 'bg-indigo-600 hover:bg-indigo-500',
 );
 
-const primaryBtnClass = computed(() => [
-  cssClasses.primary.btnBase,
+const btnClassPrimaryBtn = computed(() => [
+  cssClasses.primary.btn.btnBase,
   stateClass.value,
 ]);
-const primaryPageBtnClass = computed(() => [
-  cssClasses.primary.pageBtnBase,
+const btnClassPrimaryPageBtn = computed(() => [
+  cssClasses.primary.pageBtn.btnBase,
   stateClass.value,
 ]);
-const responsiveBtnClass = computed(() => [
-  cssClasses.responsive.btnBase,
+const btnClassResponsiveBtn = computed(() => [
+  cssClasses.responsive.btn.btnBase,
   stateClass.value,
 ]);
 
@@ -78,30 +79,24 @@ const isVisible = computed(
         <span>
           <span
             v-if="paginationMeta.is_first_page"
-            :class="cssClasses.primary.span"
+            :class="cssClasses.primary.btn.span"
           >
             最初
           </span>
-          <button
-            v-else
-            :disabled="isLoading"
-            :class="primaryBtnClass"
-            @click="changePage(1)"
-          >
+          <button v-else :class="btnClassPrimaryBtn" @click="changePage(1)">
             最初
           </button>
         </span>
         <span>
           <span
             v-if="paginationMeta.is_first_page"
-            :class="cssClasses.primary.span"
+            :class="cssClasses.primary.btn.span"
           >
             前へ
           </span>
           <button
             v-else
-            :disabled="isLoading"
-            :class="primaryBtnClass"
+            :class="btnClassPrimaryBtn"
             @click="changePage(paginationMeta.prev_page)"
           >
             前へ
@@ -115,13 +110,12 @@ const isVisible = computed(
           :key="item.type === 'page' ? `page-${item.page}` : `gap-${index}`"
         >
           <span v-if="item.type === 'page'">
-            <span v-if="item.current" :class="cssClasses.primary.pageSpan">
+            <span v-if="item.current" :class="cssClasses.primary.pageBtn.span">
               {{ item.page }}
             </span>
             <button
               v-else
-              :disabled="isLoading"
-              :class="primaryPageBtnClass"
+              :class="btnClassPrimaryPageBtn"
               @click="changePage(item.page)"
             >
               {{ item.page }}
@@ -135,14 +129,13 @@ const isVisible = computed(
         <span>
           <span
             v-if="paginationMeta.is_last_page"
-            :class="cssClasses.primary.span"
+            :class="cssClasses.primary.btn.span"
           >
             次へ
           </span>
           <button
             v-else
-            :disabled="isLoading"
-            :class="primaryBtnClass"
+            :class="btnClassPrimaryBtn"
             @click="changePage(paginationMeta.next_page)"
           >
             次へ
@@ -151,14 +144,13 @@ const isVisible = computed(
         <span>
           <span
             v-if="paginationMeta.is_last_page"
-            :class="cssClasses.primary.span"
+            :class="cssClasses.primary.btn.span"
           >
             最後
           </span>
           <button
             v-else
-            :disabled="isLoading"
-            :class="primaryBtnClass"
+            :class="btnClassPrimaryBtn"
             @click="changePage(paginationMeta.total_pages)"
           >
             最後
@@ -176,14 +168,13 @@ const isVisible = computed(
       <span>
         <span
           v-if="paginationMeta.is_first_page"
-          :class="cssClasses.responsive.span"
+          :class="cssClasses.responsive.btn.span"
         >
           前のページ
         </span>
         <button
           v-else
-          :disabled="isLoading"
-          :class="responsiveBtnClass"
+          :class="btnClassResponsiveBtn"
           @click="changePage(paginationMeta.prev_page)"
         >
           前のページ
@@ -200,14 +191,13 @@ const isVisible = computed(
       <span>
         <span
           v-if="paginationMeta.is_last_page"
-          :class="cssClasses.responsive.span"
+          :class="cssClasses.responsive.btn.span"
         >
           次のページ
         </span>
         <button
           v-else
-          :disabled="isLoading"
-          :class="responsiveBtnClass"
+          :class="btnClassResponsiveBtn"
           @click="changePage(paginationMeta.next_page)"
         >
           次のページ
