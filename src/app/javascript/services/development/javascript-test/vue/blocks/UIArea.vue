@@ -103,6 +103,12 @@ const loadingInlineTest = () => {
       >
         Toast 改行
       </button>
+      <button
+        class="app-btn-primary"
+        @click="showToast('<div>htmlトーストテスト</div>')"
+      >
+        Toast HTML
+      </button>
     </div>
   </div>
 </template>
