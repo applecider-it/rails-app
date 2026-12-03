@@ -22,9 +22,6 @@ Rails.application.routes.draw do
   }
 
   namespace :users do
-    # ファイル管理
-    resources :files, except: [:show]
-
     get "home/index"
   end
 
@@ -81,9 +78,11 @@ Rails.application.routes.draw do
         end
       end
 
+      # ファイル管理
+      resources :stored_files, except: [:show]
+
       scope module: :users, path: "users/:user_id", as: :users do
         resources :tweets, only: [:index]
-        resources :files, only: [:index]
       end
     end
   end

@@ -15,7 +15,6 @@ class User < ApplicationRecord
          :omniauthable, omniauth_providers: [:google_oauth2]
 
   has_many :user_tweets
-  has_many :user_files
 
   before_discard :quick_destory_all_relations
 
@@ -66,8 +65,5 @@ class User < ApplicationRecord
   private def quick_destory_all_relations
     # ツイートは論理削除
     user_tweets.kept.update_all(discarded_at: Time.current)
-
-    # ファイルは物理削除
-    user_files.destroy_all
   end
 end

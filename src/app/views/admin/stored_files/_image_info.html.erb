@@ -1,0 +1,16 @@
+<div class="border rounded-2xl p-5 shadow-md">
+  <div class="mt-5 truncate">ファイル名: <%= @stored_file.file.filename %></div>
+  <div class="mt-5">種類: <%= @stored_file.file.content_type %></div>
+  <div class="mt-5 p-2 border text-xs border-gray-400 text-gray-400"><%= simple_format(@stored_file.description) %></div>
+
+  <%# 画像の場合はプレビュー表示 %>
+  <% if @stored_file.file.image? %>
+    <div class="mt-5">
+      <%= image_tag @stored_file.file, class: "max-w-[10rem] border-10 border-gray-300 " %>
+    </div>
+  <% end %>
+
+  <div class="mt-5">
+    <%= link_to "ダウンロード", rails_blob_path(@stored_file.file, disposition: "attachment"), class: "app-btn-secondary" %>
+  </div>
+</div>

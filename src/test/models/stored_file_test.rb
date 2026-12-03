@@ -1,6 +1,6 @@
 require "test_helper"
 
-class UserFileTest < ActiveSupport::TestCase
+class StoredFileTest < ActiveSupport::TestCase
   # test "the truth" do
   #   assert true
   # end

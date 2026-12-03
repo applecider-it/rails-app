@@ -11,24 +11,6 @@ crumb :edit_user_registration do
   parent :users_home_index
 end
 
-# ファイル一覧
-crumb :users_files do
-  link "ファイル管理", users_files_path
-  parent :users_home_index
-end
-
-# ファイル新規作成
-crumb :new_users_file do
-  link "新規作成", new_users_file_path
-  parent :users_files
-end
-
-# ファイル編集
-crumb :edit_users_file do |user_file|
-  link user_file.title, edit_users_file_path(user_file)
-  parent :users_files
-end
-
 # 管理画面
 
 # ユーザー一覧
@@ -54,8 +36,19 @@ crumb :admin_users_tweets do |user|
   parent :edit_admin_user, user
 end
 
-# ユーザーファイル一覧
-crumb :admin_users_files do |user|
-  link "ファイル一覧", admin_users_files_path(user)
-  parent :edit_admin_user, user
+# ファイル一覧
+crumb :admin_stored_files do
+  link "ファイル", admin_stored_files_path
+end
+
+# ファイル新規作成
+crumb :new_admin_stored_file do
+  link "新規作成", new_admin_stored_file_path
+  parent :admin_stored_files
+end
+
+# ファイル編集
+crumb :edit_admin_stored_file do |stored_file|
+  link stored_file.title, edit_admin_stored_file_path(stored_file)
+  parent :admin_stored_files
 end

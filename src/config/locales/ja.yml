@@ -62,7 +62,7 @@ ja:
     models:
       user: "ユーザー"
       user_tweet: "ツイート"
-      user_file: "ファイル"
+      stored_file: "ファイル"
       admin_user: "管理者"
     attributes:
       user:
@@ -78,7 +78,7 @@ ja:
         last_sign_in_ip: "前回のIPアドレス"
       user_tweet:
         content: "投稿内容"
-      user_file:
+      stored_file:
         title: "タイトル"
         file: "ファイル"
       admin_user:

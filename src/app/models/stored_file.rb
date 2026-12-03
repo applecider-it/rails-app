@@ -1,11 +1,10 @@
 # frozen_string_literal: true
 
-# ユーザーファイルモデル
+# ファイルモデル
 # 
 # ドキュメント
-# /documents/models/user_file.md
-class UserFile < ApplicationRecord
-  belongs_to :user
+# /documents/models/stored_file.md
+class StoredFile < ApplicationRecord
   has_one_attached :file # Active Storageでファイルを1つ紐付け
 
   validates :title, presence: true

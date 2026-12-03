@@ -16,7 +16,7 @@ export async function getImages(page: number) {
   console.log('getImages result', result);
 
   const list = [];
-  for (const row of result.user_files) {
+  for (const row of result.stored_files) {
     list.push(row.file_url);
   }
 

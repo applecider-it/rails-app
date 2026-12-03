@@ -1,10 +1,10 @@
-<% breadcrumb :new_users_file %>
+<% breadcrumb :new_admin_stored_file %>
 
 <div class="app-container-normal">
   <h2 class="app-h2">ファイルアップロード</h2>
 
-  <%= form_with url: users_files_path, model: @user_file, local: true do |form| %>
-    <%= render "form", form: form, user_file: @user_file %>
+  <%= form_with url: admin_stored_files_path, model: @stored_file, local: true do |form| %>
+    <%= render "form", form: form, stored_file: @stored_file %>
 
     <div class="my-2">
       <%= form.submit "アップロード", class: "app-btn-primary" %>

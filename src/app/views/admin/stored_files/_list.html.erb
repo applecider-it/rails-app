@@ -1,0 +1,28 @@
+<div class="app-table-container">
+  <table class="app-table-normal">
+    <thead>
+      <tr>
+        <th><%= StoredFile.human_attribute_name(:title) %></th>
+        <th>ファイル名</th>
+        <th>サイズ</th>
+        <th>アップロード日時</th>
+        <th class="text-right">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @stored_files.each do |stored_file| %>
+        <tr>
+          <td><%= tag.span truncate(stored_file.title, length: 20), title: stored_file.title %></td>
+          <td>
+            <%= (tag.span truncate(stored_file.file.filename.to_s, length: 20), title: stored_file.file.filename.to_s) if stored_file.file.attached? %>
+          </td>
+          <td><%= number_to_human_size(stored_file.file.byte_size) if stored_file.file.attached? %></td>
+          <td><%= l(stored_file.created_at, format: :long) %></td>
+          <td class="text-right">
+            <%= link_to "編集", edit_admin_stored_file_path(stored_file), class: "app-link-normal" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

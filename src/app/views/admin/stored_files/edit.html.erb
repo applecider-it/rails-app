@@ -1,0 +1,24 @@
+<% breadcrumb :edit_admin_stored_file, @stored_file %>
+
+<div class="app-container-normal">
+  <h2 class="app-h2 truncate"><%= @stored_file.title %></h2>
+
+  <% if @stored_file.file.attached? %>
+    <div class="mb-5">
+      <%= render "image_info" %>
+    </div>
+  <% end %>
+
+  <%= form_with url: admin_stored_file_path(@stored_file), model: @stored_file, local: true do |form| %>
+    <%= render "form_update", form: form, stored_file: @stored_file %>
+
+    <div class="my-2">
+      <%= form.submit "更新", class: "app-btn-primary" %>
+    </div>
+  <% end %>
+
+  <div class="mt-20">
+    <%= button_to "削除", admin_stored_file_path(@stored_file), method: :delete,
+      onclick: "return confirm('本当に削除しますか？');", class: "app-btn-danger" %>
+  </div>
+</div>

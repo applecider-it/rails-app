@@ -15,7 +15,7 @@
 
 - [ユーザー](./models/user.md)
   - [ユーザーツイート](./models/user_tweet.md)
-  - [ユーザーファイル](./models/user_file.md)
+- [ファイル](./models/stored_file.md)
 - [管理者](./models/admin_user.md)
 
 ## 追加した要素
