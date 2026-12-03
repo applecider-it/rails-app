@@ -1,0 +1,45 @@
+<script type="module">
+const el = document.getElementById('products');
+
+new window.Swiper(el, {
+  modules: [window.SwiperModules.Navigation, window.SwiperModules.Pagination],
+  slidesPerView: 1,
+  spaceBetween: 16,
+  navigation: {
+    nextEl: el.querySelector('.swiper-button-next'),
+    prevEl: el.querySelector('.swiper-button-prev'),
+  },
+  pagination: { el: el.querySelector('.swiper-pagination'), clickable: true },
+  breakpoints: {
+    768: { slidesPerView: 2 },
+    1024: { slidesPerView: 3 },
+  },
+});
+</script>
+<section class="px-6 py-16">
+  <h2 class="text-2xl font-bold text-center text-gray-900">商品紹介など</h2>
+  <p class="my-3 text-center text-indigo-500">wordpressのヘッドレスCMSだと固定ページも利用可能です。</p>
+
+  <div class="swiper" id="products">
+    <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <a href="<%= page_path("test") %>" class="block rounded-2xl border border-slate-300 bg-white p-6">
+            注目の商品！！
+          </a>
+        </div>
+        <div class="swiper-slide">
+          <a href="<%= page_path("test") %>" class="block rounded-2xl border border-slate-300 bg-white p-6">
+            注目の商品！！
+          </a>
+        </div>
+        <div class="swiper-slide">
+          <a href="<%= page_path("test") %>" class="block rounded-2xl border border-slate-300 bg-white p-6">
+            注目の商品！！
+          </a>
+        </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+</section>
