@@ -38,12 +38,12 @@
 %>
 <%= paginator.render do -%>
   <%
-    work_data[:pages] = DataServices::KaminariService.make_pages(self)
+    work_data[:pages] = DataServices::PaginationService.make_pages(self)
   %>
 
   <% unless current_page.out_of_range? %>
     <%# プライマリーページネーション %>
-    <nav class="my-10 space-x-2 hidden md:flex justify-between" role="navigation" aria-label="pager">
+    <nav class="my-10 space-x-2 hidden md:flex justify-between items-center" role="navigation" aria-label="pager">
       <span>
         <span>
           <% if current_page.first? %>
@@ -96,7 +96,7 @@
     </nav>
 
     <%# レスポンシブページネーション %>
-    <nav class="my-10 justify-between md:hidden flex" role="navigation" aria-label="pager">
+    <nav class="my-10 justify-between md:hidden flex items-center" role="navigation" aria-label="pager">
       <span>
         <span>
           <% if current_page.first? %>

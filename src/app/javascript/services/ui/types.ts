@@ -7,6 +7,14 @@ export type Toast = {
 
 export type Toasts = Toast[];
 
+/** ページネーションのメタ情報のページ情報 */
+type PaginationMetaPage = {
+  type: 'page' | 'gap';
+  page?: number;
+  current?: boolean;
+  rel?: string;
+};
+
 /** ページネーションのメタ情報 */
 export type PaginationMeta = {
   current_page: number;
@@ -15,4 +23,8 @@ export type PaginationMeta = {
   total_pages: number;
   total_count: number;
   per_page: number;
+  is_out_of_range: boolean;
+  is_first_page: boolean;
+  is_last_page: boolean;
+  pages: PaginationMetaPage[];
 };
