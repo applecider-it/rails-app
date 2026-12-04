@@ -48,9 +48,19 @@
 const el = document.getElementById('<%= id_name %>');
 
 new window.Swiper(el, {
-  modules: [window.SwiperModules.Navigation, window.SwiperModules.Pagination],
+  modules: [
+    window.SwiperModules.Navigation,
+    window.SwiperModules.Pagination,
+    window.SwiperModules.Autoplay,
+  ],
   slidesPerView: 1,
   spaceBetween: 16,
+  //loop: true,
+  autoplay: {
+    delay: 5000,
+    disableOnInteraction: false,
+    pauseOnMouseEnter: true,
+  },
   navigation: {
     nextEl: el.querySelector('.swiper-button-next'),
     prevEl: el.querySelector('.swiper-button-prev'),
