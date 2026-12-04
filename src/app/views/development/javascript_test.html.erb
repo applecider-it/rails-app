@@ -3,15 +3,13 @@
 <div class="app-container-normal">
   <h2 class="app-h2">Javascriptテスト</h2>
 
-  <div id="vue-test-root" data-all="<%= {
+  <div id="test-root" data-all="<%= {
     name: @name,
     formData: {
-      list_val: @form.list_val,
-      radio_val: @form.radio_val,
-      datetime_val: @form.datetime_val,
+      form: @form,
       list_vals: @list_vals.to_a,
       radio_vals: @radio_vals.to_a,
-    },
+    }
   }.to_json %>">
     <%= render 'shared/message/loading' %>
   </div>

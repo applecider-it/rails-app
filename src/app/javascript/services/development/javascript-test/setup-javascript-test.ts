@@ -3,16 +3,22 @@
  */
 
 import { createApp } from 'vue';
-import TestAreaVue from './vue/TestAreaVue.vue';
+import TestArea from './vue/TestArea.vue';
 
-const el = document.getElementById('vue-test-root');
+const el = document.getElementById('test-root');
+
+import { FormData } from './types.js';
+
+type Prop = {
+  formData: FormData;
+};
 
 if (el) {
-  const all = JSON.parse(el.dataset.all);
+  const all = JSON.parse(el.dataset.all) as Prop;
 
-  console.log('vue all', all);
+  console.log('all', all);
 
-  const app = createApp(TestAreaVue, {
+  const app = createApp(TestArea, {
     formData: all.formData,
   });
   app.mount(el);
