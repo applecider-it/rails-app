@@ -1,23 +1,65 @@
 <%
-card_style = "group flex items-center gap-4 w-full sm:w-80 p-5 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md hover:border-indigo-300 transition"
-icon_style = "flex items-center justify-center w-12 h-12 rounded-lg bg-indigo-50 text-indigo-500 group-hover:bg-indigo-100 transition-colors"
-title_style = "block text-lg font-medium text-gray-700 group-hover:text-indigo-600"
-desc_style = "block text-sm text-gray-400"
+menu_items = [
+  {
+    path: edit_user_registration_path,
+    icon: 'shared/icon/user',
+    title: 'ユーザー情報更新',
+    description: 'メールアドレスやパスワードの変更'
+  },
+  {
+    path: root_path,
+    icon: 'shared/icon/bag',
+    title: 'ダミー１',
+    description: 'テキストテキストテキストテキスト'
+  },
+  {
+    path: root_path,
+    icon: 'shared/icon/chat',
+    title: 'ダミー２',
+    description: 'テキストテキストテキストテキスト'
+  },
+  {
+    path: root_path,
+    icon: 'shared/icon/file',
+    title: 'ダミー３',
+    description: 'テキストテキストテキストテキスト'
+  },
+  {
+    path: root_path,
+    icon: 'shared/icon/home',
+    title: 'ダミー４',
+    description: 'テキストテキストテキストテキスト'
+  },
+  {
+    path: root_path,
+    icon: 'shared/icon/tweet',
+    title: 'ダミー５',
+    description: 'テキストテキストテキストテキスト'
+  },
+  {
+    path: root_path,
+    icon: 'shared/icon/upload',
+    title: 'ダミー６',
+    description: 'テキストテキストテキストテキスト'
+  },
+]
 %>
 <div class="app-container-normal">
   <h2 class="app-h2">アカウント設定</h2>
 
-  <div class="flex flex-wrap gap-4">
-    <%= link_to edit_user_registration_path, class: card_style do %>
-      <span class="<%= icon_style %>">
-        <span class="w-6 h-6">
-          <%= render 'shared/icon/user' %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+    <% menu_items.each do |item| %>
+      <a href="<%= item[:path] %>" class="group flex items-center gap-4 w-full p-5 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md hover:border-indigo-300 transition">
+        <span class="flex shrink-0 items-center justify-center w-12 h-12 rounded-lg bg-indigo-50 text-indigo-500 group-hover:bg-indigo-100 transition-colors">
+          <span class="w-6 h-6">
+            <%= render item[:icon] %>
+          </span>
         </span>
-      </span>
-      <span class="flex-1">
-        <span class="<%= title_style %>">ユーザー情報更新</span>
-        <span class="<%= desc_style %>">メールアドレスやパスワードの変更</span>
-      </span>
+        <span class="flex-1 min-w-0">
+          <span class="block text-lg font-medium text-gray-700 group-hover:text-indigo-600"><%= item[:title] %></span>
+          <span class="block text-sm text-gray-400"><%= item[:description] %></span>
+        </span>
+      </a>
     <% end %>
   </div>
 </div>
