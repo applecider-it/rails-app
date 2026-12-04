@@ -7,7 +7,7 @@ defineProps<{
 
 <template>
   <div
-    class="fixed inset-0 bg-black/50 flex justify-center items-center z-50 transition-opacity duration-500 ease-in-out"
+    class="fixed inset-0 bg-black/50 flex justify-center items-center z-60 transition-opacity duration-500 ease-in-out"
     :class="
       isOpen
         ? 'opacity-100 pointer-events-auto'

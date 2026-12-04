@@ -136,6 +136,16 @@ window.App.funcs <- Viewから直接利用したい関数を登録する
 
 直接JSで、ViteとViewの橋渡しをする。
 
+## z-index
+
+ヘッダー: 30
+
+トースト: 50
+
+モーダル: 60
+
+ローディング: 70
+
 ## その他
 
 - `/config/locales/ja.yml`の、`errors.format`を`"%{message}"`にすることで、エラーメッセージを自由に組み立てられるようにしています。
