@@ -1,6 +1,10 @@
 import '@/services/application/bootstrap/container';
 import '@/services/application/bootstrap/window';
 
+import { toastConfig } from '@/services/ui/message';
+
+toastConfig().layerTopClass = 'top-12';
+
 console.log('admin/application init');
 
 // 動作確認
@@ -14,6 +18,6 @@ console.log('auth admin user', adminUser);
 /*
 setTimeout(() => {
   showToast('Test');
-  setIsLoading(true);
+  //setIsLoading(true);
 }, 1000);
  */
