@@ -94,4 +94,7 @@ Rails.application.routes.draw do
       match "development/richtext_editor_test", via: [:get, :post]
     end
   end
+
+  # ジョブ管理
+  mount MissionControl::Jobs::Engine, at: "/admin_secret_jobs"
 end

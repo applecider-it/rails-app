@@ -103,6 +103,18 @@ AdminUser.create!(email: 'prod@example.com', password: 'prodprod', password_conf
 foreman start -f Procfile.prod
 
 
+ジョブ管理画面
+
+ログインユーザー作成
+
+(set -a; source .env; set +a; RAILS_ENV=production bin/rails mission_control:jobs:authentication:configure)
+
+credentialsの中身確認
+
+EDITOR="vi" bin/rails credentials:edit
+
+http://localhost:3000/admin_secret_jobs
+
 -----------------------------------
 
 カスタムジェネレーター
