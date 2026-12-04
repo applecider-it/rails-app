@@ -24,7 +24,7 @@ class DataServices::PaginationService::PaginatorForPagelink
 
   # 関連するページをPageProxyとして列挙する
   def each_page
-    relevant_pages(@window_options).each do |page|
+    relevant_pages.each do |page|
       yield PageProxy.new(@window_options, page, @last)
     end
   end
@@ -50,13 +50,15 @@ class DataServices::PaginationService::PaginatorForPagelink
   # 「+ 1」のページは、リンクとして出すか gap にするかを display_tag? で判定するために含めている。
   # 例: total_pages: 20, current_page: 10, window: 2, left: 1, right: 1 の場合
   #   => [1, 2, 7, 8, 9, 10, 11, 12, 13, 19, 20]
-  private def relevant_pages(options)
-    left_window_plus_one = [*1..options[:left] + 1]
-    right_window_plus_one = [*options[:total_pages] - options[:right]..options[:total_pages]]
-    inside_window_plus_each_sides = [*options[:current_page] - options[:window] - 1..options[:current_page] + options[:window] + 1]
+  private def relevant_pages
+    options = @window_options
 
-    (left_window_plus_one | inside_window_plus_each_sides | right_window_plus_one)
-      .sort
-      .reject { |x| (x < 1) || (x > options[:total_pages]) }
+    left_window_plus_one = [*1..(options[:left] + 1)]
+    right_window_plus_one = [*(options[:total_pages] - options[:right])..options[:total_pages]]
+    inside_window_plus_each_sides = [*(options[:current_page] - options[:window] - 1)..(options[:current_page] + options[:window] + 1)]
+
+    (left_window_plus_one | inside_window_plus_each_sides | right_window_plus_one)  # 3つの配列を1つにまとめつつ、重複を取り除く
+      .sort # 昇順に並べ替える
+      .reject { |x| (x < 1) || (x > options[:total_pages]) }  # 「1未満」か「total_pages より大きい数字」を取り除く
   end
 end
