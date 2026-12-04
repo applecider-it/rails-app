@@ -87,9 +87,6 @@ Rails.application.configure do
 
   # アプリケーション独自の設定
 
-  # WebSocketサーバーホスト名
-  config.x.ws_server_host = 'localhost:3030'
-
   # RedisのURL
   config.x.redis_url = 'redis://127.0.0.1:6379/0'
 end

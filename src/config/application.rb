@@ -36,12 +36,6 @@ module Myapp
 
     # アプリケーション独自の設定
 
-    # WebSocketサーバーホスト名
-    config.x.ws_server_host = ''
-
-    # WebSocketサーバーのRedis Pub/Subチャンネル名
-    config.x.ws_redis_publish_channel = 'broadcast'
-
     # RedisのURL
     config.x.redis_url = ''
 

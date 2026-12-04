@@ -77,25 +77,27 @@ bin/rails s -p 3000
 
 -----------------------------------
 
-本番環境
+ローカルで、本番環境の動作確認
 
 DB
 
-RAILS_ENV=production bin/rails db:create
+(set -a; source .env; set +a; RAILS_ENV=production bin/rails db:create)
 
-RAILS_ENV=production bin/rails db:migrate
+(set -a; source .env; set +a; RAILS_ENV=production bin/rails db:migrate)
 
-RAILS_ENV=production bin/rails db:seed
+(set -a; source .env; set +a; RAILS_ENV=production bin/rails db:seed)
 
 
-RAILS_ENV=production bin/rails console
+本番環境では、seedで管理者ができないのでこれが必要
+
+(set -a; source .env; set +a; RAILS_ENV=production bin/rails console)
 
 AdminUser.create!(email: 'prod@example.com', password: 'prodprod', password_confirmation: 'prodprod')
 
 
 ビルド
 
-RAILS_ENV=production rails assets:precompile
+(set -a; source .env; set +a; RAILS_ENV=production rails assets:precompile)
 
 
 foreman start -f Procfile.prod
