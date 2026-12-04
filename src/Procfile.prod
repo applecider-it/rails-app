@@ -1,4 +1,5 @@
 
 web: (set -a; source .env; set +a; RAILS_ENV=production bin/rails s -p 3000)
+job: (set -a; source .env; set +a; RAILS_ENV=production bin/jobs)
 #log: tail -f ./log/production.log
 
