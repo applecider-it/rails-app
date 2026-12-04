@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, nextTick } from 'vue';
 
 import LoadingInline from '@/services/ui/vue/message/LoadingInline.vue';
 import Pagination from '@/services/ui/vue/nav/Pagination.vue';
@@ -19,6 +19,7 @@ const tweetContainers = ref<TweetContainer[]>([]);
 const page = ref(1);
 const keyword = ref('');
 const paginationMeta = ref<PaginationMeta | null>(null);
+const target = ref(null);
 
 /** 一覧を最新にする */
 const refreshList = async (): Promise<void> => {
@@ -38,15 +39,20 @@ const refreshList = async (): Promise<void> => {
 
   paginationMeta.value = data.pagination_meta;
 
+  await nextTick();
+
+  if (isInit.value)
+    target.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   isInit.value = true;
 };
 
-const changePage = (p: number) => {
+const changePage = async (p: number) => {
   console.log('changePage', p);
 
   page.value = p;
 
-  refreshList();
+  await refreshList();
 };
 
 /** Enterキー */
@@ -62,7 +68,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <h3 class="app-h3">ツイート一覧</h3>
+    <h3 class="app-h3 scroll-mt-2" ref="target">ツイート一覧</h3>
 
     <div v-if="isInit">
       <div>
