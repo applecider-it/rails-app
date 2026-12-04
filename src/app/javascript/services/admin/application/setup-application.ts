@@ -3,21 +3,14 @@ import '@/services/application/bootstrap/window';
 
 import { toastConfig } from '@/services/ui/message';
 
-toastConfig().layerTopClass = 'top-12';
-
-console.log('admin/application init');
+// トースト設定変更
+toastConfig().layerTopClass = 'top-13';
 
 // 動作確認
-import { showToast, setIsLoading } from '@/services/ui/message';
+
+console.log('admin/application init');
 
 import { getCurrentAdminUser } from './application';
 
 const adminUser = getCurrentAdminUser();
 console.log('auth admin user', adminUser);
-
-/*
-setTimeout(() => {
-  showToast('Test');
-  //setIsLoading(true);
-}, 1000);
- */
