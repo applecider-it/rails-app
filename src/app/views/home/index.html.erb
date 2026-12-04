@@ -1,14 +1,14 @@
 <%# ヒーロー %>
-<%= render "home/index/top" %>
+<%= render "#{controller_path}/index/top" %>
 
 <%# 特徴 %>
-<%= render "home/index/features" %>
+<%= render "#{controller_path}/index/features" %>
 
-<%# Swiper %>
-<%= render "home/index/swiper" %>
+<%# 製品 %>
+<%= render "#{controller_path}/index/products" %>
 
 <%# CTA（未ログイン時のみ） %>
-<%= render "home/index/cta" %>
+<%= render "#{controller_path}/index/cta" %>
 
 <div class="app-container-normal">
   <p><%= link_to 'development', development_index_path, class: "app-link-normal" %></p>
