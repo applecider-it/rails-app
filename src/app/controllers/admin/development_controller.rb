@@ -9,4 +9,8 @@ class Admin::DevelopmentController < Admin::BaseController
     initail_content = form_service.initail_content
     @content = params.fetch(:content, initail_content)
   end
+
+  # Javascript動作確認
+  def javascript_test
+  end
 end

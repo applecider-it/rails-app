@@ -92,6 +92,7 @@ Rails.application.routes.draw do
 
       get "development/index"
       match "development/richtext_editor_test", via: [:get, :post]
+      get "development/javascript_test"
     end
   end
 
