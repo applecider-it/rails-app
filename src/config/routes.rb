@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   end
 
   # ユーザー関連
-  devise_for :users, controllers: {
+  devise_for :users, path: "account", controllers: {
     sessions: 'users/sessions',
     registrations: 'users/registrations',
     passwords: 'users/passwords',
@@ -21,8 +21,9 @@ Rails.application.routes.draw do
     omniauth_callbacks: "users/omniauth_callbacks"
   }
 
-  namespace :users do
-    get "home/index"
+  # マイページ
+  namespace :mypage do
+    get "/" => "home#index", as: :home
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -68,7 +69,7 @@ Rails.application.routes.draw do
 
   # 管理画面
   scope "/admin_secret" do
-    devise_for :admin_users, skip: [:unlocks], controllers: {
+    devise_for :admin_users, path: "account", skip: [:unlocks], controllers: {
       sessions: 'admin/admin_users/sessions',
     }
 

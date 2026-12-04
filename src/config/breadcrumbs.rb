@@ -2,7 +2,7 @@
 
 # アカウント設定
 crumb :users_home_index do
-  link "アカウント設定", users_home_index_path
+  link "アカウント設定", mypage_home_path
 end
 
 # ユーザー情報更新
