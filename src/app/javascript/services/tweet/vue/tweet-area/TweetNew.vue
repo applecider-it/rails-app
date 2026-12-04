@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, nextTick } from 'vue';
 
 import { setIsLoading, showToast } from '@/services/ui/message';
 import FieldError from '@/services/form/vue/FieldError.vue';
@@ -16,6 +16,7 @@ const props = defineProps<{
 
 const content = ref<string>('');
 const errors = ref<Errors>({});
+const textareaRef = ref<HTMLTextAreaElement | null>(null);
 
 onMounted(() => {
   console.log('init new');
@@ -35,6 +36,10 @@ const onSubmit = async () => {
     content.value = '';
 
     props.tweetClient.refreshList();
+
+    // フォーカスを戻す
+    await nextTick();
+    textareaRef.value?.focus();
   } catch (error: any) {
     if (error.response?.status === 422) {
       errors.value = error.response.data.errors;
@@ -51,6 +56,7 @@ const onSubmit = async () => {
 
     <form @submit.prevent="onSubmit">
       <textarea
+        ref="textareaRef"
         rows="3"
         class="app-form-input"
         placeholder="What's happening?"
@@ -59,7 +65,7 @@ const onSubmit = async () => {
       />
       <FieldError :errors="errors" field="content" />
 
-      <button type="submit" class="mt-2 app-btn-primary">確認</button>
+      <button type="submit" class="mt-2 app-btn-primary">送信</button>
     </form>
   </div>
 </template>

@@ -49,6 +49,11 @@ const changePage = (p: number) => {
   refreshList();
 };
 
+/** Enterキー */
+const onKeydown = (e: KeyboardEvent): void => {
+  if (e.key === 'Enter') refreshList();
+};
+
 onMounted(() => {
   props.tweetClient.refreshList = refreshList;
   props.tweetClient.refreshList();
@@ -61,7 +66,12 @@ onMounted(() => {
 
     <div v-if="isInit">
       <div>
-        <input type="text" class="app-form-input w-auto" v-model="keyword" />
+        <input
+          type="text"
+          class="app-form-input w-auto"
+          v-model="keyword"
+          @keydown="onKeydown"
+        />
         <button class="app-btn-primary ml-2" @click="refreshList">検索</button>
       </div>
 
