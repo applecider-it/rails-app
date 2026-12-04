@@ -2,7 +2,7 @@
 
 # kaminari関連管理
 #
-# 参考（構造の元）
+# 参考
 # gems/kaminari-core-*/lib/kaminari/helpers/paginator.rb
 class DataServices::PaginationService
   # ページネーターからページリンクデータ生成
@@ -11,6 +11,8 @@ class DataServices::PaginationService
   # 具体的には、描画部分でデータ生成のようなことをしている。
   # ライブラリーは、内部的に*_tagで使うクラスを保存し、was_truncated?で、それに合わせた処理があるため、
   # 空でも*_tagの実行が必要なので注意。
+  # 
+  # paginatorは、ライブラリーの場合でも、ページリンク生成専用クラスの場合でも同じように動く
   def self.make_pages(paginator)
     pages = []
 
@@ -39,9 +41,11 @@ class DataServices::PaginationService
     )
   end
 
-  # ライブラリーからページネーションのメタ情報
-   # 
+  # ライブラリーを使い、ページネーションのメタ情報
+  # 
   # templateには、コントローラーから、view_contextを渡す
+  # 
+  # pagination_metaが動作しなくなった場合でも、こちらなら多分動くと思う。
   def self.pagination_meta_by_lib(collection, template, **options)
     collection_meta(collection).merge(
       pages: get_pages_by_lib(collection, template, **options)
@@ -78,7 +82,7 @@ class DataServices::PaginationService
   end
   private_class_method :get_pages
 
-  # ライブラリーからページリンクを生成
+  # ライブラリーを使い、ページリンクを生成
   def self.get_pages_by_lib(scope, template, **options)
     paginator = Kaminari::Helpers::Paginator.new(
       template,

@@ -23,11 +23,6 @@ class DataServices::PaginationService::PaginatorForPagelink
   end
 
   # 関連するページをPageProxyとして列挙する
-  # 全ページではなく、パジネーターの表示に関係しそうなページだけを列挙する。
-  # 関連ページ:
-  # * 左外側ウィンドウ + gap表示用に1つ
-  # * 内側ウィンドウ + gap表示用に左右1つずつ
-  # * 右外側ウィンドウ + gap表示用に1つ
   def each_page
     relevant_pages(@window_options).each do |page|
       yield PageProxy.new(@window_options, page, @last)
@@ -43,9 +38,19 @@ class DataServices::PaginationService::PaginatorForPagelink
     @last = :gap
   end
 
-  private
-
-  def relevant_pages(options)
+  # 表示の判断対象になるページ番号の配列を返す
+  #
+  # 全ページではなく、ページネーションの表示に関係しそうなページだけを対象にする。
+  # 対象は次の3つの和集合（重複は除く）で、1未満・total_pages超過は除外して昇順に並べる。
+  #
+  # * 左外側ウィンドウ + 1ページ（gap表示の判定用）
+  # * 現在ページの内側ウィンドウ + 左右1ページずつ（gap表示の判定用）
+  # * 右外側ウィンドウ + 1ページ（gap表示の判定用）
+  #
+  # 「+ 1」のページは、リンクとして出すか gap にするかを display_tag? で判定するために含めている。
+  # 例: total_pages: 20, current_page: 10, window: 2, left: 1, right: 1 の場合
+  #   => [1, 2, 7, 8, 9, 10, 11, 12, 13, 19, 20]
+  private def relevant_pages(options)
     left_window_plus_one = [*1..options[:left] + 1]
     right_window_plus_one = [*options[:total_pages] - options[:right]..options[:total_pages]]
     inside_window_plus_each_sides = [*options[:current_page] - options[:window] - 1..options[:current_page] + options[:window] + 1]
