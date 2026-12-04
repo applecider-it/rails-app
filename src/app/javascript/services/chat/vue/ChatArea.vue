@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, nextTick } from 'vue';
 
 import { ChatMessage, PusherUser } from '../types';
 import type ChatClient from '../ChatClient';
@@ -12,6 +12,7 @@ const props = defineProps<{
 const message = ref<string>('');
 const messages = ref<ChatMessage[]>([]);
 const userList = ref<PusherUser[]>([]);
+const inputRef = ref<HTMLInputElement | null>(null);
 
 /** 逆順メッセージ */
 const reversedMessages = computed<ChatMessage[]>(() => {
@@ -28,6 +29,10 @@ const sendMessage = async () => {
   try {
     await props.chatClient.sendMessage(message.value.trim());
     message.value = '';
+
+    // フォーカスを戻す
+    await nextTick();
+    inputRef.value?.focus();
   } catch (error: any) {
     if (error.response?.status === 422) {
       showToast(error.response.data.errors.message[0]);
@@ -52,6 +57,7 @@ onMounted(() => {
   <div>
     <div class="flex flex-wrap gap-3">
       <input
+        ref="inputRef"
         type="text"
         class="app-form-input"
         style="max-width: 30rem"
