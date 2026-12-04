@@ -9,7 +9,7 @@ import { setupFile } from '@/services/file-modal/file';
 import FileModal from '@/services/file-modal/vue/FileModal.vue';
 import { useFileModal } from '@/services/file-modal/vue-hook/useFileModal';
 
-const { toasts, showToast } = useToast();
+const toast = useToast();
 
 const isLoading = ref(false);
 
@@ -20,7 +20,7 @@ const setIsLoading = (value: boolean) => {
 };
 
 onMounted(() => {
-  setupMessage(showToast, setIsLoading);
+  setupMessage(toast, setIsLoading);
   setupFile(fileModal);
 });
 </script>
@@ -29,7 +29,7 @@ onMounted(() => {
   <div>
     <FileModal :fileModal="fileModal" />
 
-    <Toasts :toasts="toasts" />
+    <Toasts :toast="toast" />
     <Loading :isLoading="isLoading" />
   </div>
 </template>

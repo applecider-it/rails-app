@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { ref, reactive } from 'vue';
 import type { Toast } from '../types';
 
 let cnt = 0;
@@ -6,6 +6,10 @@ let cnt = 0;
 /** トースト用フック */
 export function useToast() {
   const toasts = ref<Toast[]>([]);
+
+  const toastConfig = reactive({
+    layerTopClass: 'top-15 md:top-20',
+  });
 
   /** トースト追加 */
   function showToast(message: string, type: string = 'notice') {
@@ -22,5 +26,6 @@ export function useToast() {
   return {
     toasts,
     showToast,
+    toastConfig,
   };
 }

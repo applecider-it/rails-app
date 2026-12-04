@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { Toasts, Toast } from '../../types';
+import { useToast } from '../../vue-hook/useToast';
 
 defineProps<{
-  toasts: Toasts;
+  toast: ReturnType<typeof useToast>;
 }>();
 
 function computedClass(toast: Toast) {
@@ -36,9 +37,16 @@ function computedClass(toast: Toast) {
   <TransitionGroup
     name="toast"
     tag="div"
-    class="fixed top-4 right-4 z-50 flex flex-col items-end gap-3"
+    :class="
+      `fixed right-4 z-50 flex flex-col items-end gap-3 ` +
+      toast.toastConfig.layerTopClass
+    "
   >
-    <div v-for="toast in toasts" :key="toast.id" :class="computedClass(toast)">
+    <div
+      v-for="toast in toast.toasts.value"
+      :key="toast.id"
+      :class="computedClass(toast)"
+    >
       {{ toast.message }}
     </div>
   </TransitionGroup>

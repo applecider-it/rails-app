@@ -1,20 +1,27 @@
+import { useToast } from './vue-hook/useToast';
+
 /** トースト出力 */
-let showToastStatic: (message: string, type?: string) => void;
+let toastStatic: ReturnType<typeof useToast>;
 /** ローディング画面のオンオフ */
 let setIsLoadingStatic: (value: boolean) => void;
 
 /** メッセージ管理のセットアップ */
 export function setupMessage(
-  showToastArg: (message: string, type?: string) => void,
+  toastArg: ReturnType<typeof useToast>,
   setIsLoadingArg: (value: boolean) => void,
 ) {
-  showToastStatic = showToastArg;
+  toastStatic = toastArg;
   setIsLoadingStatic = setIsLoadingArg;
 }
 
 /** トースト出力 */
 export function showToast(message: string, type: string = 'notice') {
-  showToastStatic(message, type);
+  toastStatic.showToast(message, type);
+}
+
+/** トースト設定 */
+export function toastConfig() {
+  return toastStatic.toastConfig;
 }
 
 /** ローディング画面のオンオフ */
