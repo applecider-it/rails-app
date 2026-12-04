@@ -148,6 +148,14 @@ window.App.funcs <- Viewから直接利用したい関数を登録する
 
 ローディング: 100
 
+## システムで利用するmetaタグ
+
+user: ログイン中のユーザー情報
+
+admin-user: ログイン中の管理者情報
+
+app-info: アプリケーション情報
+
 ## その他
 
 - `/config/locales/ja.yml`の、`errors.format`を`"%{message}"`にすることで、エラーメッセージを自由に組み立てられるようにしています。

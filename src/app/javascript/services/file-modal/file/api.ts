@@ -16,7 +16,7 @@ export async function getFiles(page: number) {
 
   const response = await sendApi(
     'GET',
-    getAppInfo().stored_files_api_url,
+    getAppInfo().urls.stored_files_api_url,
     data,
   );
 

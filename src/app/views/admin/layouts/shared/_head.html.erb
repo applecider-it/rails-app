@@ -20,6 +20,4 @@
   <meta name="admin-user" data-json="<%= current_admin_user.to_json(only: AdminUser.public_json_attributes) %>">
 <% end %>
 
-<meta name="app-info" data-json="<%= {
-  stored_files_api_url: admin_stored_files_path
-}.to_json %>">
+<meta name="app-info" data-json="<%= DataServices::HtmlService.app_info_for_html_admin.to_json %>">
