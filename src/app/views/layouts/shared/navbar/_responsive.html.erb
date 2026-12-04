@@ -3,7 +3,10 @@ link_style = "block px-3 py-2 text-gray-600 bg-indigo-50 hover:text-indigo-500 c
 %>
 <header class="bg-white shadow-md md:hidden z-30" x-data="{ open:false }">
   <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-    <a href="/">
+    <a href="/" class="flex items-center gap-1">
+      <div class="size-7 text-indigo-500">
+        <%= render 'shared/icon/app' %>
+      </div>
       <div
         class="text-xl font-bold bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent"
       >
