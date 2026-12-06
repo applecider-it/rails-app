@@ -15,7 +15,7 @@ export default class TweetClient {
   /**
    * 新しいツイート送信
    */
-  async sendTweet(content: string) {
+  public async sendTweet(content: string) {
     const data: any = { content };
 
     const response = await sendApi('POST', '/tweets', data);
@@ -24,7 +24,7 @@ export default class TweetClient {
   }
 
   /** 一覧取得 */
-  async getList(page: number, keyword: string) {
+  public async getList(page: number, keyword: string) {
     const response = await sendApi('GET', '/tweets/list', { page, keyword });
 
     return response.data;
