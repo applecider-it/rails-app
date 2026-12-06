@@ -4,10 +4,9 @@ import StarterKit from '@tiptap/starter-kit';
 import { TextStyle, Color } from '@tiptap/extension-text-style';
 
 import { formatHtml } from '@/services/data/html';
-import { openFile } from '@/services/file-modal/file';
-import { isImageUrl, getFileName } from '@/services/data/str';
 
 import { CustomImage, HEADING_LEVELS } from '../tiptap/parts';
+import { addFileToEditor } from '../tiptap/file';
 
 /**
  * TipTapエディタのロジックをまとめたcomposable。
@@ -57,37 +56,7 @@ export function useRichtextEditor(
 
   /** ファイルを選択して、画像ならそのまま挿入、それ以外はダウンロードリンクを挿入する */
   const addFile = async () => {
-    if (!editor.value) return;
-    const url = await openFile('');
-    if (!url) return;
-
-    const chain = editor.value.chain().focus();
-
-    if (isImageUrl(url)) {
-      chain.setImage({ src: url }).run();
-      return;
-    }
-
-    chain
-      .insertContent([
-        {
-          type: 'text',
-          text: getFileName(url) || url,
-          marks: [
-            {
-              type: 'link',
-              attrs: {
-                href: url,
-                target: '_blank',
-                rel: 'noopener noreferrer',
-              },
-            },
-          ],
-        },
-        // リンクの後ろに続けて入力できるよう、マークなしの空白を足す
-        { type: 'text', text: ' ' },
-      ])
-      .run();
+    addFileToEditor(editor)
   };
 
   /** カーソル位置のブロック種別（paragraph または 見出しレベル）を返す */
