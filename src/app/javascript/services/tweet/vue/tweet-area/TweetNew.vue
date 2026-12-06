@@ -35,7 +35,7 @@ const onSubmit = async () => {
 
     content.value = '';
 
-    props.tweetClient.refreshList();
+    props.tweetClient.refreshList({ resetPage: true });
 
     // フォーカスを戻す
     await nextTick();

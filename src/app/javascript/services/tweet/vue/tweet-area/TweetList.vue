@@ -9,6 +9,7 @@ import { PaginationMeta } from '@/services/ui/types';
 
 import { TweetContainer, Tweet } from '../../types';
 import type TweetClient from '../../TweetClient';
+import { RefreshListOptions } from '../../TweetClient';
 
 const props = defineProps<{
   tweetClient: TweetClient;
@@ -23,7 +24,9 @@ const paginationMeta = ref<PaginationMeta | null>(null);
 const target = ref(null);
 
 /** 一覧を最新にする */
-const refreshList = async (scroll = false): Promise<void> => {
+const refreshList = async (options: RefreshListOptions = {}): Promise<void> => {
+  if (options.resetPage) page.value = 1;
+
   isLoading.value = true;
   const data = await props.tweetClient.getList(page.value, keyword.value);
   isLoading.value = false;
@@ -42,7 +45,7 @@ const refreshList = async (scroll = false): Promise<void> => {
 
   isInit.value = true;
 
-  if (scroll) {
+  if (options.scroll) {
     await nextTick();
     target.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -53,12 +56,12 @@ const changePage = async (p: number) => {
 
   page.value = p;
 
-  await refreshList(true);
+  await refreshList({ scroll: true });
 };
 
 /** Enterキー */
 const onKeydown = (e: KeyboardEvent): void => {
-  if (e.key === 'Enter') refreshList();
+  if (e.key === 'Enter') refreshList({ resetPage: true });
 };
 
 onMounted(() => {
@@ -79,7 +82,10 @@ onMounted(() => {
           v-model="keyword"
           @keydown="onKeydown"
         />
-        <button class="app-btn-primary ml-2" @click="refreshList()">
+        <button
+          class="app-btn-primary ml-2"
+          @click="refreshList({ resetPage: true })"
+        >
           検索
         </button>
       </div>

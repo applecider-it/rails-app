@@ -1,11 +1,16 @@
 import { sendApi } from '@/services/api/http';
 
+export type RefreshListOptions = {
+  scroll?: boolean;
+  resetPage?: boolean;
+};
+
 /**
  * ツイートクライアント
  */
 export default class TweetClient {
   /** 一覧を最新の状態にする */
-  public refreshList: Function;
+  public refreshList:  (options?: RefreshListOptions) => Promise<void>;
 
   /**
    * 新しいツイート送信
