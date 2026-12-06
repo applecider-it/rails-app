@@ -28,9 +28,5 @@ const loadingTest = () => {
         Toast
       </button>
     </div>
-
-    <div class="mt-5 h-250 bg-gray-300">
-      スクロールテスト用スペース
-    </div>
   </div>
 </template>

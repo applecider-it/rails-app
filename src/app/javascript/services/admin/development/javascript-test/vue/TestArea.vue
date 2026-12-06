@@ -2,6 +2,7 @@
 /** vueテスト用コンポーネント */
 
 import UIArea from './blocks/UIArea.vue';
+import FileModalArea from './blocks/FileModalArea.vue';
 
 interface Props {}
 
@@ -15,5 +16,11 @@ const blockStyle = 'border-gray-600 border p-6 rounded-3xl shadow-lg';
     <div :class="blockStyle">
       <UIArea />
     </div>
+
+    <div :class="blockStyle">
+      <FileModalArea />
+    </div>
   </div>
+
+  <div class="mt-5 h-250 bg-gray-300">スクロールテスト用スペース</div>
 </template>
