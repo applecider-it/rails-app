@@ -7,6 +7,7 @@ import { formatHtml } from '@/services/data/html';
 
 import { CustomImage, HEADING_LEVELS } from '../tiptap/parts';
 import { addFileToEditor } from '../tiptap/file';
+import { Columns, Column } from '../tiptap/extensions/Columns';
 
 /**
  * TipTapエディタのロジックをまとめたcomposable。
@@ -35,7 +36,7 @@ export function useRichtextEditor(
     // StarterKit: 基本機能（太字・斜体・リストなど）
     // CustomImage: style属性を保持できる画像
     // TextStyle + Color: 文字色の変更
-    extensions: [StarterKit, CustomImage, TextStyle, Color],
+    extensions: [StarterKit, CustomImage, TextStyle, Color, Columns, Column],
     // エディタで編集されるたびに、整形したHTMLを htmlContent に反映する
     onUpdate: async ({ editor }) => {
       htmlContent.value = await formatHtml(editor.getHTML());
@@ -56,7 +57,7 @@ export function useRichtextEditor(
 
   /** ファイルを選択して、画像ならそのまま挿入、それ以外はダウンロードリンクを挿入する */
   const addFile = async () => {
-    addFileToEditor(editor)
+    addFileToEditor(editor);
   };
 
   /** カーソル位置のブロック種別（paragraph または 見出しレベル）を返す */

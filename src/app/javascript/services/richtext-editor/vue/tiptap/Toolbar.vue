@@ -4,6 +4,7 @@ import type { Editor } from '@tiptap/vue-3';
 import ListIcon from '@/services/ui/vue/icon/ListIcon.vue';
 import NumIcon from '@/services/ui/vue/icon/NumIcon.vue';
 import FileIcon from '@/services/ui/vue/icon/FileIcon.vue';
+import ColumnsIcon from '@/services/ui/vue/icon/ColumnsIcon.vue';
 
 import { COLORS, BLOCK_OPTIONS } from '../../tiptap/parts';
 
@@ -70,6 +71,17 @@ const btnUnactiveClass =
         type="button"
       >
         I
+      </button>
+
+      <button
+        @click="editor.chain().focus().insertColumns().run()"
+        :class="[
+          btnClass,
+          editor.isActive('columns') ? btnActiveClass : btnUnactiveClass,
+        ]"
+        type="button"
+      >
+        <ColumnsIcon class="size-4" />
       </button>
 
       <button
