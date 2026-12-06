@@ -1,5 +1,3 @@
-import { ref, onBeforeUnmount } from 'vue';
-
 import { HEADING_LEVELS } from '../../richtext-editor/parts';
 import { addFileToEditor } from '../../richtext-editor/file';
 
@@ -33,11 +31,6 @@ export function useParts(editor: Editor) {
       chain.setHeading({ level: Number(value) as 2 | 3 | 4 }).run();
     }
   };
-
-  // コンポーネント破棄時にエディタを破棄し、メモリリークを防ぐ
-  onBeforeUnmount(() => {
-    editor.value?.destroy();
-  });
 
   return {
     addFile,

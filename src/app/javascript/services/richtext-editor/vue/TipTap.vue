@@ -11,15 +11,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const {
-  editor,
-  isCodeView,
-  htmlContent,
-  toggleView,
-  addFile,
-  currentBlock,
-  changeBlock,
-} = useRichtextEditor(props.initialValue, props.callback);
+const richtextEditor = useRichtextEditor(props.initialValue, props.callback);
 
 onMounted(() => {
   //addFile(); // File処理実装時に有効化すると便利
@@ -30,24 +22,17 @@ onMounted(() => {
   <div
     class="border border-gray-300 rounded-lg shadow-xs overflow-hidden bg-white"
   >
-    <Toolbar
-      :editor="editor"
-      :is-code-view="isCodeView"
-      :currentBlock="currentBlock"
-      @toggle-view="toggleView"
-      @add-file="addFile"
-      @change-block="changeBlock"
-    />
+    <Toolbar :richtextEditor="richtextEditor" />
 
     <div class="p-4">
       <EditorContent
-        v-if="!isCodeView"
-        :editor="editor"
+        v-if="!richtextEditor.isCodeView.value"
+        :editor="richtextEditor.editor.value"
         class="prose prose-slate max-w-none focus:outline-hidden h-75 overflow-y-auto"
       />
       <textarea
         v-else
-        v-model="htmlContent"
+        v-model="richtextEditor.htmlContent.value"
         class="w-full h-75 resize-none font-mono text-sm p-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
         placeholder="HTMLを入力..."
       ></textarea>

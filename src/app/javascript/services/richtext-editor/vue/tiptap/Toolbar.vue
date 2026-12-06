@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { Editor } from '@tiptap/vue-3';
-
 import ListIcon from '@/services/ui/vue/icon/ListIcon.vue';
 import NumIcon from '@/services/ui/vue/icon/NumIcon.vue';
 import FileIcon from '@/services/ui/vue/icon/FileIcon.vue';
@@ -8,19 +6,15 @@ import ColumnsIcon from '@/services/ui/vue/icon/ColumnsIcon.vue';
 
 import { COLORS, BLOCK_OPTIONS } from '../../richtext-editor/parts';
 
+import { useRichtextEditor } from '../../vue-hook/useRichtextEditor';
+
 interface Props {
-  editor: Editor | undefined;
-  isCodeView: boolean;
-  currentBlock: Function;
+  richtextEditor: ReturnType<typeof useRichtextEditor>;
 }
 
 const props = defineProps<Props>();
 
-const emit = defineEmits<{
-  (e: 'toggle-view'): void;
-  (e: 'add-file'): void;
-  (e: 'change-block', value: string): void;
-}>();
+const editor = props.richtextEditor.editor;
 
 /** ツールバーボタン共通のクラス */
 const btnClass =
@@ -38,11 +32,14 @@ const btnUnactiveClass =
   <div
     class="flex justify-between items-center px-4 py-2 bg-gray-50 border-b border-gray-200"
   >
-    <div v-if="!isCodeView && editor" class="flex gap-2 flex-wrap">
+    <div
+      v-if="!richtextEditor.isCodeView.value && editor"
+      class="flex gap-2 flex-wrap"
+    >
       <select
-        :value="currentBlock()"
+        :value="richtextEditor.currentBlock()"
         @change="
-          emit('change-block', ($event.target as HTMLSelectElement).value)
+          richtextEditor.changeBlock(($event.target as HTMLSelectElement).value)
         "
         class="text-sm border border-gray-300 rounded-sm bg-white text-gray-700"
       >
@@ -107,7 +104,7 @@ const btnUnactiveClass =
       </button>
 
       <button
-        @click="emit('add-file')"
+        @click="richtextEditor.addFile()"
         :class="[btnClass, btnUnactiveClass]"
         type="button"
       >
@@ -157,11 +154,11 @@ const btnUnactiveClass =
     </div>
 
     <button
-      @click="emit('toggle-view')"
+      @click="richtextEditor.toggleView()"
       class="px-3 py-1.5 text-sm font-medium bg-gray-200 text-gray-700 rounded-sm hover:bg-gray-300 transition-colors ml-auto"
       type="button"
     >
-      {{ isCodeView ? 'エディターに戻る' : 'HTMLを表示' }}
+      {{ richtextEditor.isCodeView.value ? 'エディターに戻る' : 'HTMLを表示' }}
     </button>
   </div>
 </template>
