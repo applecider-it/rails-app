@@ -7,8 +7,10 @@ import './bootstrap/swiper';
 
 console.log('application init');
 
-import { getCurrentUser } from './application';
+import { getCurrentUser, getAppInfo } from './application';
 
 const user = getCurrentUser();
+const appInfo = getAppInfo();
 
-console.log('currentUser', user);
+console.log('user', user);
+console.log('appInfo', appInfo);

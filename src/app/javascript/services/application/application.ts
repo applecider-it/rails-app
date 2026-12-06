@@ -13,7 +13,7 @@ type AppInfo = {
  * ログインユーザーを返す。
  */
 export function getCurrentUser(): User | null {
-  return getMetaJson('user');
+  return getMetaJson('app-user');
 }
 
 /**

@@ -19,5 +19,7 @@
 <%= vite_stylesheet_tag 'application' %>
 
 <% if user_signed_in? %>
-  <meta name="user" data-json="<%= User.meta_info(current_user).to_json %>">
+  <meta name="app-user" data-json="<%= User.meta_info(current_user).to_json %>">
 <% end %>
+
+<meta name="app-info" data-json="<%= {dummy: 123}.to_json %>">
