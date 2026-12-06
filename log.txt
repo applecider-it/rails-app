@@ -353,4 +353,13 @@ npm install swiper
 
 bundle info --path mission_control-jobs
 
+-----------------------------------
+
+
+# Deviseだけ更新（依存gemも必要最小限に）
+bundle update devise --conservative
+
+# 更新後の確認
+bundle exec rails -v
+bundle list | grep devise
 
