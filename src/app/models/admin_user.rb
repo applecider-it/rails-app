@@ -11,9 +11,9 @@ class AdminUser < ApplicationRecord
 
   # ログイン管理者ユーザーのJSONで出力可能な項目
   # 
-  # <meta name="admin-user" で利用する
-  def self.current_admin_user_json_attributes
-    %i[id email]
+  # <meta name="admin-user" で利用するハッシュを返す
+  def self.meta_info(admin_user)
+    admin_user.as_json(only: %i[id email])
   end
 
   # 失敗できるログイン回数

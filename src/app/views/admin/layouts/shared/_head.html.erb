@@ -17,7 +17,7 @@
 <%= vite_stylesheet_tag 'admin' %>
 
 <% if admin_user_signed_in? %>
-  <meta name="admin-user" data-json="<%= current_admin_user.to_json(only: AdminUser.current_admin_user_json_attributes) %>">
+  <meta name="admin-user" data-json="<%= AdminUser.meta_info(current_admin_user).to_json %>">
 <% end %>
 
-<meta name="app-info" data-json="<%= AdminServices::SystemServices::InfoService.app_info_for_html.to_json %>">
+<meta name="app-info" data-json="<%= AdminServices::SystemServices::InfoService.meta_info.to_json %>">

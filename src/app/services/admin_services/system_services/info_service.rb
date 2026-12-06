@@ -3,7 +3,9 @@
 # 管理画面　システム的な情報管理
 class AdminServices::SystemServices::InfoService
   # 管理画面用のアプリケーション情報
-  def self.app_info_for_html
+  # 
+  # <meta name="app-info" で利用するハッシュを返す
+  def self.meta_info
     routes = Rails.application.routes.url_helpers
 
     {

@@ -28,9 +28,9 @@ class User < ApplicationRecord
 
   # ログインユーザーのJSONで出力可能な項目
   # 
-  # <meta name="user" で利用する
-  def self.current_user_json_attributes
-    %i[id name]
+  # <meta name="user" で利用するハッシュを返す
+  def self.meta_info(user)
+    user.as_json(only: %i[id name])
   end
 
   # ログイン可能かチェック
