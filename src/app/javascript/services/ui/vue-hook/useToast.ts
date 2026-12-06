@@ -1,6 +1,6 @@
 import { ref, reactive, onMounted, onUnmounted } from 'vue';
 
-import { getVisibleAppHeader } from '@/services/system/html';
+import { getAppHeader } from '@/services/system/html';
 
 import type { Toast } from '../types';
 
@@ -16,7 +16,8 @@ export function useToast() {
 
   /** Top位置更新 */
   const updateTop = () => {
-    const header = getVisibleAppHeader();
+    const header = getAppHeader();
+    //console.log({ header });
     if (!header) return;
     const bottom = header?.getBoundingClientRect().bottom ?? 0;
     topPx.value = Math.max(bottom, 0) + margin; // ヘッダーの下 + 余白

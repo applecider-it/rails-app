@@ -1,18 +1,4 @@
-/** 表示中のアプリケーション用ヘッダー */
-export const getVisibleAppHeader = (): HTMLElement | null => {
-  const headers = document.querySelectorAll<HTMLElement>(
-    'header#app-layout-header',
-  );
-  return (
-    Array.from(headers).find((el) => {
-      const style = getComputedStyle(el);
-      const rect = el.getBoundingClientRect();
-      return (
-        style.display !== 'none' &&
-        style.visibility !== 'hidden' &&
-        rect.width > 0 &&
-        rect.height > 0
-      );
-    }) ?? null
-  );
+/** アプリケーション用ヘッダー */
+export const getAppHeader = (): HTMLElement | null => {
+  return document.querySelector<HTMLElement>('header#app-layout-header');
 };
