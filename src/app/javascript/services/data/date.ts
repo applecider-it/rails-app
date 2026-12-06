@@ -1,3 +1,5 @@
+export type DateFormatType = 'all' | 'full' | 'date';
+
 /**
  * 日付のフォーマット
  *
@@ -8,7 +10,7 @@
  * date: YYYY/MM/DD
  * ```
  */
-export function dateFormat(obj: Date, type: string) {
+export function dateFormat(obj: Date, type: DateFormatType) {
   const days = ['日', '月', '火', '水', '木', '金', '土'];
 
   const pad = (num: number) => String(num).padStart(2, '0');
@@ -39,4 +41,24 @@ export function dateFormat(obj: Date, type: string) {
   }
 
   throw Error(`dateFormat() error. Invalid Type: ${type}`);
+}
+
+/**
+ * タイムゾーン部分（Z, +09:00, +0900, +09）だけを取り除く
+ *
+ * これを通すと、サーバーから送られてきた情報が、Date()を通しても、そのまま表示される。
+ * 
+ * こうすると、そのまま表示される理由は、
+ * 
+ * 1. new Date()でタイムゾーン付きのオブジェクトに変換される。
+ * 2. 出力時に、タイムゾーンにあわせた出力になる。
+ * 
+ * つまり、内部的なデータは、ブラウザ上のタイムゾーンにあわせた、タイムゾーン付きのデータに変換されている。
+ * そのため、この関数を通したオブジェクトは使いまわさないほうが無難。
+ */
+export function stripTimezone(str: string) {
+  return str.replace(
+    /([T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)\s*(?:Z|[+-]\d{2}(?::?\d{2})?)$/i,
+    '$1',
+  );
 }

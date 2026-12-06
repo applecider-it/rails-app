@@ -31,8 +31,8 @@ module Myapp
     config.time_zone = 'Tokyo'
 
     # DBに保存する時のタイムゾーン
-    #config.active_record.default_timezone = :utc
-    config.active_record.default_timezone = :local
+    config.active_record.default_timezone = :utc
+    #config.active_record.default_timezone = :local
 
     # アプリケーション独自の設定
 

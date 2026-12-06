@@ -3,6 +3,7 @@ import { ref, onMounted, nextTick } from 'vue';
 
 import LoadingInline from '@/services/ui/vue/message/LoadingInline.vue';
 import Pagination from '@/services/ui/vue/nav/Pagination.vue';
+import { stripTimezone, dateFormat } from '@/services/data/date';
 
 import { PaginationMeta } from '@/services/ui/types';
 
@@ -78,7 +79,9 @@ onMounted(() => {
           v-model="keyword"
           @keydown="onKeydown"
         />
-        <button class="app-btn-primary ml-2" @click="refreshList()">検索</button>
+        <button class="app-btn-primary ml-2" @click="refreshList()">
+          検索
+        </button>
       </div>
 
       <div class="space-y-7 mt-7">
@@ -93,7 +96,12 @@ onMounted(() => {
 
           <p class="text-gray-500 text-sm mt-4 text-right">
             by {{ tweetContainer.tweet.user.name }} -
-            {{ new Date(tweetContainer.tweet.created_at).toLocaleString() }}
+            {{
+              dateFormat(
+                new Date(stripTimezone(tweetContainer.tweet.created_at)),
+                'full',
+              )
+            }}
           </p>
         </div>
       </div>
