@@ -1,7 +1,7 @@
 /** 表示中のアプリケーション用ヘッダー */
 export const getVisibleAppHeader = (): HTMLElement | null => {
   const headers = document.querySelectorAll<HTMLElement>(
-    'div#app-layout-header-container > header',
+    'header#app-layout-header',
   );
   return (
     Array.from(headers).find((el) => {
