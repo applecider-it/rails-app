@@ -22,7 +22,7 @@ const paginationMeta = ref<PaginationMeta | null>(null);
 const target = ref(null);
 
 /** 一覧を最新にする */
-const refreshList = async (): Promise<void> => {
+const refreshList = async (scroll = false): Promise<void> => {
   isLoading.value = true;
   const data = await props.tweetClient.getList(page.value, keyword.value);
   isLoading.value = false;
@@ -39,12 +39,12 @@ const refreshList = async (): Promise<void> => {
 
   paginationMeta.value = data.pagination_meta;
 
-  await nextTick();
-
-  if (isInit.value)
-    target.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
   isInit.value = true;
+
+  if (scroll) {
+    await nextTick();
+    target.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 };
 
 const changePage = async (p: number) => {
@@ -52,7 +52,7 @@ const changePage = async (p: number) => {
 
   page.value = p;
 
-  await refreshList();
+  await refreshList(true);
 };
 
 /** Enterキー */
@@ -78,7 +78,7 @@ onMounted(() => {
           v-model="keyword"
           @keydown="onKeydown"
         />
-        <button class="app-btn-primary ml-2" @click="refreshList">検索</button>
+        <button class="app-btn-primary ml-2" @click="refreshList()">検索</button>
       </div>
 
       <div class="space-y-7 mt-7">
