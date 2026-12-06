@@ -13,6 +13,7 @@ const props = defineProps<Props>();
   <Modal
     :isOpen="fileModal.modal.isOpen.value"
     :onClose="fileModal.modal.onCancel"
+    :zIndex="`z-80`"
   >
     <h2 class="text-xl font-bold mb-2">ファイル</h2>
 
