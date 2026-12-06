@@ -6,7 +6,7 @@ import NumIcon from '@/services/ui/vue/icon/NumIcon.vue';
 import FileIcon from '@/services/ui/vue/icon/FileIcon.vue';
 import ColumnsIcon from '@/services/ui/vue/icon/ColumnsIcon.vue';
 
-import { COLORS, BLOCK_OPTIONS } from '../../tiptap/parts';
+import { COLORS, BLOCK_OPTIONS } from '../../richtext-editor/parts';
 
 interface Props {
   editor: Editor | undefined;

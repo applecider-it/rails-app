@@ -1,13 +1,5 @@
-import { ref, onBeforeUnmount, watch } from 'vue';
-import { useEditor } from '@tiptap/vue-3';
-import StarterKit from '@tiptap/starter-kit';
-import { TextStyle, Color } from '@tiptap/extension-text-style';
-
-import { formatHtml } from '@/services/data/html';
-
-import { CustomImage, HEADING_LEVELS } from '../tiptap/parts';
-import { addFileToEditor } from '../tiptap/file';
-import { Columns, Column } from '../tiptap/extensions/Columns';
+import { useMain } from './use-richtext-editor/useMain';
+import { useParts } from './use-richtext-editor/useParts';
 
 /**
  * TipTapエディタのロジックをまとめたcomposable。
@@ -21,67 +13,11 @@ export function useRichtextEditor(
   initialValue: string,
   onChange: (val: string) => void,
 ) {
-  /** true のとき、エディタではなくHTMLのtextareaを表示する */
-  const isCodeView = ref(false);
-
-  /** 常に最新のHTML。エディタとtextareaの両方がこれを参照・更新する */
-  const htmlContent = ref(initialValue);
-
-  // HTMLが変わるたびに、親へ最新の値を通知する
-  watch(htmlContent, (html) => onChange(html));
-
-  // TipTapエディタの初期化
-  const editor = useEditor({
-    content: htmlContent.value,
-    // StarterKit: 基本機能（太字・斜体・リストなど）
-    // CustomImage: style属性を保持できる画像
-    // TextStyle + Color: 文字色の変更
-    extensions: [StarterKit, CustomImage, TextStyle, Color, Columns, Column],
-    // エディタで編集されるたびに、整形したHTMLを htmlContent に反映する
-    onUpdate: async ({ editor }) => {
-      htmlContent.value = await formatHtml(editor.getHTML());
-    },
-  });
-
-  /**
-   * エディタ表示とHTMLコード表示を切り替える。
-   */
-  const toggleView = () => {
-    // コード表示からエディタに戻るときは、textareaで編集した内容をエディタに反映する。
-    if (isCodeView.value && editor.value) {
-      editor.value.commands.setContent(htmlContent.value);
-    }
-
-    isCodeView.value = !isCodeView.value;
-  };
-
-  /** ファイルを選択して、画像ならそのまま挿入、それ以外はダウンロードリンクを挿入する */
-  const addFile = async () => {
-    addFileToEditor(editor);
-  };
-
-  /** カーソル位置のブロック種別（paragraph または 見出しレベル）を返す */
-  const currentBlock = (): string => {
-    for (const level of HEADING_LEVELS) {
-      if (editor.value?.isActive('heading', { level })) return String(level);
-    }
-    return 'paragraph';
-  };
-
-  /** セレクトボックスの選択に応じて、見出し／通常の段落に変換する */
-  const changeBlock = (value: string) => {
-    const chain = editor.value?.chain().focus();
-    if (value === 'paragraph') {
-      chain.setParagraph().run();
-    } else {
-      chain.setHeading({ level: Number(value) as 2 | 3 | 4 }).run();
-    }
-  };
-
-  // コンポーネント破棄時にエディタを破棄し、メモリリークを防ぐ
-  onBeforeUnmount(() => {
-    editor.value?.destroy();
-  });
+  const { editor, isCodeView, htmlContent, toggleView } = useMain(
+    initialValue,
+    onChange,
+  );
+  const { addFile, currentBlock, changeBlock } = useParts(editor);
 
   return {
     editor,
