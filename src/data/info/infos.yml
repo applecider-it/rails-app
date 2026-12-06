@@ -14,7 +14,7 @@
     テキストテキストテキスト
     <img src="{{asset:campaign/2026-03-13/Block.png}}" alt="テキスト" class="w-[123.4px]">
     テキストテキストテキスト
-  date: 2026-11-30
+  date: 2026-12-06
   visible: true
 
 - title: "visibleが指定されていない場合は非表示"
