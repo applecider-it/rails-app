@@ -5,13 +5,6 @@
 import { format } from 'prettier/standalone';
 import * as htmlPlugin from 'prettier/plugins/html';
 
-type AppInfo = {
-  urls: {
-    /** ファイルモーダル用API。管理画面とサイトでは別のURLになる。 */
-    stored_files_api_url: string;
-  };
-};
-
 /** HTMLエスケープ */
 export function escapeHtml(str) {
   str = String(str);
@@ -37,13 +30,6 @@ export function getMetaJson(name: string) {
   }
 
   return null;
-}
-
-/**
- * アプリケーション情報を返す。
- */
-export function getAppInfo(): AppInfo {
-  return getMetaJson('app-info');
 }
 
 /** HTMLをフォーマット */

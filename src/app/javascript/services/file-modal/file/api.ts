@@ -1,5 +1,5 @@
 import { sendApi } from '@/services/api/http';
-import { getAppInfo } from '@/services/data/html';
+import { getAppInfo } from '@/services/application/application';
 
 import { PaginationMeta } from '@/services/ui/types';
 
