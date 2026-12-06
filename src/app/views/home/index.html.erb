@@ -1,14 +1,17 @@
+<%
+  base_path = "#{controller_path}/index"
+%>
 <%# ヒーロー %>
-<%= render "#{controller_path}/index/top" %>
+<%= render base_path + "/top" %>
 
 <%# 特徴 %>
-<%= render "#{controller_path}/index/features" %>
+<%= render base_path + "/features" %>
 
 <%# 製品 %>
-<%= render "#{controller_path}/index/products" %>
+<%= render base_path + "/products" %>
 
 <%# CTA（未ログイン時のみ） %>
-<%= render "#{controller_path}/index/cta" %>
+<%= render base_path + "/cta" %>
 
 <div class="app-container-normal">
   <p><%= link_to 'development', development_index_path, class: "app-link-normal" %></p>

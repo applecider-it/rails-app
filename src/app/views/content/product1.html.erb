@@ -1,16 +1,18 @@
 <%
   online_store_url = root_url
   amazon_store_url = root_url
+
+  base_path = "content/product1"
 %>
 <div class="text-neutral-900 antialiased">
   <!-- ヒーローセクション -->
-  <%= render "content/product1/top", {online_store_url: online_store_url} %>
+  <%= render base_path + "/top", {online_store_url: online_store_url} %>
 
   <!-- 特徴 -->
-  <%= render "content/product1/features" %>
+  <%= render base_path + "/features" %>
 
   <!-- 締めのEC誘導セクション -->
-  <%= render "content/product1/ec", {
+  <%= render base_path + "/ec", {
     online_store_url: online_store_url,
     amazon_store_url: amazon_store_url,
   } %>
