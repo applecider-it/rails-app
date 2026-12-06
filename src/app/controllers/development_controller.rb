@@ -69,6 +69,11 @@ class DevelopmentController < ApplicationController
     @name = "Test!!"
   end
 
+  # Javascript送信動作確認
+  def javascript_send_test
+    render json: {status: true, form_data: params[:form_data]}
+  end
+
   # テスト用フォームデータのセットアップ
   private def setup_form_test
     form_service = DevelopmentServices::FormService.new

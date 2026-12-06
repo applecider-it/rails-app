@@ -3,6 +3,8 @@
 
 import { ref } from 'vue';
 
+import { sendApi } from '@/services/api/http';
+
 import SubFormArea from './form-area/SubFormArea.vue';
 
 import { FormData } from '../../types.js';
@@ -24,6 +26,26 @@ const confirmFormValue = () => {
     radioVal: radioVal.value,
     dateTimeVal: dateTimeVal.value,
   });
+};
+
+/** フォームの値の送信確認 */
+const sendFormValue = async () => {
+  console.log('sendFormValue');
+
+  const data = {
+    form_data: {
+      listVal: listVal.value,
+      radioVal: radioVal.value,
+      dateTimeVal: dateTimeVal.value,
+    },
+  };
+
+  const response = await sendApi(
+    'POST',
+    '/development/javascript_send_test',
+    data,
+  );
+  console.log('response.data', response.data);
 };
 </script>
 
@@ -71,8 +93,9 @@ const confirmFormValue = () => {
       <p>選択中: {{ dateTimeVal }}</p>
     </div>
 
-    <div class="mt-5">
+    <div class="mt-5 space-x-2">
       <button @click="confirmFormValue" class="app-btn-secondary">確認</button>
+      <button @click="sendFormValue" class="app-btn-secondary">送信</button>
     </div>
 
     <div class="mt-5 border p-2">

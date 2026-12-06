@@ -55,6 +55,7 @@ Rails.application.routes.draw do
   get "development/form_test"
   post "development/form_test_post"
   get "development/javascript_test"
+  post "development/javascript_send_test"
   post "development/respond_to_test"
   get "development/media_test"
   get "development/slide_editor_test"
