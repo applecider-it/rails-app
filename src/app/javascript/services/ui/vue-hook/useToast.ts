@@ -1,4 +1,7 @@
-import { ref, reactive } from 'vue';
+import { ref, reactive, onMounted, onUnmounted } from 'vue';
+
+import { getVisibleAppHeader } from '@/services/system/html';
+
 import type { Toast } from '../types';
 
 let cnt = 0;
@@ -7,9 +10,15 @@ let cnt = 0;
 export function useToast() {
   const toasts = ref<Toast[]>([]);
 
-  const toastConfig = reactive({
-    layerTopClass: 'top-15 md:top-20',
-  });
+  const topPx = ref(10);
+
+  /** Top位置更新 */
+  const updateTop = () => {
+    const header = getVisibleAppHeader();
+    if (!header) return;
+    const bottom = header?.getBoundingClientRect().bottom ?? 0;
+    topPx.value = Math.max(bottom, 0) + 16; // ヘッダーの下 + 余白
+  };
 
   /** トースト追加 */
   function showToast(message: string, type: string = 'notice') {
@@ -23,9 +32,28 @@ export function useToast() {
     }, 4000);
   }
 
+  const onScroll = () => {
+    updateTop();
+  };
+
+  const onResize = () => {
+    updateTop();
+  };
+
+  onMounted(() => {
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+  });
+
+  onUnmounted(() => {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onResize);
+  });
+
   return {
     toasts,
     showToast,
-    toastConfig,
+    topPx,
   };
 }

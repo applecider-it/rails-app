@@ -160,6 +160,10 @@ app-info: アプリケーション情報（管理画面でも利用する部分�
 
 admin-info: 管理画面専用で利用する情報（現在は利用していない）
 
+## システムで利用するHTML ID
+
+app-layout-header: アプリケーション用ヘッダー
+
 ## その他
 
 - `/config/locales/ja.yml`の、`errors.format`を`"%{message}"`にすることで、エラーメッセージを自由に組み立てられるようにしています。

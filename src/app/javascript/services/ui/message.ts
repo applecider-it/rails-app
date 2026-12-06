@@ -20,11 +20,6 @@ export function showToast(message: string, type: string = 'notice') {
   toastStatic.showToast(message, type);
 }
 
-/** トースト設定 */
-export function toastConfig() {
-  return toastStatic.toastConfig;
-}
-
 /** ローディング画面のオンオフ */
 export function setIsLoading(isLoading: boolean) {
   loadingStatic.setIsLoading(isLoading);
