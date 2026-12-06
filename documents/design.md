@@ -162,7 +162,7 @@ admin-info: 管理画面専用で利用する情報（現在は利用してい�
 
 ## システムで利用するHTML ID
 
-app-layout-header: アプリケーション用ヘッダー
+app-layout-header-container: アプリケーション用ヘッダーコンテナー
 
 ## その他
 
