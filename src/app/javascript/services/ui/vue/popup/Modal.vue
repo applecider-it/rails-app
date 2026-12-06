@@ -2,7 +2,7 @@
 defineProps<{
   isOpen: boolean;
   onClose: () => void;
-  zIndex?: string;
+  zIndexClass?: string;
 }>();
 </script>
 
@@ -10,7 +10,7 @@ defineProps<{
   <div
     class="fixed inset-0 bg-black/50 flex justify-center items-center transition-opacity duration-500 ease-in-out"
     :class="[
-      zIndex ? zIndex : 'z-60',
+      zIndexClass ? zIndexClass : 'z-60',
       isOpen
         ? 'opacity-100 pointer-events-auto'
         : 'opacity-0 pointer-events-none',
