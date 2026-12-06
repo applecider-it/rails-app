@@ -1,10 +1,13 @@
-import { User } from '@/services/application/types';
+type TweetUser = {
+  id: number;
+  name: string;
+};
 
 export type Tweet = {
   id: number;
   content: string;
   created_at: string;
-  user: User;
+  user: TweetUser;
 };
 
 export type TweetContainer = {

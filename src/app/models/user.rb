@@ -28,7 +28,7 @@ class User < ApplicationRecord
 
   # JSONで出力可能な項目
   def self.public_json_attributes
-    %i[id name email]
+    %i[id name]
   end
 
   # ログイン可能かチェック

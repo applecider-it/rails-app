@@ -12,6 +12,7 @@ class TweetsController < ApplicationController
   # 一覧取得
   def list
     list_service = TweetServices::ListService.new
+    json_service = TweetServices::JsonService.new
 
     page = params[:page]
     keyword = params[:keyword]
@@ -20,12 +21,7 @@ class TweetsController < ApplicationController
     #sleep 1 # JS動作確認用
 
     render json: {
-      tweets: @tweets.as_json(
-        only: UserTweet.public_json_attributes,
-        include: {
-          user: { only: User.public_json_attributes }
-        }
-      ),
+      tweets: json_service.to_list_json(@tweets),
       pagination_meta: DataServices::PaginationService.pagination_meta(@tweets),
       #pagination_meta: DataServices::PaginationService.pagination_meta_by_lib(@tweets, view_context),
     }

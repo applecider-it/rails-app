@@ -16,9 +16,4 @@ class UserTweet < ApplicationRecord
     return all if keyword.blank?
     where("content LIKE ?", "%#{sanitize_sql_like(keyword)}%")
   }
-
-  # JSONで出力可能な項目
-  def self.public_json_attributes
-    %i[id content created_at]
-  end
 end

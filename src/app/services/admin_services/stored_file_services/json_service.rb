@@ -8,7 +8,7 @@ class AdminServices::StoredFileServices::JsonService
       file = stored_file.file
       attached = file.attached?
 
-      stored_file.as_json(only: StoredFile.public_json_attributes).merge(
+      stored_file.as_json(only: %i[id title created_at]).merge(
         file_url: attached ? view_context.rails_blob_path(file, disposition: "inline") : nil,
         download_url: attached ? view_context.rails_blob_path(file, disposition: "attachment") : nil,
         is_image: attached && file.image?,
