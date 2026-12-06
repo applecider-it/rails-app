@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useLoading } from '../../vue-hook/useLoading';
+
 defineProps<{
-  isLoading: boolean;
+  loading: ReturnType<typeof useLoading>;
 }>();
 </script>
 
@@ -8,7 +10,7 @@ defineProps<{
   <div
     class="fixed inset-0 flex justify-center items-center z-100 select-none bg-black/10 transition-opacity duration-500 ease-in-out"
     :class="
-      isLoading
+      loading.isLoading.value
         ? 'opacity-100 pointer-events-auto'
         : 'opacity-0 pointer-events-none'
     "
