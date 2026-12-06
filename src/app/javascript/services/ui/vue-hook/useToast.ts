@@ -10,14 +10,16 @@ let cnt = 0;
 export function useToast() {
   const toasts = ref<Toast[]>([]);
 
-  const topPx = ref(10);
+  const margin = 16;
+
+  const topPx = ref(margin);
 
   /** Top位置更新 */
   const updateTop = () => {
     const header = getVisibleAppHeader();
     if (!header) return;
     const bottom = header?.getBoundingClientRect().bottom ?? 0;
-    topPx.value = Math.max(bottom, 0) + 16; // ヘッダーの下 + 余白
+    topPx.value = Math.max(bottom, 0) + margin; // ヘッダーの下 + 余白
   };
 
   /** トースト追加 */
@@ -41,7 +43,8 @@ export function useToast() {
   };
 
   onMounted(() => {
-    onScroll();
+    updateTop();
+
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
   });
