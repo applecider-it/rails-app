@@ -9,8 +9,10 @@ class AdminUser < ApplicationRecord
          :validatable,
          :timeoutable, :lockable, :trackable
 
-  # JSONで出力可能な項目
-  def self.public_json_attributes
+  # ログイン管理者ユーザーのJSONで出力可能な項目
+  # 
+  # <meta name="admin-user" で利用する
+  def self.current_admin_user_json_attributes
     %i[id email]
   end
 

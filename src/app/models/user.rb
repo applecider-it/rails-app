@@ -26,8 +26,10 @@ class User < ApplicationRecord
     where("email LIKE ?", "%#{sanitize_sql_like(keyword)}%")
   }
 
-  # JSONで出力可能な項目
-  def self.public_json_attributes
+  # ログインユーザーのJSONで出力可能な項目
+  # 
+  # <meta name="user" で利用する
+  def self.current_user_json_attributes
     %i[id name]
   end
 
