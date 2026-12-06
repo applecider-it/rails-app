@@ -32,14 +32,13 @@ class HomeController < ApplicationController
 
   # 各種ページ
   def content
-    slug = params[:slug]
-    contents = [
-      "product1",
-    ]
+    content_service = InfoServices::ContentService.new
 
-    raise ActionController::RoutingError, "Not Found" unless contents.include?(slug)
+    content = content_service.get_content(params[:slug])
 
-    render "content/#{slug}"
+    raise ActionController::RoutingError, "Not Found" unless content
+
+    render content[:template]
   end
 
   # アプリの開始画面
