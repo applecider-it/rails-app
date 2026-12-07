@@ -1,10 +1,19 @@
 <script setup lang="ts">
-import ListIcon from '@/services/ui/vue/icon/ListIcon.vue';
-import NumIcon from '@/services/ui/vue/icon/NumIcon.vue';
 import FileIcon from '@/services/ui/vue/icon/FileIcon.vue';
 import ColumnsIcon from '@/services/ui/vue/icon/ColumnsIcon.vue';
 
 import { useRichtextEditor } from '../../vue-hook/useRichtextEditor';
+
+import {
+  btnClass,
+  btnActiveClass,
+  btnUnactiveClass,
+} from '../../richtext-editor/toolbar';
+
+import Align from './toolbar/Align.vue';
+import Color from './toolbar/Color.vue';
+import List from './toolbar/List.vue';
+import Style from './toolbar/Style.vue';
 
 import {
   currentBlock,
@@ -18,24 +27,6 @@ interface Props {
 }
 
 const props = defineProps<Props>();
-
-/** 文字色ボタンに表示する色の選択肢（label: ツールチップ用、value: カラーコード） */
-const COLORS = [
-  { label: '赤', value: '#dc2626' },
-  { label: '青', value: '#2563eb' },
-  { label: '緑', value: '#16a34a' },
-];
-
-/** ツールバーボタン共通のクラス */
-const btnClass =
-  'px-3 py-1.5 text-sm font-medium rounded-sm border transition-colors cursor-pointer';
-
-/** ボタンが有効状態のときのクラス */
-const btnActiveClass = 'bg-blue-600 text-white border-blue-600';
-
-/** ボタンが無効状態（未適用）のときのクラス */
-const btnUnactiveClass =
-  'bg-white text-gray-700 border-gray-300 hover:bg-gray-100';
 </script>
 
 <template>
@@ -61,33 +52,7 @@ const btnUnactiveClass =
         </option>
       </select>
 
-      <button
-        @click="richtextEditor.editor.value.chain().focus().toggleBold().run()"
-        :class="[
-          btnClass,
-          richtextEditor.editor.value.isActive('bold')
-            ? btnActiveClass
-            : btnUnactiveClass,
-        ]"
-        type="button"
-      >
-        B
-      </button>
-
-      <button
-        @click="
-          richtextEditor.editor.value.chain().focus().toggleItalic().run()
-        "
-        :class="[
-          btnClass,
-          richtextEditor.editor.value.isActive('italic')
-            ? btnActiveClass
-            : btnUnactiveClass,
-        ]"
-        type="button"
-      >
-        I
-      </button>
+      <Style :richtextEditor="richtextEditor" />
 
       <button
         @click="
@@ -104,35 +69,9 @@ const btnUnactiveClass =
         <ColumnsIcon class="size-4" />
       </button>
 
-      <button
-        @click="
-          richtextEditor.editor.value.chain().focus().toggleBulletList().run()
-        "
-        :class="[
-          btnClass,
-          richtextEditor.editor.value.isActive('bulletList')
-            ? btnActiveClass
-            : btnUnactiveClass,
-        ]"
-        type="button"
-      >
-        <ListIcon class="size-4" />
-      </button>
+      <Align :richtextEditor="richtextEditor" />
 
-      <button
-        @click="
-          richtextEditor.editor.value.chain().focus().toggleOrderedList().run()
-        "
-        :class="[
-          btnClass,
-          richtextEditor.editor.value.isActive('orderedList')
-            ? btnActiveClass
-            : btnUnactiveClass,
-        ]"
-        type="button"
-      >
-        <NumIcon class="size-4" />
-      </button>
+      <List :richtextEditor="richtextEditor" />
 
       <button
         @click="addFileToEditor(richtextEditor.editor)"
@@ -142,45 +81,7 @@ const btnUnactiveClass =
         <FileIcon class="size-4" />
       </button>
 
-      <div class="flex items-center gap-1">
-        <button
-          v-for="c in COLORS"
-          :key="c.value"
-          @click="
-            richtextEditor.editor.value.chain().focus().setColor(c.value).run()
-          "
-          :title="c.label"
-          class="w-6 h-6 rounded-full border border-gray-300"
-          :style="{ backgroundColor: c.value }"
-          type="button"
-        ></button>
-
-        <input
-          type="color"
-          class="w-8 h-8 p-0 border border-gray-300 rounded-sm cursor-pointer"
-          :value="
-            richtextEditor.editor.value.getAttributes('textStyle').color ||
-            '#000000'
-          "
-          @input="
-            richtextEditor.editor.value
-              .chain()
-              .focus()
-              .setColor(($event.target as HTMLInputElement).value)
-              .run()
-          "
-        />
-
-        <button
-          @click="
-            richtextEditor.editor.value.chain().focus().unsetColor().run()
-          "
-          :class="[btnClass, btnUnactiveClass]"
-          type="button"
-        >
-          色リセット
-        </button>
-      </div>
+      <Color :richtextEditor="richtextEditor" />
 
       <button
         @click="

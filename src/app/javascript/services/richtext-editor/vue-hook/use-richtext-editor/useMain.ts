@@ -2,6 +2,7 @@ import { ref, onBeforeUnmount, watch } from 'vue';
 import { useEditor } from '@tiptap/vue-3';
 import StarterKit from '@tiptap/starter-kit';
 import { TextStyle, Color } from '@tiptap/extension-text-style';
+import TextAlign from '@tiptap/extension-text-align';
 
 import { formatHtml } from '@/services/data/html';
 
@@ -27,7 +28,18 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
     // StarterKit: 基本機能（太字・斜体・リストなど）
     // CustomImage: style属性を保持できる画像
     // TextStyle + Color: 文字色の変更
-    extensions: [StarterKit, CustomImage, TextStyle, Color, Columns, Column],
+    extensions: [
+      StarterKit,
+      CustomImage,
+      TextStyle,
+      Color,
+      Columns,
+      Column,
+      TextAlign.configure({
+        types: ['heading', 'paragraph'],
+        alignments: ['left', 'center', 'right', 'justify'],
+      }),
+    ],
     // エディタで編集されるたびに、整形したHTMLを htmlContent に反映する
     onUpdate: async ({ editor }) => {
       htmlContent.value = await formatHtml(editor.getHTML());
