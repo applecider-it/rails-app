@@ -3,7 +3,10 @@
 <div class="app-admin-container-normal">
   <h2 class="app-admin-h2">新規ユーザー</h2>
 
-  <%= form_with(model: @user, url: admin_users_path, scope: :user) do |form| %>
+  <script type="module">
+      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+  </script>
+  <%= form_with(model: @user, url: admin_users_path, scope: :user, id: "edit-form") do |form| %>
     <%= render "form", form: form, user: @user %>
 
     <div class="my-7">
