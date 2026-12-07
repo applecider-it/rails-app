@@ -367,3 +367,7 @@ bundle list | grep devise
 
 rails generate scaffold Post title:string body:text --force
 
+-----------------------------------
+
+npm install @tiptap/extension-text-align
+
