@@ -1,14 +1,20 @@
 <div class="app-container-normal">
-  <%% content_for :title, "Editing <%= human_name.downcase %>" %>
+  <h2 class="app-admin-h2"><%= human_name %>更新</h2>
 
-  <h2 class="app-h2">Editing <%= human_name.downcase %></h2>
+  <%%= form_with(model: @<%= singular_table_name %>, url: <%= show_helper(redirect_resource_name, type: :path) %>, scope: :<%= singular_table_name %>, id: "edit-form") do |form| %>
+    <%%= render "form", form: form, <%= singular_table_name %>: @<%= singular_table_name %> %>
 
-  <%%= render "form", <%= singular_table_name %>: @<%= singular_table_name %> %>
+    <div class="my-7">
+      <%%= form.submit "確定", class: "app-btn-primary w-40" %>
+    </div>
+  <%% end %>
 
-  <br>
-
-  <div>
-    <%%= link_to "Show this <%= human_name.downcase %>", <%= model_resource_name(prefix: "@") %> %> |
-    <%%= link_to "Back to <%= human_name.pluralize.downcase %>", <%= index_helper(type: :path) %> %>
+  <div class="mt-20">
+    <%%= button_to "削除", <%= show_helper(redirect_resource_name, type: :path) %>, method: :delete,
+      class: "app-btn-danger",
+      form: {
+        id: "delete-form",
+        onsubmit: "return confirm('本当に削除しますか？');"
+      } %>
   </div>
 </div>
