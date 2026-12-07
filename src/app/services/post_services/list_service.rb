@@ -7,6 +7,6 @@ class PostServices::ListService
     Post
       .order(id: :desc)
       .page(page)
-      .per(10)
+      .per(3)
   end
 end

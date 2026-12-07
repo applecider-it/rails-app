@@ -8,6 +8,6 @@ class AdminServices::PostServices::ListService
       .order(id: :desc)
       .search_by_keyword(keyword)
       .page(page)
-      .per(10)
+      .per(3)
   end
 end
