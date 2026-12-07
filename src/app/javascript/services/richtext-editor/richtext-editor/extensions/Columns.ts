@@ -22,7 +22,11 @@ export const Column = Node.create({
       'div',
       mergeAttributes(HTMLAttributes, {
         'data-type': 'column',
-        class: 'min-w-0 border border-dashed border-gray-300 p-2',
+        style: [
+          'min-width: 0',
+          'border: 1px dashed #d1d5db',
+          'padding: 0.5rem',
+        ].join('; '),
       }),
       0,
     ];
@@ -44,7 +48,11 @@ export const Columns = Node.create({
       'div',
       mergeAttributes(HTMLAttributes, {
         'data-type': 'columns',
-        class: 'grid grid-cols-1 gap-4 sm:grid-cols-2',
+        style: [
+          'display: grid',
+          'grid-template-columns: repeat(2, minmax(0, 1fr))',
+          'gap: 1rem',
+        ].join('; '),
       }),
       0,
     ];
