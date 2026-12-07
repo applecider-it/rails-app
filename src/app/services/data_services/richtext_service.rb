@@ -3,6 +3,9 @@
 # リッチテキスト管理
 class DataServices::RichtextService
   # 表示用にサニタイズしたHTMLを返す
+  # 
+  # その他の設定内容はこちら参照
+  # /config/initializers/sanitize.rb
   def self.sanitize_richtext(val)
     allowed_tags = (
       ActionView::Base.sanitized_allowed_tags.to_a +
