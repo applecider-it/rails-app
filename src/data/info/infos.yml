@@ -9,29 +9,64 @@
 # 日付でソートされる
 # 日付が新しいとnewバッジがつく
 ##################################################
-- title: "画像とTailwindの例"
+- title: "assetの例"
   description: |
-    テキストテキストテキスト
+    <p>asset</p>
     <img src="{{asset:campaign/2026-03-13/Block.png}}" alt="テキスト" class="w-[123.4px]">
-    テキストテキストテキスト
-  date: 2026-12-06
+  date: 2026-12-07
   visible: true
-
-- title: "visibleが指定されていない場合は非表示"
-  description: "テキストテキストテキストテキストテキストテキストテキストテキストテキスト"
-  date: 2026-01-13
 
 - title: "日付でソートされる例"
   description: "テキストテキストテキストテキスト"
   date: 2026-09-13
   visible: true
 
+- title: "gridの例"
+  description: |
+    <p>grid</p>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="border p-5">左</div>
+      <div class="border p-5">右</div>
+    </div>
+  date: 2026-12-06
+  visible: true
+
+- title: "テーブルの例"
+  description: |
+    <p>テーブル</p>
+    <table>
+      <thead>
+        <tr>
+          <th>カラム１</th>
+          <th>カラム２</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>データ１</td>
+            <td>データ２</td>
+          </tr>
+          <tr>
+            <td>データ１</td>
+            <td>データ２</td>
+          </tr>
+      </tbody>
+    </table>
+  date: 2026-12-05
+  visible: true
+
+- title: "スタイルの例"
+  description: |
+    <p>スタイル</p>
+    <p style='color: red; font-weight: bold;'>スタイルを指定しているテキスト</p>
+  date: 2026-12-04
+  visible: true
+
+- title: "visibleが指定されていない場合は非表示"
+  description: "テキストテキストテキストテキストテキストテキストテキストテキストテキスト"
+  date: 2026-01-13
+
 - title: "visible: falseは非表示"
   description: "テキストテキスト"
   date: 2026-05-13
   visible: false
-
-- title: "styleを直接指定した例"
-  description: "<span style='color: red; font-weight: bold;'>スタイルを指定しているテキスト</span>テキストテキストテキストテキストテキスト"
-  date: 2026-10-13
-  visible: true

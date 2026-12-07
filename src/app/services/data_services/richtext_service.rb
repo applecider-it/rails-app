@@ -6,7 +6,8 @@ class DataServices::RichtextService
   def self.sanitize_richtext(val)
     allowed_tags = (
       ActionView::Base.sanitized_allowed_tags.to_a +
-      %w[figure figcaption iframe]
+      %w[figure figcaption iframe] +
+      %w[table tbody thead tr th td]
     )
 
     allowed_attributes = (
