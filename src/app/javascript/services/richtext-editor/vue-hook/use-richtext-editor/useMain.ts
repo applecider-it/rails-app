@@ -1,13 +1,8 @@
 import { ref, onBeforeUnmount, watch } from 'vue';
-import { useEditor } from '@tiptap/vue-3';
-import StarterKit from '@tiptap/starter-kit';
-import { TextStyle, Color } from '@tiptap/extension-text-style';
-import TextAlign from '@tiptap/extension-text-align';
 
 import { formatHtml } from '@/services/data/html';
 
-import { CustomImage } from '../../richtext-editor/extensions/CustomImage';
-import { Columns, Column } from '../../richtext-editor/extensions/Columns';
+import { createEditor } from '../../richtext-editor/editor';
 
 /**
  * メイン部分
@@ -23,28 +18,13 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
   watch(htmlContent, (html) => onChange(html));
 
   // TipTapエディタの初期化
-  const editor = useEditor({
-    content: htmlContent.value,
-    // StarterKit: 基本機能（太字・斜体・リストなど）
-    // CustomImage: style属性を保持できる画像
-    // TextStyle + Color: 文字色の変更
-    extensions: [
-      StarterKit,
-      CustomImage,
-      TextStyle,
-      Color,
-      Columns,
-      Column,
-      TextAlign.configure({
-        types: ['heading', 'paragraph'],
-        alignments: ['left', 'center', 'right', 'justify'],
-      }),
-    ],
+  const editor = createEditor(
+    htmlContent.value,
     // エディタで編集されるたびに、整形したHTMLを htmlContent に反映する
-    onUpdate: async ({ editor }) => {
-      htmlContent.value = await formatHtml(editor.getHTML());
+    async (val) => {
+      htmlContent.value = await formatHtml(val);
     },
-  });
+  );
 
   /**
    * エディタ表示とHTMLコード表示を切り替える。

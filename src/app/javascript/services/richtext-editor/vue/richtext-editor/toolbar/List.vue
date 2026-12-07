@@ -29,6 +29,7 @@ const props = defineProps<Props>();
           : btnUnactiveClass,
       ]"
       type="button"
+      title="リスト"
     >
       <ListIcon class="size-4" />
     </button>
@@ -44,6 +45,7 @@ const props = defineProps<Props>();
           : btnUnactiveClass,
       ]"
       type="button"
+      title="番号付きリスト"
     >
       <NumIcon class="size-4" />
     </button>

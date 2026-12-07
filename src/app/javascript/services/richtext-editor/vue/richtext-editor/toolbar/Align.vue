@@ -26,6 +26,7 @@ const props = defineProps<Props>();
           : btnUnactiveClass,
       ]"
       type="button"
+      title="左揃え"
     >
       左
     </button>
@@ -40,6 +41,7 @@ const props = defineProps<Props>();
           : btnUnactiveClass,
       ]"
       type="button"
+      title="中央揃え"
     >
       中央
     </button>
@@ -54,6 +56,7 @@ const props = defineProps<Props>();
           : btnUnactiveClass,
       ]"
       type="button"
+      title="右揃え"
     >
       右
     </button>

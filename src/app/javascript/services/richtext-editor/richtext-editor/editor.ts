@@ -1,0 +1,37 @@
+import { useEditor } from '@tiptap/vue-3';
+import StarterKit from '@tiptap/starter-kit';
+import { TextStyle, Color } from '@tiptap/extension-text-style';
+import TextAlign from '@tiptap/extension-text-align';
+
+import { CustomImage } from './extensions/CustomImage';
+import { Columns, Column } from './extensions/Columns';
+
+/**
+ * TipTapエディターHook生成
+ */
+export function createEditor(
+  initialValue: string,
+  onChange: (val: string) => void,
+) {
+  const editor = useEditor({
+    content: initialValue,
+    extensions: [
+      StarterKit, // 基本機能（太字・斜体・リストなど）
+      CustomImage,  // style属性を保持できる画像
+      TextStyle,  // TextStyle + Color: 文字色の変更
+      Color,
+      Columns,  // Columns + Column: 分割
+      Column,
+      TextAlign.configure({
+        types: ['heading', 'paragraph'],
+        alignments: ['left', 'center', 'right', 'justify'],
+      }), // テキストの場所の変更
+    ],
+    // エディタで編集されるたびに、整形したHTMLを htmlContent に反映する
+    onUpdate: async ({ editor }) => {
+      onChange(editor.getHTML());
+    },
+  });
+
+  return editor;
+}

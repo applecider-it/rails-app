@@ -65,6 +65,7 @@ const props = defineProps<Props>();
             : btnUnactiveClass,
         ]"
         type="button"
+        title="分割"
       >
         <ColumnsIcon class="size-4" />
       </button>
@@ -77,6 +78,7 @@ const props = defineProps<Props>();
         @click="addFileToEditor(richtextEditor.editor)"
         :class="[btnClass, btnUnactiveClass]"
         type="button"
+        title="ファイル"
       >
         <FileIcon class="size-4" />
       </button>

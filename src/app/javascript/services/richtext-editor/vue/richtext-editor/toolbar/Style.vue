@@ -24,6 +24,7 @@ const props = defineProps<Props>();
           : btnUnactiveClass,
       ]"
       type="button"
+      title="太字"
     >
       B
     </button>
@@ -37,6 +38,7 @@ const props = defineProps<Props>();
           : btnUnactiveClass,
       ]"
       type="button"
+      title="斜体"
     >
       I
     </button>
