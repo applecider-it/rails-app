@@ -122,7 +122,7 @@ http://localhost:3000/admin_secret_jobs
 
 有効化
 
-ln -s ../app/views/custom_generators lib/templates
+ln -s ../app/views/custom_generators/templates lib/templates
 
 
 無効化
