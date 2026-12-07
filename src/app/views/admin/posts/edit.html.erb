@@ -1,6 +1,9 @@
 <div class="app-admin-container-normal">
-  <h2 class="app-admin-h2">Post更新</h2>
+  <h2 class="app-admin-h2">ブログ更新</h2>
 
+  <script type="module">
+      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+  </script>
   <%= form_with(model: @post, url: admin_post_path(@post), scope: :post, id: "edit-form") do |form| %>
     <%= render "form", form: form, post: @post %>
 
@@ -9,6 +12,9 @@
     </div>
   <% end %>
 
+  <script type="module">
+      window.App.funcs.checkFormChanges(document.getElementById('delete-form'), {'clearOnly': true});
+  </script>
   <div class="mt-20">
     <%= button_to "削除", admin_post_path(@post), method: :delete,
       class: "app-btn-danger",

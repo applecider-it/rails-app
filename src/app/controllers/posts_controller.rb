@@ -4,12 +4,11 @@ class PostsController < ApplicationController
 
   # 一覧画面
   def index
+    list_service = PostServices::ListService.new
+
     page = params[:page]
 
-    @posts = Post.all
-      .order(id: :desc)
-      .page(page)
-      .per(3)
+    @posts = list_service.get_list(page)
   end
 
   # 詳細画面

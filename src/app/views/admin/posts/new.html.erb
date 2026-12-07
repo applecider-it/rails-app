@@ -1,7 +1,10 @@
 <div class="app-admin-container-normal">
-  <h2 class="app-admin-h2">新規Post</h2>
+  <h2 class="app-admin-h2">新規ブログ</h2>
 
-  <%= form_with(model: @post, url: admin_posts_path, scope: :post) do |form| %>
+  <script type="module">
+      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+  </script>
+  <%= form_with(model: @post, url: admin_posts_path, scope: :post, id: "edit-form") do |form| %>
     <%= render "form", form: form, post: @post %>
 
     <div class="my-7">

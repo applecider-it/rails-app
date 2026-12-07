@@ -69,6 +69,7 @@ ja:
       user_tweet: "ツイート"
       stored_file: "ファイル"
       admin_user: "管理者"
+      post: "ブログ"
     attributes:
       user:
         name: "名前"
@@ -92,6 +93,9 @@ ja:
         current_password: "現在のパスワード"
         password: "管理者パスワード"
         password_confirmation: "パスワードの確認"
+      post:
+        title: "タイトル"
+        body: "内容"
     errors:
       messages:
         record_invalid: 'バリデーションに失敗しました: %{errors}'

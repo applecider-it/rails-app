@@ -4,14 +4,12 @@ class Admin::PostsController < Admin::BaseController
 
   # 一覧画面
   def index
+    list_service = AdminServices::PostServices::ListService.new
+
     page = params[:page]
     @keyword = params[:keyword]
 
-    @posts = Post.all
-      .order(id: :desc)
-      #.search_by_keyword(@keyword)
-      .page(page)
-      .per(3)
+    @posts = list_service.get_list(page, @keyword)
   end
 
   # 新規作成画面

@@ -10,6 +10,8 @@
       console.log('結果', val);
 
       document.getElementById('post_body').value = val;
+
+      window.App.funcs.setIsDirty(true);
     }
   )
 </script>
@@ -25,7 +27,7 @@
   <div data-val="<%= @post.body %>" id="editor">
     <%= render 'shared/message/loading' %>
   </div>
-  <%= form.textarea :body, class: "app-form-input" %>
+  <%= form.hidden_field :body %>
   <%= app_field_error(form, :body) %>
 </div>
 

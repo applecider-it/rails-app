@@ -14,7 +14,7 @@
         <tr>
           <td><%= post.id %></td>
           <td><%= post.title %></td>
-          <td><%= post.body %></td>
+          <td><%= truncate(strip_tags(post.body.to_s), length: 20) %></td>
           <td><%= l(post.created_at, format: :long) %></td>
           <td class="text-right">
             <%= link_to "編集", edit_admin_post_path(post), class: "app-link-normal" %>
