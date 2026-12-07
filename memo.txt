@@ -79,6 +79,15 @@ bin/rails s -p 3000
 
 ローカルで、本番環境の動作確認
 
+
+ローカルで動作確認するため
+config.assume_ssl
+config.force_ssl
+を無効化してある
+
+実際に運用するときは、これを有効化する
+
+
 DB
 
 (set -a; source .env; set +a; RAILS_ENV=production bin/rails db:create)
