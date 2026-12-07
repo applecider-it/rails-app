@@ -1,5 +1,4 @@
 import { useMain } from './use-richtext-editor/useMain';
-import { useParts } from './use-richtext-editor/useParts';
 
 /**
  * TipTapエディタのロジックをまとめたcomposable。
@@ -17,15 +16,11 @@ export function useRichtextEditor(
     initialValue,
     onChange,
   );
-  const { addFile, currentBlock, changeBlock } = useParts(editor);
 
   return {
     editor,
     isCodeView,
     htmlContent,
     toggleView,
-    addFile,
-    currentBlock,
-    changeBlock,
   };
 }
