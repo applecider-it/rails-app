@@ -17,6 +17,7 @@
   - [ユーザーツイート](./models/user_tweet.md)
 - [ファイル](./models/stored_file.md)
 - [管理者](./models/admin_user.md)
+- [ブログ投稿](./models/post.md)
 
 ## 追加した要素
 
@@ -32,6 +33,7 @@
   - 地図、GPS
   - スライドエディター（データはダミー）
   - お知らせ管理
+  - ブログ
   - PWAのトップ画面
   - 確認画面の実装例
   - ActionCableの実装例
