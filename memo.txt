@@ -170,16 +170,3 @@ http://localhost:3000/rails/mailers/sample_mailer
 /test/mailers/previews/sample_mailer_preview.rb
 
 
-
------------------------------------
-
-独自コマンド
-
-
-ActionCableチャットのユーザー情報削除
-
-cd ~/workspace/github/rails-app/src
-
-bundle exec rails mytask:websocket:clear_chat_channel_redis
-
-ActionCableチャット接続中にサーバーを再起動すると、データ不整合になるので、これが必要
