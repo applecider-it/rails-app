@@ -2,7 +2,7 @@
 import { onMounted } from 'vue';
 import { EditorContent } from '@tiptap/vue-3';
 import { useRichtextEditor } from '../vue-hook/useRichtextEditor';
-import Toolbar from './tiptap/Toolbar.vue';
+import Toolbar from './richtext-editor/Toolbar.vue';
 
 interface Props {
   initialValue: string;

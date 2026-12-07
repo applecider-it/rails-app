@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
-import TipTap from './vue/TipTap.vue';
+import RichtextEditor from './vue/RichtextEditor.vue';
 
 /** リッチテキストエディターのセットアップ */
 export const setupRichtextEditor = (
@@ -7,9 +7,9 @@ export const setupRichtextEditor = (
   val: string,
   callback: (val: string) => void,
 ) => {
-  const app = createApp(TipTap, {
+  const app = createApp(RichtextEditor, {
     initialValue: val,
-    callback: (val) => {
+    callback: (val: string) => {
       callback(val);
     },
   });
