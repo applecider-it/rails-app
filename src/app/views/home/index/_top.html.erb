@@ -17,7 +17,8 @@
 
     <div class="mt-10 flex flex-wrap justify-center gap-4">
       <% if user_signed_in? %>
-        <%= link_to "Yamlで管理されたお知らせ", info_path, class: primary_btn %>
+        <%= link_to "お知らせ", info_path, class: primary_btn %>
+        <%= link_to "ブログ", posts_path, class: secondary_btn %>
       <% else %>
         <%= link_to "無料で始める", new_user_registration_path, class: primary_btn %>
         <%= link_to "ログイン", new_user_session_path, class: secondary_btn %>
