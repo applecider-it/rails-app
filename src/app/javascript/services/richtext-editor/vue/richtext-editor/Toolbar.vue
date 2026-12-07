@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useRichtextEditor } from '../../vue-hook/useRichtextEditor';
 
-import Align from './toolbar/Align.vue';
-import Color from './toolbar/Color.vue';
-import List from './toolbar/List.vue';
-import Style from './toolbar/Style.vue';
-import Columns from './toolbar/Columns.vue';
-import Headings from './toolbar/Headings.vue';
-import File from './toolbar/File.vue';
-import Clear from './toolbar/Clear.vue';
+import AlignButton from './toolbar/AlignButton.vue';
+import ColorButton from './toolbar/ColorButton.vue';
+import ListButton from './toolbar/ListButton.vue';
+import StyleButton from './toolbar/StyleButton.vue';
+import ColumnsButton from './toolbar/ColumnsButton.vue';
+import HeadingsButton from './toolbar/HeadingsButton.vue';
+import FileButton from './toolbar/FileButton.vue';
+import ClearButton from './toolbar/ClearButton.vue';
 
 interface Props {
   richtextEditor: ReturnType<typeof useRichtextEditor>;
@@ -25,21 +25,21 @@ const props = defineProps<Props>();
       v-if="!richtextEditor.isCodeView.value && richtextEditor.editor.value"
       class="flex gap-2 flex-wrap"
     >
-      <Headings :richtextEditor="richtextEditor" />
+      <HeadingsButton :richtextEditor="richtextEditor" />
 
-      <Style :richtextEditor="richtextEditor" />
+      <StyleButton :richtextEditor="richtextEditor" />
 
-      <Columns :richtextEditor="richtextEditor" />
+      <ColumnsButton :richtextEditor="richtextEditor" />
 
-      <Align :richtextEditor="richtextEditor" />
+      <AlignButton :richtextEditor="richtextEditor" />
 
-      <List :richtextEditor="richtextEditor" />
+      <ListButton :richtextEditor="richtextEditor" />
 
-      <File :richtextEditor="richtextEditor" />
+      <FileButton :richtextEditor="richtextEditor" />
 
-      <Color :richtextEditor="richtextEditor" />
+      <ColorButton :richtextEditor="richtextEditor" />
 
-      <Clear :richtextEditor="richtextEditor" />
+      <ClearButton :richtextEditor="richtextEditor" />
     </div>
 
     <button
