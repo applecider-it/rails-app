@@ -13,7 +13,7 @@ const props = defineProps<Props>();
 
 const richtextEditor = useRichtextEditor(props.initialValue, props.callback);
 
-const height = 'min-h-130';
+const height = 'h-[calc(100vh-10rem)]';
 
 onMounted(() => {
   //addFile(); // File処理実装時に有効化すると便利
