@@ -1,0 +1,15 @@
+<div class="app-container-normal">
+  <h2 class="app-h2"><%= @post.title %></h2>
+
+  <article class="mt-6">
+    <div class="border-b border-gray-200 pb-8">
+      <div class="text-sm text-gray-400">
+        <%= l(@post.created_at, format: :long) %>
+      </div>
+    </div>
+
+    <div class="prose prose-slate prose-lg max-w-none mt-10">
+      <%= app_sanitize_richtext @post.body %>
+    </div>
+  </article>
+</div>

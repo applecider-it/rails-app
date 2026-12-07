@@ -1,0 +1,31 @@
+<%= render "shared/message/error_messages", resource: post %>
+
+<script type="module">
+  const editor = document.getElementById('editor');
+
+  window.App.funcs.setupRichtextEditor(
+    editor,
+    editor.dataset.val,
+    (val) => {
+      console.log('結果', val);
+
+      document.getElementById('post_body').value = val;
+    }
+  )
+</script>
+
+<div class="my-3">
+  <%= form.label :title, class: "app-form-label" %>
+  <%= form.text_field :title, class: "app-form-input" %>
+  <%= app_field_error(form, :title) %>
+</div>
+
+<div class="my-3">
+  <%= form.label :body, class: "app-form-label" %>
+  <div data-val="<%= @post.body %>" id="editor">
+    <%= render 'shared/message/loading' %>
+  </div>
+  <%= form.textarea :body, class: "app-form-input" %>
+  <%= app_field_error(form, :body) %>
+</div>
+

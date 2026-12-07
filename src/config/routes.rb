@@ -11,6 +11,9 @@ Rails.application.routes.draw do
     get :list, on: :collection
   end
 
+  # ブログ
+  resources :posts, only: [:index, :show]
+
   # ユーザー関連
   devise_for :users, path: "account", controllers: {
     sessions: 'users/sessions',
@@ -90,6 +93,9 @@ Rails.application.routes.draw do
       scope module: :users, path: "users/:user_id", as: :users do
         resources :tweets, only: [:index]
       end
+
+      # ブログ管理
+      resources :posts, except: [:show]
 
       get "development/index"
       match "development/richtext_editor_test", via: [:get, :post]

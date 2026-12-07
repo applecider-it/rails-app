@@ -1,0 +1,11 @@
+<div class="app-admin-container-normal">
+  <h2 class="app-admin-h2">新規Post</h2>
+
+  <%= form_with(model: @post, url: admin_posts_path, scope: :post) do |form| %>
+    <%= render "form", form: form, post: @post %>
+
+    <div class="my-7">
+      <%= form.submit "確定", class: "app-btn-primary w-40" %>
+    </div>
+  <% end %>
+</div>

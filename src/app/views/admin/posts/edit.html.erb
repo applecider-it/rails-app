@@ -1,0 +1,20 @@
+<div class="app-admin-container-normal">
+  <h2 class="app-admin-h2">Post更新</h2>
+
+  <%= form_with(model: @post, url: admin_post_path(@post), scope: :post, id: "edit-form") do |form| %>
+    <%= render "form", form: form, post: @post %>
+
+    <div class="my-7">
+      <%= form.submit "確定", class: "app-btn-primary w-40" %>
+    </div>
+  <% end %>
+
+  <div class="mt-20">
+    <%= button_to "削除", admin_post_path(@post), method: :delete,
+      class: "app-btn-danger",
+      form: {
+        id: "delete-form",
+        onsubmit: "return confirm('本当に削除しますか？');"
+      } %>
+  </div>
+</div>

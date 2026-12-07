@@ -14,15 +14,10 @@ link_style = "hover:text-indigo-500 cursor-pointer"
 
     <!-- Desktop Menu -->
     <nav class="flex space-x-6 text-gray-700 font-medium items-center">
-      <%= link_to admin_path, class: link_style + " size-5", title: "Home" do %>
-          <%= render 'shared/icon/home' %>
-      <% end %>
-      <%= link_to admin_users_path, class: link_style + " size-5", title: "ユーザー管理" do %>
-          <%= render 'shared/icon/user' %>
-      <% end %>
-      <%= link_to admin_stored_files_path, class: link_style + " size-5", title: "ファイル管理" do %>
-          <%= render 'shared/icon/file' %>
-      <% end %>
+      <%= link_to 'Top', admin_path, class: link_style, title: "管理画面トップ" %>
+      <%= link_to 'User', admin_users_path, class: link_style, title: "ユーザー管理" %>
+      <%= link_to 'File', admin_stored_files_path, class: link_style, title: "ファイル管理" %>
+      <%= link_to 'Blog', admin_posts_path, class: link_style, title: "ブログ管理" %>
       <% if admin_user_signed_in? %>
         <%= button_to 'Logout',
           destroy_admin_user_session_path,

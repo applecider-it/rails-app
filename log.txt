@@ -363,3 +363,7 @@ bundle update devise --conservative
 bundle exec rails -v
 bundle list | grep devise
 
+-----------------------------------
+
+rails generate scaffold Post title:string body:text --force
+

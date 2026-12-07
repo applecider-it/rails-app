@@ -1,0 +1,26 @@
+<div class="app-table-container">
+  <table class="app-table-normal">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th><%= Post.human_attribute_name(:title) %></th>
+        <th><%= Post.human_attribute_name(:body) %></th>
+        <th>作成日時</th>
+        <th class="text-right">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @posts.each do |post| %>
+        <tr>
+          <td><%= post.id %></td>
+          <td><%= post.title %></td>
+          <td><%= post.body %></td>
+          <td><%= l(post.created_at, format: :long) %></td>
+          <td class="text-right">
+            <%= link_to "編集", edit_admin_post_path(post), class: "app-link-normal" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

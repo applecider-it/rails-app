@@ -1,0 +1,77 @@
+# Post管理コントローラー
+class Admin::PostsController < Admin::BaseController
+  before_action :set_post, only: %i[ edit update destroy ]
+
+  # 一覧画面
+  def index
+    page = params[:page]
+    @keyword = params[:keyword]
+
+    @posts = Post.all
+      .order(id: :desc)
+      #.search_by_keyword(@keyword)
+      .page(page)
+      .per(3)
+  end
+
+  # 新規作成画面
+  def new
+    @post = Post.new
+  end
+
+  # 更新画面
+  def edit
+  end
+
+  # 新規作成処理
+  def create
+    @post = Post.new(post_params)
+
+    if @post.valid?
+      # エラーがないとき
+
+      @post.save!
+
+      redirect_to edit_admin_post_path(@post), notice: t("app.messages.created")
+    else
+      # エラーがあるとき
+
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  # 更新処理
+  def update
+
+    @post.assign_attributes(post_params)
+
+    if @post.valid?
+      # エラーがないとき
+
+      @post.save!
+
+      redirect_to edit_admin_post_path(@post), notice: t("app.messages.updated"), status: :see_other
+    else
+      # エラーがあるとき
+
+      render :edit, status: :unprocessable_content
+    end
+  end
+
+  # 削除処理
+  def destroy
+    @post.destroy!
+
+    redirect_to admin_posts_path, notice: t("app.messages.destroyed"), status: :see_other
+  end
+
+  # カレントデータの取得
+  private def set_post
+    @post = Post.find(params.expect(:id))
+  end
+
+  # 変更可能な項目だけを絞り込む
+  private def post_params
+    params.expect(post: [ :title, :body ])
+  end
+end
