@@ -2,14 +2,44 @@
   <h2 class="app-h2"><%= human_name.pluralize %>一覧</h2>
 
   <div class="my-10">
-    <%%= link_to "新規作成", <%= new_helper(type: :path) %>, class: "app-btn-primary" %> %>
+    <%%= link_to "新規作成", <%= new_helper(type: :path) %>, class: "app-btn-primary" %>
   </div>
 
   <div class="my-3">
-    <%%= render "search" %>
+    <%%= form_with url: <%= index_helper(type: :path) %>, method: :get, local: true do |form| %>
+      <%%= form.text_field :keyword, value: @keyword, placeholder: "キーワード検索", class: "app-form-input inline-block w-auto" %>
+      <%%= form.submit "検索", class: "app-btn-primary inline-block w-auto" %>
+    <%% end %>
   </div>
 
-  <%%= render "list" %>
+  <div class="app-table-container">
+    <table class="app-table-normal">
+      <thead>
+        <tr>
+          <th>ID</th>
+<% attributes.reject(&:password_digest?).each do |attribute| -%>
+          <th><%%= <%= class_name %>.human_attribute_name(:<%= attribute.column_name %>) %></th>
+<% end -%>
+          <th>作成日時</th>
+          <th class="text-right">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%% @<%= plural_table_name %>.each do |<%= singular_table_name %>| %>
+          <tr>
+            <td><%%= <%= singular_table_name %>.id %></td>
+<% attributes.reject(&:password_digest?).each do |attribute| -%>
+            <td><%%= <%= singular_table_name %>.<%= attribute.column_name %> %></td>
+<% end -%>
+            <td><%%= l(<%= singular_table_name %>.created_at, format: :long) %></td>
+            <td class="text-right">
+              <%%= link_to "編集", <%= edit_helper(singular_table_name, type: :path) %>, class: "app-link-normal" %>
+            </td>
+          </tr>
+        <%% end %>
+      </tbody>
+    </table>
+  </div>
 
   <div class="mt-5">
     <%%= paginate @<%= plural_table_name %> %>

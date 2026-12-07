@@ -5,8 +5,12 @@ class <%= controller_class_name %>Controller < ApplicationController
 
   # 一覧画面
   def index
+    page = params[:page]
+    @keyword = params[:keyword]
+
     @<%= plural_table_name %> = <%= orm_class.all(class_name) %>
       .order(id: :desc)
+      #.search_by_keyword(@keyword)
       .page(page)
       .per(3)
   end
