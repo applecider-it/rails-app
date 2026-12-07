@@ -7,16 +7,19 @@ import Toolbar from './richtext-editor/Toolbar.vue';
 interface Props {
   initialValue: string;
   callback: (val: string) => void;
+  heightClass: string | null;
 }
 
 const props = defineProps<Props>();
 
 const richtextEditor = useRichtextEditor(props.initialValue, props.callback);
 
-const height = 'h-[calc(100vh-10rem)]';
+const height = props.heightClass ? props.heightClass : 'h-100';
 
 onMounted(() => {
   //addFile(); // File処理実装時に有効化すると便利
+  console.log('RichtextEditor.vue');
+  console.log({ ...props });
 });
 </script>
 
