@@ -1,5 +1,5 @@
 <div class="app-container-normal">
-  <h2 class="app-admin-h2"><%= human_name %>更新</h2>
+  <h2 class="app-h2"><%= human_name %>更新</h2>
 
   <%%= form_with(model: @<%= singular_table_name %>, url: <%= show_helper(redirect_resource_name, type: :path) %>, scope: :<%= singular_table_name %>, id: "edit-form") do |form| %>
     <%%= render "form", form: form, <%= singular_table_name %>: @<%= singular_table_name %> %>

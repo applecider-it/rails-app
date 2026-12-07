@@ -1,13 +1,11 @@
 <div class="app-container-normal">
-  <%% content_for :title, "New <%= human_name.downcase %>" %>
+  <h2 class="app-h2">新規<%= human_name %></h2>
 
-  <h2 class="app-h2">New <%= human_name.downcase %></h2>
+  <%%= form_with(model: @<%= singular_table_name %>, url: <%= index_helper(type: :path) %>, scope: :<%= singular_table_name %>) do |form| %>
+    <%%= render "form", form: form, <%= singular_table_name %>: @<%= singular_table_name %> %>
 
-  <%%= render "form", <%= singular_table_name %>: @<%= singular_table_name %> %>
-
-  <br>
-
-  <div>
-    <%%= link_to "Back to <%= human_name.pluralize.downcase %>", <%= index_helper(type: :path) %> %>
-  </div>
+    <div class="my-7">
+      <%%= form.submit "確定", class: "app-btn-primary w-40" %>
+    </div>
+  <%% end %>
 </div>
