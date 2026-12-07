@@ -4,6 +4,11 @@ ja:
     name: "RailsApp"
     admin:
       name: "RailsAppAdmin"
+    messages:
+      created: "作成しました。"
+      updated: "更新しました。"
+      destroyed: "削除しました。"
+      restored: "復元しました。"
     data:
       prefectures:
         1: "北海道"
