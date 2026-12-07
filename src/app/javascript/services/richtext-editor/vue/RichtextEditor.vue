@@ -13,6 +13,8 @@ const props = defineProps<Props>();
 
 const richtextEditor = useRichtextEditor(props.initialValue, props.callback);
 
+const height = 'h-110';
+
 onMounted(() => {
   //addFile(); // File処理実装時に有効化すると便利
 });
@@ -24,16 +26,16 @@ onMounted(() => {
   >
     <Toolbar :richtextEditor="richtextEditor" />
 
-    <div class="p-4">
+    <div class="p-4" :class="[height]">
       <EditorContent
         v-if="!richtextEditor.isCodeView.value"
         :editor="richtextEditor.editor.value"
-        class="prose prose-slate max-w-none focus:outline-hidden h-75 overflow-y-auto"
+        class="h-full prose prose-slate max-w-none focus:outline-hidden overflow-y-auto"
       />
       <textarea
         v-else
         v-model="richtextEditor.htmlContent.value"
-        class="w-full h-75 resize-none font-mono text-sm p-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+        class="h-full w-full resize-none font-mono text-sm p-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
         placeholder="HTMLを入力..."
       ></textarea>
     </div>
