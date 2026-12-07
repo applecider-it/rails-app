@@ -135,6 +135,10 @@ rm lib/templates
 rails generate scaffold Memo title:string body:text --force
 
 
+gemの場所
+
+/gems/railties-8.1.4.1/lib/rails/generators
+
 -----------------------------------
 
 ユニットテスト
