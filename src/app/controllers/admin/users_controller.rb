@@ -28,7 +28,7 @@ class Admin::UsersController < Admin::BaseController
     if @user.valid?
       # エラーがないとき
 
-      @user.save
+      @user.save!
 
       redirect_to edit_admin_user_path(@user), notice: "作成しました。"
     else
@@ -51,7 +51,7 @@ class Admin::UsersController < Admin::BaseController
     if @user.valid?
       # エラーがないとき
 
-      @user.save
+      @user.save!
 
       redirect_to edit_admin_user_path(@user), notice: "更新しました。", status: :see_other
     else
@@ -63,14 +63,14 @@ class Admin::UsersController < Admin::BaseController
 
   # 削除処理
   def destroy
-    @user.discard
+    @user.discard!
 
     redirect_to edit_admin_user_path(@user), notice: "削除しました。", status: :see_other
   end
 
   # 復元処理
   def restore
-    @user.undiscard
+    @user.undiscard!
 
     redirect_to edit_admin_user_path(@user), notice: "復元しました。", status: :see_other
   end
