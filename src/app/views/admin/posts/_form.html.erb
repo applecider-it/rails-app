@@ -25,7 +25,7 @@
 <div class="my-3">
   <%= form.label :body, class: "app-form-label" %>
   <div data-val="<%= @post.body %>" id="editor">
-    <%= render 'shared/message/loading', height: "h-123" %>
+    <%= render 'shared/message/loading', height: "h-100" %>
   </div>
   <%= form.hidden_field :body %>
   <%= app_field_error(form, :body) %>
