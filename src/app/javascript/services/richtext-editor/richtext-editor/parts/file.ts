@@ -9,10 +9,12 @@ export const addFileToEditor = async (editor: ReturnType<typeof useEditor>) => {
   const url = await openFile('');
   if (!url) return;
 
+  const name = getFileName(url) || url;
+
   const chain = editor.value.chain().focus();
 
   if (isImageUrl(url)) {
-    chain.setImage({ src: url }).run();
+    chain.setImage({ src: url, title: name }).run();
     return;
   }
 
@@ -20,7 +22,7 @@ export const addFileToEditor = async (editor: ReturnType<typeof useEditor>) => {
     .insertContent([
       {
         type: 'text',
-        text: getFileName(url) || url,
+        text: name,
         marks: [
           {
             type: 'link',
