@@ -1,21 +1,27 @@
 <script setup lang="ts">
 /** モーダルウィンドウ動作確認 */
+import { ref } from 'vue';
+
 import Modal from '@/services/ui/vue/popup/Modal.vue';
 import { useModal } from '@/services/ui/vue-hook/useModal';
 
 // Composable の呼び出し
 const modal = useModal<string>();
 
+const result = ref('');
+
 /** モーダルウィンドウを開いて結果を待機する */
 const handleOpenModal = async () => {
   // openModal を呼ぶと Promise を返し、閉じるまでここで処理が一時停止します
-  const result = await modal.open('');
+  const val = await modal.open('');
 
-  if (result !== null) {
-    console.log('モーダルで確定された値:', result);
+  if (val !== null) {
+    console.log('モーダルで確定された値:', val);
   } else {
     console.log('モーダルがキャンセルされました');
   }
+
+  result.value = val;
 };
 </script>
 
@@ -29,7 +35,8 @@ const handleOpenModal = async () => {
           モーダルウィンドウ
         </button>
       </div>
-      <div>modalValue: {{ modal.value.value }}</div>
+      <div>modal.value.value: {{ modal.value.value }}</div>
+      <div>result: {{ result }}</div>
     </div>
   </div>
 
