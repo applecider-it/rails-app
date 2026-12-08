@@ -8,7 +8,7 @@ import { openFile } from '@/services/file-modal/file-modal';
 import Modal from '@/services/ui/vue/popup/Modal.vue';
 import { useModal } from '@/services/ui/vue-hook/useModal';
 
-const result = ref<any>({});
+const result = ref<any>(null);
 
 // Composable の呼び出し
 const modal = useModal<string>();
@@ -36,6 +36,10 @@ const fileModalTest = async () => {
   modal.value.value = JSON.stringify(rec);
 };
 
+const trace = (val: any) => {
+  return JSON.stringify(val);
+};
+
 onMounted(() => {});
 </script>
 
@@ -49,7 +53,7 @@ onMounted(() => {});
           モーダルウィンドウ
         </button>
       </div>
-      <div class="border p-2 mt-3">result: {{ result }}</div>
+      <div class="border p-2 mt-3">result: {{ trace(result) }}</div>
     </div>
   </div>
 

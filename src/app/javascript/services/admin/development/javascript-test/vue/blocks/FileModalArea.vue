@@ -5,7 +5,7 @@ import { onMounted, ref } from 'vue';
 
 import { openFile } from '@/services/file-modal/file-modal';
 
-const result = ref<any>({});
+const result = ref<any>(null);
 
 /** ファイルモーダルの動作確認 */
 const fileModalTest = async () => {
@@ -14,6 +14,10 @@ const fileModalTest = async () => {
   console.log('fileModalTest result', { url });
 
   result.value = url;
+};
+
+const trace = (val: any) => {
+  return JSON.stringify(val);
 };
 
 onMounted(() => {
@@ -31,7 +35,7 @@ onMounted(() => {
           fileModalTest
         </button>
       </div>
-      <div class="border p-2 mt-3">result: {{ result }}</div>
+      <div class="border p-2 mt-3">result: {{ trace(result) }}</div>
     </div>
   </div>
 </template>
