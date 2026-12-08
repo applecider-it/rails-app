@@ -8,12 +8,14 @@ import { useModal } from '@/services/ui/vue-hook/useModal';
 // Composable の呼び出し
 const modal = useModal<string>();
 
+const initialValue = ref('');
+
 const result = ref('');
 
 /** モーダルウィンドウを開いて結果を待機する */
 const handleOpenModal = async () => {
   // openModal を呼ぶと Promise を返し、閉じるまでここで処理が一時停止します
-  const val = await modal.open('');
+  const val = await modal.open(initialValue.value);
 
   if (val !== null) {
     console.log('モーダルで確定された値:', val);
@@ -22,6 +24,10 @@ const handleOpenModal = async () => {
   }
 
   result.value = val;
+};
+
+const trace = (val: any) => {
+  return JSON.stringify(val);
 };
 </script>
 
@@ -35,8 +41,12 @@ const handleOpenModal = async () => {
           モーダルウィンドウ
         </button>
       </div>
-      <div>modal.value.value: {{ modal.value.value }}</div>
-      <div>result: {{ result }}</div>
+      <div>
+        initialValue:
+        <input type="text" class="app-form-input" v-model="initialValue" />
+      </div>
+      <div>modal.value.value (作業用変数): {{ trace(modal.value.value) }}</div>
+      <div>result: {{ trace(result) }}</div>
     </div>
   </div>
 
