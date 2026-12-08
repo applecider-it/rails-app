@@ -29,3 +29,22 @@ export async function getFiles(page: number) {
 
   return result;
 }
+
+/** ファイル登録 */
+export async function createFile(file: File) {
+  const formData = new FormData();
+  formData.append('stored_file[file]', file);
+  formData.append('stored_file[description]', 'ファイルモーダルから追加されました。');
+
+  const result = await sendApi(
+    'POST',
+    getAppInfo().urls.stored_files_index,
+    formData,
+    {
+      multipart: true,
+    },
+  );
+
+  console.log('result', result);
+  console.log('result.data', result.data);
+}

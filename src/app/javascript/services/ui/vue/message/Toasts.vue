@@ -37,7 +37,7 @@ function computedClass(toast: Toast) {
   <TransitionGroup
     name="toast"
     tag="div"
-    class="fixed right-4 z-50 flex flex-col items-end gap-3"
+    class="fixed right-4 z-90 flex flex-col items-end gap-3"
     :style="{ top: toast.topPx.value + 'px' }"
   >
     <div

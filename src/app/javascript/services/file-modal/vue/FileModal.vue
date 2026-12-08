@@ -4,6 +4,7 @@ import type { useFileModal } from '../vue-hook/useFileModal';
 
 import ListArea from './file-modal/ListArea.vue';
 import InputArea from './file-modal/InputArea.vue';
+import UploadArea from './file-modal/UploadArea.vue';
 
 interface Props {
   fileModal: ReturnType<typeof useFileModal>;
@@ -24,9 +25,11 @@ const props = defineProps<Props>();
 
     <InputArea :fileModal="fileModal" />
 
+    <UploadArea :fileModal="fileModal" />
+
     <button
       @click="fileModal.modal.onCancel"
-      class="app-btn-secondary"
+      class="app-btn-secondary mt-4"
       type="button"
     >
       キャンセル

@@ -140,7 +140,11 @@ class DevelopmentController < ApplicationController
 
     respond_to do |format|
       format.html { redirect_to development_view_test_path, notice: "アップロードが完了しました！" }
-      format.json { render json: {status: true} }
+      format.json {
+        #sleep 1 # JS動作確認用
+
+        render json: {status: true}
+      }
     end
   end
 
