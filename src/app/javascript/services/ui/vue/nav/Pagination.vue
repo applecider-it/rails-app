@@ -6,6 +6,7 @@ import { PaginationMeta } from '../../types';
 const props = defineProps<{
   paginationMeta: PaginationMeta;
   isLoading: boolean;
+  isPopup?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -71,7 +72,8 @@ const isVisible = computed(
   <template v-if="isVisible">
     <!-- プライマリーページネーション -->
     <nav
-      class="my-10 hidden justify-between space-x-2 md:flex items-center"
+      class="hidden justify-between space-x-2 md:flex items-center"
+      :class="[isPopup ? `my-0` : `my-10`]"
       role="navigation"
       aria-label="pager"
     >
@@ -161,7 +163,8 @@ const isVisible = computed(
 
     <!-- レスポンシブページネーション -->
     <nav
-      class="my-10 flex justify-between md:hidden items-center"
+      class="flex justify-between md:hidden items-center"
+      :class="[isPopup ? `my-0` : `my-10`]"
       role="navigation"
       aria-label="pager"
     >

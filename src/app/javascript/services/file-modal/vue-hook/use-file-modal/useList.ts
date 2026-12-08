@@ -2,6 +2,7 @@ import { ref } from 'vue';
 import { useModal } from '@/services/ui/vue-hook/useModal';
 
 import { setIsLoading } from '@/services/ui/message';
+import { PaginationMeta } from '@/services/ui/types';
 
 import { cloneJson } from '@/services/data/json';
 
@@ -13,7 +14,7 @@ import { StoredFile, FileModalValue } from '../../types';
  */
 export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
   const page = ref<number>(0);
-  const pageCount = ref<number>(0);
+  const paginationMeta = ref<PaginationMeta | null>(null);
 
   const files = ref<StoredFile[]>([]);
 
@@ -26,28 +27,12 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
     console.log({ result });
 
     files.value = result.stored_files;
-    pageCount.value = result.pagination_meta.total_pages;
+    paginationMeta.value = result.pagination_meta;
   };
 
-  /** 次のページがあるか返す */
-  const hasNext = () => {
-    return page.value < pageCount.value;
-  };
-
-  /** 前のページがあるか返す */
-  const hasPrev = () => {
-    return page.value > 1;
-  };
-
-  /** 次のページに移動 */
-  const next = async () => {
-    page.value++;
-    await setFiles();
-  };
-
-  /** 前のページに移動 */
-  const prev = async () => {
-    page.value--;
+  /** ページ変更 */
+  const changePage = async(p: number) => {
+    page.value = p;
     await setFiles();
   };
 
@@ -65,8 +50,7 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
 
   /** 一覧をリセット */
   const resetList = async () => {
-    page.value = 1;
-    await setFiles();
+    await changePage(1);
   };
 
   return {
@@ -74,11 +58,8 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
     onSelectFile,
     files,
     page,
-    pageCount,
-    hasNext,
-    next,
-    hasPrev,
-    prev,
+    paginationMeta,
+    changePage,
     resetList,
   };
 }

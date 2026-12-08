@@ -22,11 +22,8 @@ export function useFileModal() {
     onSelectFile,
     files,
     page,
-    pageCount,
-    hasNext,
-    next,
-    hasPrev,
-    prev,
+    paginationMeta,
+    changePage,
     resetList,
   } = useList(modal);
 
@@ -45,7 +42,7 @@ export function useFileModal() {
   const open = async () => {
     files.value = [];
     page.value = 1;
-    pageCount.value = 1;
+    paginationMeta.value = null;
     inputValue.value = '';
 
     return await modal.open();
@@ -57,11 +54,8 @@ export function useFileModal() {
     files,
     open,
     page,
-    pageCount,
-    hasNext,
-    next,
-    hasPrev,
-    prev,
+    paginationMeta,
+    changePage,
     handleFileChange,
     upload,
     fileInput,

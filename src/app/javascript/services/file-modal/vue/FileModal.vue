@@ -21,11 +21,15 @@ const props = defineProps<Props>();
   >
     <h2 class="text-xl font-bold mb-2">ファイル</h2>
 
-    <ListArea :fileModal="fileModal" />
-
-    <InputArea :fileModal="fileModal" />
-
-    <UploadArea :fileModal="fileModal" />
+    <div class="border-y py-2">
+      <ListArea :fileModal="fileModal" />
+    </div>
+    <div class="border-b py-2">
+      <InputArea :fileModal="fileModal" />
+    </div>
+    <div class="border-b py-2">
+      <UploadArea :fileModal="fileModal" />
+    </div>
 
     <button
       @click="fileModal.modal.onCancel"
