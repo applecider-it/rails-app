@@ -99,6 +99,72 @@ const sendFormValue = async () => {
     </div>
 
     <div class="mt-5 border p-2">
+      <h4 class="app-h4">v-modelなし動作確認</h4>
+      <div class="mt-5">
+        <label for="listVal2" class="app-form-label"
+          >リスト動作確認(v-modelなし)</label
+        >
+        <select
+          @change="
+            listVal = (
+              ($event.target as HTMLSelectElement).options[
+                ($event.target as HTMLSelectElement).selectedIndex
+              ] as any
+            )._value
+          "
+          id="listVal2"
+          class="app-form-input w-auto"
+        >
+          <option :value="null" key="null" :selected="listVal === null">
+            選択してください
+          </option>
+          <option
+            v-for="[key, value] in formData.list_vals"
+            :key="key"
+            :value="key"
+            :selected="listVal === key"
+          >
+            {{ value }}
+          </option>
+        </select>
+
+        <p>選択中: [{{ listVal }}] {{ typeof listVal }}</p>
+      </div>
+
+      <div class="mt-5">
+        <label class="app-form-label">ラジオボタン動作確認(v-modelなし)</label>
+        <div class="space-x-3">
+          <label v-for="[key, value] in formData.radio_vals" :key="key">
+            <input
+              type="radio"
+              :value="key"
+              :checked="radioVal === key"
+              @change="radioVal = key"
+            />
+            <span>&nbsp;{{ value }}</span>
+          </label>
+        </div>
+
+        <p>選択中: {{ radioVal }}</p>
+      </div>
+
+      <div class="mt-5">
+        <label for="dateTimeVal2" class="app-form-label"
+          >日時動作確認(v-modelなし)</label
+        >
+        <input
+          type="datetime-local"
+          :value="dateTimeVal"
+          @input="dateTimeVal = ($event.target as HTMLInputElement).value"
+          id="dateTimeVal2"
+          class="app-form-input w-auto"
+        />
+
+        <p>選択中: {{ dateTimeVal }}</p>
+      </div>
+    </div>
+
+    <div class="mt-5 border p-2">
       <SubFormArea
         :formData="formData"
         v-model:listVal="listVal"
