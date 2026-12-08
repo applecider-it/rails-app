@@ -5,7 +5,7 @@ import { User } from './types';
 type AppInfo = {
   urls: {
     /** ファイルモーダル用API。管理画面とサイトでは別のURLになる。 */
-    stored_files_api_url: string;
+    stored_files_index: string;
   };
 };
 

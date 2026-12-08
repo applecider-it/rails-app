@@ -11,7 +11,7 @@ class AdminServices::SystemServices::InfoService
     {
       urls: {
         # ファイルモーダル用API。管理画面とサイトでは別のURLになる
-        stored_files_api_url: routes.admin_stored_files_path
+        stored_files_index: routes.admin_stored_files_path,
       }
     }
   end
