@@ -5,12 +5,12 @@ import { onMounted, ref } from 'vue';
 
 import { openFile } from '@/services/file-modal/file-modal';
 
-const result = ref('');
+const result = ref<any>({});
 
 /** ファイルモーダルの動作確認 */
 const fileModalTest = async () => {
   console.log('fileModalTest');
-  const url = await openFile('');
+  const url = await openFile();
   console.log('fileModalTest result', { url });
 
   result.value = url;

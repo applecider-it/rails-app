@@ -3,12 +3,15 @@ import { useModal } from '@/services/ui/vue-hook/useModal';
 
 import { useList } from './use-file-modal/useList';
 import { useUpload } from './use-file-modal/useUpload';
+import { useInput } from './use-file-modal/useInput';
+
+import { FileModalValue } from '../types';
 
 /**
  * ファイル用モーダル
  */
 export function useFileModal() {
-  const modal = useModal<string>({
+  const modal = useModal<FileModalValue>({
     onOpened: async () => {
       setFiles();
     },
@@ -36,13 +39,16 @@ export function useFileModal() {
     selectedFile,
   } = useUpload(resetList);
 
+  const { inputValue, onInputCommit } = useInput(modal);
+
   /** ファイルモーダルを開く */
-  const open = async (initialValue: string) => {
+  const open = async () => {
     files.value = [];
     page.value = 1;
     pageCount.value = 1;
+    inputValue.value = '';
 
-    return await modal.open(initialValue);
+    return await modal.open();
   };
 
   return {
@@ -62,5 +68,7 @@ export function useFileModal() {
     dropZone,
     fileInfo,
     selectedFile,
+    inputValue,
+    onInputCommit,
   };
 }

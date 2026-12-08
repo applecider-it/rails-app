@@ -16,11 +16,11 @@ const props = defineProps<Props>();
     <input
       type="text"
       class="app-form-input w-auto"
-      v-model="fileModal.modal.value.value"
+      v-model="fileModal.inputValue.value"
     />
 
     <button
-      @click="fileModal.modal.onCommit"
+      @click="fileModal.onInputCommit"
       class="app-btn-primary mr-2"
       type="button"
     >

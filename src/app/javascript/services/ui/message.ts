@@ -24,3 +24,8 @@ export function showToast(message: string, type: string = 'notice') {
 export function setIsLoading(isLoading: boolean) {
   loadingStatic.setIsLoading(isLoading);
 }
+
+/** ローディング画面が表示されているかを返す */
+export function isLoading() {
+  return loadingStatic.isLoading.value;
+}

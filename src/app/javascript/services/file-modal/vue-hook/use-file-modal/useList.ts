@@ -6,12 +6,12 @@ import { setIsLoading } from '@/services/ui/message';
 import { cloneJson } from '@/services/data/json';
 
 import { getFiles } from '../../file-modal/api';
-import { StoredFile } from '../../types';
+import { StoredFile, FileModalValue } from '../../types';
 
 /**
  * リスト管理
  */
-export function useList(modal: ReturnType<typeof useModal<string>>) {
+export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
   const page = ref<number>(0);
   const pageCount = ref<number>(0);
 
@@ -54,7 +54,12 @@ export function useList(modal: ReturnType<typeof useModal<string>>) {
   /** ファイル選択時 */
   const onSelectFile = (file: StoredFile) => {
     console.log('onSelectImage', cloneJson(file));
-    modal.value.value = file.is_image ? file.file_url : file.download_url;
+    modal.value.value = {
+      title: file.title,
+      fileUrl: file.file_url,
+      downloadUrl: file.download_url,
+      isImage: file.is_image,
+    };
     modal.onCommit();
   };
 

@@ -9,6 +9,6 @@ export function setupFile(fileModalArg: ReturnType<typeof useFileModal>) {
 }
 
 /** ファイルPopup */
-export async function openFile(initialValue: string = '') {
-  return await fileModalStatic.open(initialValue);
+export async function openFile() {
+  return await fileModalStatic.open();
 }

@@ -1,20 +1,21 @@
 import { useEditor } from '@tiptap/vue-3';
 
 import { openFile } from '@/services/file-modal/file-modal';
-import { isImageUrl, getFileName } from '@/services/data/str';
 
 /** エディターにファイルを設置 */
 export const addFileToEditor = async (editor: ReturnType<typeof useEditor>) => {
   if (!editor.value) return;
-  const url = await openFile('');
-  if (!url) return;
 
-  const name = getFileName(url) || url;
+  const fileModalValue = await openFile();
+
+  if (!fileModalValue) return;
 
   const chain = editor.value.chain().focus();
 
-  if (isImageUrl(url)) {
-    chain.setImage({ src: url, title: name }).run();
+  if (fileModalValue.isImage) {
+    chain
+      .setImage({ src: fileModalValue.fileUrl, title: fileModalValue.title })
+      .run();
     return;
   }
 
@@ -22,12 +23,12 @@ export const addFileToEditor = async (editor: ReturnType<typeof useEditor>) => {
     .insertContent([
       {
         type: 'text',
-        text: name,
+        text: fileModalValue.title,
         marks: [
           {
             type: 'link',
             attrs: {
-              href: url,
+              href: fileModalValue.downloadUrl,
               target: '_blank',
               rel: 'noopener noreferrer',
             },

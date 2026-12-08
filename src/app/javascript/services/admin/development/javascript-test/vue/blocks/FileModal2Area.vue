@@ -8,7 +8,7 @@ import { openFile } from '@/services/file-modal/file-modal';
 import Modal from '@/services/ui/vue/popup/Modal.vue';
 import { useModal } from '@/services/ui/vue-hook/useModal';
 
-const result = ref('');
+const result = ref<any>({});
 
 // Composable の呼び出し
 const modal = useModal<string>();
@@ -30,10 +30,10 @@ const handleOpenModal = async () => {
 /** ファイルモーダルの動作確認 */
 const fileModalTest = async () => {
   console.log('fileModalTest');
-  const url = await openFile('');
-  console.log('fileModalTest result', { url });
+  const rec = await openFile();
+  console.log('fileModalTest result', { rec });
 
-  modal.value.value = url;
+  modal.value.value = JSON.stringify(rec);
 };
 
 onMounted(() => {});
