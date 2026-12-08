@@ -17,7 +17,7 @@ const props = defineProps<Props>();
   <Modal
     :isOpen="fileModal.modal.isOpen.value"
     :onClose="fileModal.modal.onCancel"
-    :zIndexClass="`z-80`"
+    zIndexClass="z-80"
   >
     <h2 class="text-xl font-bold mb-2">ファイル</h2>
 
