@@ -1,6 +1,8 @@
 <script setup lang="ts">
 /** ファイルモーダル動作確認 */
 
+import { onMounted } from 'vue';
+
 import { openFile } from '@/services/file-modal/file';
 
 /** ファイルモーダルの動作確認 */
@@ -9,6 +11,10 @@ const fileModalTest = async () => {
   const url = await openFile('');
   console.log('fileModalTest result', { url });
 };
+
+onMounted(() => {
+  fileModalTest();
+});
 </script>
 
 <template>
