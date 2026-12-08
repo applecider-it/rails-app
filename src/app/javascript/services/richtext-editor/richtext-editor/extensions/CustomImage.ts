@@ -12,7 +12,7 @@ export const CustomImage = Image.extend({
       // 標準のImageが持つ属性（src, alt, titleなど）をそのまま引き継ぐ
       ...this.parent?.(),
       style: {
-        // style属性がない画像（新規挿入時など）に付けるデフォルトの幅
+        // style属性がない画像（新規挿入時など）に付けるデフォルト
         default: 'margin: auto; width: 90%;',
         // HTMLを読み込むとき: img要素のstyle属性をそのまま取り込む
         parseHTML: (element) => element.getAttribute('style'),
