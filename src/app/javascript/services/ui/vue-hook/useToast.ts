@@ -7,7 +7,7 @@ import type { Toast } from '../types';
 let cnt = 0;
 
 /** 遅延実行までの待機時間(ms) */
-const DEBOUNCE_MS = 50;
+const DEBOUNCE_MS = 200;
 
 /** トースト用フック */
 export function useToast() {
