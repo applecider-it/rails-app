@@ -6,6 +6,7 @@ import { ref } from 'vue';
 import { sendApi } from '@/services/api/http';
 
 import SubFormArea from './form-area/SubFormArea.vue';
+import SubForm2Area from './form-area/SubForm2Area.vue';
 
 import { FormData } from '../../types.js';
 
@@ -99,7 +100,7 @@ const sendFormValue = async () => {
     </div>
 
     <div class="mt-5 border p-2">
-      <h4 class="app-h4">v-modelなし動作確認</h4>
+      <div class="font-bold">v-modelなし動作確認</div>
       <div class="mt-5">
         <label for="listVal2" class="app-form-label"
           >リスト動作確認(v-modelなし)</label
@@ -164,12 +165,34 @@ const sendFormValue = async () => {
       </div>
     </div>
 
-    <div class="mt-5 border p-2">
+    <div class="mt-5 border-2 p-2">
       <SubFormArea
         :formData="formData"
         v-model:listVal="listVal"
         v-model:radioVal="radioVal"
         v-model:dateTimeVal="dateTimeVal"
+      />
+    </div>
+
+    <div class="mt-5 border-2 p-2">
+      <SubForm2Area
+        :formData="formData"
+        v-model:listVal="listVal"
+        v-model:radioVal="radioVal"
+        v-model:dateTimeVal="dateTimeVal"
+      />
+    </div>
+
+    <div class="mt-5 border-2 p-2">
+      <div>呼び出しでv-modelを使わない</div>
+      <SubForm2Area
+        :formData="formData"
+        :listVal="listVal"
+        @update:listVal="listVal = $event"
+        :radioVal="radioVal"
+        @update:radioVal="radioVal = $event"
+        :dateTimeVal="dateTimeVal"
+        @update:dateTimeVal="dateTimeVal = $event"
       />
     </div>
   </div>
