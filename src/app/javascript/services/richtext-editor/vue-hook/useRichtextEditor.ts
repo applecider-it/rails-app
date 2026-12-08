@@ -12,7 +12,7 @@ export function useRichtextEditor(
   initialValue: string,
   onChange: (val: string) => void,
 ) {
-  const { editor, isCodeView, htmlContent, toggleView } = useMain(
+  const { editor, isCodeView, textareaContent, toggleView } = useMain(
     initialValue,
     onChange,
   );
@@ -20,7 +20,7 @@ export function useRichtextEditor(
   return {
     editor,
     isCodeView,
-    htmlContent,
+    textareaContent,
     toggleView,
   };
 }
