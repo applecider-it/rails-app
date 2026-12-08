@@ -3,6 +3,7 @@
 
 import UIArea from './blocks/UIArea.vue';
 import FileModalArea from './blocks/FileModalArea.vue';
+import FileModal2Area from './blocks/FileModal2Area.vue';
 
 interface Props {}
 
@@ -19,6 +20,10 @@ const blockStyle = 'border-gray-600 border p-6 rounded-3xl shadow-lg';
 
     <div :class="blockStyle">
       <FileModalArea />
+    </div>
+
+    <div :class="blockStyle">
+      <FileModal2Area />
     </div>
   </div>
 
