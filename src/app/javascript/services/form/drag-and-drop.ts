@@ -4,12 +4,14 @@
 export const setupFileDragAndDrop = (
   dropZone: HTMLElement,
   target: HTMLInputElement | null,
-  fileInfo: HTMLElement,
+  infoCallback: (val: string) => void,
   dragoverClass: string,
 ): void => {
   /** ファイル情報を出力 */
   const setInfo = (file: File) => {
-    fileInfo.textContent = `選択されたファイル: ${file.name} (${Math.round(file.size / 1024)} KB)\n`;
+    infoCallback(
+      `選択されたファイル: ${file.name} (${Math.round(file.size / 1024)} KB)\n`,
+    );
   };
 
   // dropZone がクリックされたら、target のクリックイベントを起動
@@ -82,6 +84,10 @@ export const setupFileDragAndDrop = (
         const file = files[0]; // 1つ目のファイルが対象
         dataTransfer.items.add(file);
         target.files = dataTransfer.files;
+
+        // プログラムでの files 変更では changeイベントが動かないので、手動で動かす
+        target.dispatchEvent(new Event('change', { bubbles: true }));
+
         setInfo(file);
       }
     },

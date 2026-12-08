@@ -4,7 +4,12 @@
   const fileInfo = document.getElementById('dd-info');
   const dragoverClass = "bg-gray-300";
 
-  window.App.funcs.setupFileDragAndDrop(dropZone, target, fileInfo, dragoverClass);
+  window.App.funcs.setupFileDragAndDrop(
+    dropZone,
+    target,
+    (text) => fileInfo.textContent = text,
+    dragoverClass
+  );
 </script>
 
 <%= form_with url: development_upload_test_path, method: :post, multipart: true do |form| %>

@@ -1,16 +1,21 @@
 <script setup lang="ts">
 /** アップロード動作確認 */
 
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 
 import { showToast, setIsLoading } from '@/services/ui/message';
 import { sendApi } from '@/services/api/http';
 
-const fileInput = ref(null);
-const selectedFile = ref(null);
+import { setupFileDragAndDrop } from '@/services/form/drag-and-drop';
 
-const handleFileChange = (event) => {
-  selectedFile.value = event.target.files[0];
+const fileInput = ref<HTMLInputElement | null>(null);
+const dropZone = ref<HTMLElement | null>(null);
+const fileInfo = ref<HTMLElement | null>(null);
+const selectedFile = ref<File | null>(null);
+
+const handleFileChange = (event: Event) => {
+  const input = event.target as HTMLInputElement;
+  selectedFile.value = input.files?.[0] ?? null;
 };
 
 const upload = async () => {
@@ -34,8 +39,22 @@ const upload = async () => {
 
   // ファイル入力をクリア
   selectedFile.value = null;
-  fileInput.value.value = null;
+  fileInput.value.value = '';
+  fileInfo.value.textContent = '';
 };
+
+onMounted(() => {
+  if (!dropZone.value || !fileInput.value || !fileInfo.value) return;
+
+  const dragoverClass = 'bg-gray-300';
+
+  setupFileDragAndDrop(
+    dropZone.value,
+    fileInput.value,
+    (text) => (fileInfo.value.textContent = text),
+    dragoverClass,
+  );
+});
 </script>
 
 <template>
@@ -43,15 +62,25 @@ const upload = async () => {
     <h3 class="app-h3">アップロード動作確認</h3>
 
     <div class="mt-5">
-      <input
-        type="file"
-        ref="fileInput"
-        @change="handleFileChange"
-        class="app-form-input w-auto"
-      />
-      <button class="app-btn-secondary ml-2" @click="upload">
-        アップロード
-      </button>
+      <div
+        ref="dropZone"
+        class="border-2 border-dashed bg-gray-100 border-gray-400 p-6 rounded-lg text-gray-400 cursor-pointer"
+      >
+        ここにファイルをドラッグ＆ドロップしてください
+      </div>
+      <div ref="fileInfo"></div>
+
+      <div class="mt-3">
+        <input
+          type="file"
+          ref="fileInput"
+          @change="handleFileChange"
+          class="app-form-input w-auto"
+        />
+        <button class="app-btn-secondary ml-2" @click="upload">
+          アップロード
+        </button>
+      </div>
     </div>
   </div>
 </template>
