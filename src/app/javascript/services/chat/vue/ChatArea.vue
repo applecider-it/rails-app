@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue';
 
+import { showToast, setIsLoading } from '@/services/ui/message';
+
 import { ChatMessage, PusherUser } from '../types';
 import type ChatClient from '../ChatClient';
-import { showToast } from '@/services/ui/message';
 
 const props = defineProps<{
   chatClient: ChatClient;
@@ -26,6 +27,7 @@ const onKeydown = (e: KeyboardEvent): void => {
 
 /** メッセージ送信 */
 const sendMessage = async () => {
+  setIsLoading(true);
   try {
     await props.chatClient.sendMessage(message.value.trim());
     message.value = '';
@@ -33,7 +35,11 @@ const sendMessage = async () => {
     // フォーカスを戻す
     await nextTick();
     inputRef.value?.focus();
+
+    setIsLoading(false);
   } catch (error: any) {
+    setIsLoading(false);
+
     if (error.response?.status === 422) {
       showToast(error.response.data.errors.message[0]);
     }

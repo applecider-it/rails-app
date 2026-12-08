@@ -26,6 +26,8 @@ class ChatController < ApplicationController
       message: params[:message],
     })
 
+    #sleep 1 # JS動作確認用
+
     if form.valid?
       pusher_service.broadcast(params[:room], form.message, current_user)
 
