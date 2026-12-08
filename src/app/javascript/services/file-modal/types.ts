@@ -1,3 +1,4 @@
+/** サーバーから送信されるファイル */
 export type StoredFile = {
   id: number;
   title: string;
@@ -8,6 +9,7 @@ export type StoredFile = {
   file_name: string;
 };
 
+/** ファイルモーダルの戻り値 */
 export type FileModalValue = {
   title: string;
   fileUrl: string;

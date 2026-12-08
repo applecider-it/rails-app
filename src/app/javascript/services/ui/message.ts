@@ -21,11 +21,11 @@ export function showToast(message: string, type: string = 'notice') {
 }
 
 /** ローディング画面のオンオフ */
-export function setIsLoading(isLoading: boolean) {
-  loadingStatic.setIsLoading(isLoading);
+export function setIsLoading(val: boolean) {
+  loadingStatic.setIsLoading(val);
 }
 
 /** ローディング画面が表示されているかを返す */
 export function isLoading() {
-  return loadingStatic.isLoading.value;
+  return loadingStatic ? loadingStatic.isLoading.value : false;
 }

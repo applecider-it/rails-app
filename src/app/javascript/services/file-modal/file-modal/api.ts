@@ -34,7 +34,10 @@ export async function getFiles(page: number) {
 export async function createFile(file: File) {
   const formData = new FormData();
   formData.append('stored_file[file]', file);
-  formData.append('stored_file[description]', 'ファイルモーダルから追加されました。');
+  formData.append(
+    'stored_file[description]',
+    'ファイルモーダルから追加されました。',
+  );
 
   const result = await sendApi(
     'POST',

@@ -7,6 +7,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
+// ref用に展開
 const { dropZone, fileInput, fileInfo } = props.fileModal;
 </script>
 
