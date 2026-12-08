@@ -59,6 +59,7 @@
   description: |
     <p>スタイル</p>
     <p style='color: red; font-weight: bold;'>スタイルを指定しているテキスト</p>
+    <p>新しいスタイルはサニタイズされて使えない可能性があるのでtailwindが無難</p>
   date: 2026-12-04
   visible: true
 
