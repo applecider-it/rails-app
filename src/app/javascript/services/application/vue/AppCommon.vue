@@ -6,7 +6,7 @@ import Loading from '@/services/ui/vue/message/Loading.vue';
 import { useToast } from '@/services/ui/vue-hook/useToast';
 import { useLoading } from '@/services/ui/vue-hook/useLoading';
 import { setupMessage } from '@/services/ui/message';
-import { setupFile } from '@/services/file-modal/file';
+import { setupFile } from '@/services/file-modal/file-modal';
 import FileModal from '@/services/file-modal/vue/FileModal.vue';
 import { useFileModal } from '@/services/file-modal/vue-hook/useFileModal';
 

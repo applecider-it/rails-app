@@ -3,7 +3,7 @@
 
 import { onMounted, ref } from 'vue';
 
-import { openFile } from '@/services/file-modal/file';
+import { openFile } from '@/services/file-modal/file-modal';
 
 const result = ref("")
 
@@ -17,7 +17,7 @@ const fileModalTest = async () => {
 };
 
 onMounted(() => {
-  fileModalTest();
+  //fileModalTest();
 });
 </script>
 

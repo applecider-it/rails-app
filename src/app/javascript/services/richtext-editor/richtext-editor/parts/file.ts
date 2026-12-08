@@ -1,6 +1,6 @@
 import { useEditor } from '@tiptap/vue-3';
 
-import { openFile } from '@/services/file-modal/file';
+import { openFile } from '@/services/file-modal/file-modal';
 import { isImageUrl, getFileName } from '@/services/data/str';
 
 /** エディターにファイルを設置 */

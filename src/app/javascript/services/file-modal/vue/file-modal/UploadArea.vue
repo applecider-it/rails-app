@@ -30,7 +30,7 @@ const { dropZone, fileInput, fileInfo } = props.fileModal;
           @change="fileModal.handleFileChange"
           class="app-form-input w-auto"
         />
-        <button class="app-btn-secondary ml-2" @click="fileModal.upload">
+        <button class="app-btn-primary ml-2" @click="fileModal.upload">
           アップロード
         </button>
       </div>

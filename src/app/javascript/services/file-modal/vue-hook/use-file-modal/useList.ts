@@ -5,7 +5,7 @@ import { setIsLoading } from '@/services/ui/message';
 
 import { cloneJson } from '@/services/data/json';
 
-import { getFiles } from '../../file/api';
+import { getFiles } from '../../file-modal/api';
 import { StoredFile } from '../../types';
 
 /**

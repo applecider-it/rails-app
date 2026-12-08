@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue';
 import { showToast, setIsLoading } from '@/services/ui/message';
 import { setupFileDragAndDrop } from '@/services/form/drag-and-drop';
 
-import { createFile } from '../../file/api';
+import { createFile } from '../../file-modal/api';
 
 /**
  * アップロード管理
