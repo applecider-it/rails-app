@@ -64,9 +64,9 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
   };
 
   /** 一覧をリセット */
-  const resetList = () => {
+  const resetList = async () => {
     page.value = 1;
-    setFiles();
+    await setFiles();
   };
 
   return {

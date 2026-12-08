@@ -45,9 +45,19 @@ class Admin::StoredFilesController < Admin::BaseController
     edit_service.update_stored_file_attribute(@stored_file)
 
     if @stored_file.save
-      redirect_to admin_stored_files_path, notice: "ファイルをアップロードしました。"
+      respond_to do |format|
+        format.html { redirect_to admin_stored_files_path, notice: "ファイルをアップロードしました。" }
+        format.json {
+          #sleep 1 # JS動作確認用
+
+          render json: {status: true}
+        }
+      end
     else
-      render :new, status: :unprocessable_entity
+      respond_to do |format|
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: {errors: @stored_file.errors}, status: :unprocessable_entity }
+      end
     end
   end
 

@@ -23,19 +23,27 @@ export function useUpload(resetList: () => void) {
     if (!selectedFile.value) return;
 
     setIsLoading(true);
+    try {
+      await createFile(selectedFile.value);
 
-    await createFile(selectedFile.value);
+      setIsLoading(false);
 
-    setIsLoading(false);
+      showToast('アップロード完了');
 
-    showToast('アップロード完了');
+      // ファイル入力をクリア
+      selectedFile.value = null;
+      fileInput.value.value = '';
+      fileInfo.value.textContent = '';
 
-    // ファイル入力をクリア
-    selectedFile.value = null;
-    fileInput.value.value = '';
-    fileInfo.value.textContent = '';
-
-    resetList();
+      resetList();
+    } catch (error: any) {
+      setIsLoading(false);
+      
+      if (error.response?.status === 422) {
+        showToast('アップロード失敗');
+        console.error(error.response.data.errors);
+      }
+    }
   };
 
   onMounted(() => {
