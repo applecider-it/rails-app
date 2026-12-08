@@ -12,9 +12,9 @@
 
 ## Rails設計概要
 
-Javascript,CSS管理は、Vite, Tailwind。
-
 MVCSにして、ビジネスロジックは、カテゴリーごとにフォルダを分けたサービスクラスにまとめている。
+
+Javascript,CSS管理は、Vite, Tailwind。
 
 Javascriptを使わないでTypeScriptだけ利用している。
 
@@ -49,8 +49,12 @@ app/
     .
   config/
     initializers/
-      pusher.rb <- pusher用
+      cors.rb
+      devise.rb
       kaminari_config.rb <- pagination用
+      mini_profiler.rb
+      pusher.rb <- pusher用
+      sanitize.rb <- サニタイズ設定
     vite.json <- vite_rails設定ファイル
     breadcrumbs.rb <- gretel用
     .
@@ -104,6 +108,8 @@ Railsのオートロードは、危なっかしいので、事故を減らすた
 
 `app-`がプレフィックス
 
+`app-admin-`が管理画面専用のプレフィックス
+
 例：
 
 ```
@@ -154,11 +160,13 @@ window.App.funcs <- Viewから直接利用したい関数を登録する
 
 `app-`がプレフィックス
 
+`app-admin-`が管理画面専用のプレフィックス
+
 app-user: ログイン中のユーザー情報
 
-app-admin-user: ログイン中の管理者情報
-
 app-info: アプリケーション情報（管理画面でも利用する部分もある）
+
+app-admin-user: ログイン中の管理者情報
 
 app-admin-info: 管理画面専用で利用する情報（現在は利用していない）
 
