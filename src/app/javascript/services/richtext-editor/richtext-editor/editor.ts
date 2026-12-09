@@ -3,6 +3,11 @@ import StarterKit from '@tiptap/starter-kit';
 import { TextStyle, Color } from '@tiptap/extension-text-style';
 import TextAlign from '@tiptap/extension-text-align';
 
+import { Table } from '@tiptap/extension-table';
+import { TableRow } from '@tiptap/extension-table-row';
+import { TableHeader } from '@tiptap/extension-table-header';
+import { TableCell } from '@tiptap/extension-table-cell';
+
 import { formatHtml } from '@/services/data/html';
 
 import { CustomImage } from './extensions/CustomImage';
@@ -28,6 +33,12 @@ export function createEditor(
         types: ['heading', 'paragraph'],
         alignments: ['left', 'center', 'right', 'justify'],
       }), // テキストの場所の変更
+      Table.configure({
+        resizable: true, // 列幅のリサイズを使う場合
+      }),
+      TableRow,
+      TableHeader,
+      TableCell,
     ],
     // エディタで編集されたときの処理
     onUpdate: async ({ editor }) => {
