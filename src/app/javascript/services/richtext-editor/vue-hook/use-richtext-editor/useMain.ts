@@ -5,6 +5,7 @@ import { scrollTextareaToSelection } from '@/services/form/textarea';
 import {
   createEditor,
   getEditorHtmlWithSelection,
+  setContentWithSelection,
 } from '../../richtext-editor/editor';
 
 /**
@@ -30,9 +31,16 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
     if (!editor.value) return;
 
     if (isCodeView.value) {
-      // textarea → エディタ
-      editor.value.commands.setContent(textareaContent.value);
+      // textarea → エディター
+      const el = textareaRef.value;
+      const start = el?.selectionStart ?? 0;
+      const end = el?.selectionEnd ?? 0;
+
       isCodeView.value = false;
+      await nextTick(); // エディターが表示されてから操作する
+
+      setContentWithSelection(editor.value, textareaContent.value, start, end);
+      editor.value.commands.focus();
       return;
     }
 

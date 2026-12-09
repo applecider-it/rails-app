@@ -21,4 +21,4 @@ export const CustomImage = Image.extend({
       },
     };
   },
-});
+}).configure({ inline: true });
