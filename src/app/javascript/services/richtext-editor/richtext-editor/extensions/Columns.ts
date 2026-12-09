@@ -22,7 +22,7 @@ export const Column = Node.create({
       'div',
       mergeAttributes(HTMLAttributes, {
         'data-type': 'column',
-        class: 'min-w-0 border border-dashed border-gray-300 p-2',
+        class: 'app-posts-column',
       }),
       0,
     ];
@@ -31,8 +31,8 @@ export const Column = Node.create({
 
 // Tailwindは動的にクラス名を組み立てると検出されないので、完全な文字列で持つ
 const GRID_CLASSES: Record<number, string> = {
-  2: 'grid grid-cols-1 gap-4 sm:grid-cols-2',
-  3: 'grid grid-cols-1 gap-4 sm:grid-cols-3',
+  2: 'app-posts-columns-2',
+  3: 'app-posts-columns-3',
 };
 
 // 親: カラムの入れ物

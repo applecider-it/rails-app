@@ -107,6 +107,23 @@
   }
 }
 
+/* Blog */
+
+/* Blog投稿のカラム */
+@utility app-posts-column {
+  @apply min-w-0 border border-dashed border-gray-300 p-2;
+}
+
+/* Blog投稿の2カラムセット */
+@utility app-posts-columns-2 {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+}
+
+/* Blog投稿の3カラムセット */
+@utility app-posts-columns-3 {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-3;
+}
+
 /* CSSの指定 */
 
 /* .prose（Tailwind CSSのTypographyプラグイン）のスタイルが優先されてしまい、<strong> タグの文字色が固定されてしまう問題対応 */
