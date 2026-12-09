@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import Columns2Icon from '@/services/ui/vue/icon/Columns2Icon.vue';
 import Columns3Icon from '@/services/ui/vue/icon/Columns3Icon.vue';
 
@@ -10,17 +12,19 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const editor = computed(() => {
+  return props.richtextEditor.editor.value;
+});
 </script>
 
 <template>
   <div class="flex gap-px">
     <button
-      @click="
-        richtextEditor.editor.value.chain().focus().insertColumns(2).run()
-      "
+      @click="editor.chain().focus().insertColumns(2).run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.isActive('columns', { count: 2 })
+        editor.isActive('columns', { count: 2 })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -30,12 +34,10 @@ const props = defineProps<Props>();
       <Columns2Icon class="size-4" />
     </button>
     <button
-      @click="
-        richtextEditor.editor.value.chain().focus().insertColumns(3).run()
-      "
+      @click="editor.chain().focus().insertColumns(3).run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.isActive('columns', { count: 3 })
+        editor.isActive('columns', { count: 3 })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"

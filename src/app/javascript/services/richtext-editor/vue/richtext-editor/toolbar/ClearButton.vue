@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import ClearIcon from '@/services/ui/vue/icon/ClearIcon.vue';
 
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
@@ -9,18 +11,15 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const editor = computed(() => {
+  return props.richtextEditor.editor.value;
+});
 </script>
 
 <template>
   <button
-    @click="
-      richtextEditor.editor.value
-        .chain()
-        .focus()
-        .unsetAllMarks()
-        .clearNodes()
-        .run()
-    "
+    @click="editor.chain().focus().unsetAllMarks().clearNodes().run()"
     :class="[toolbarCommon.classes.btn, toolbarCommon.classes.btnUnactive]"
     type="button"
     title="書式クリア"

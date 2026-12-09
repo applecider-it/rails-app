@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import AlignRight from '@/services/ui/vue/icon/AlignRight.vue';
 import AlignLeft from '@/services/ui/vue/icon/AlignLeft.vue';
 import AlignCenter from '@/services/ui/vue/icon/AlignCenter.vue';
@@ -11,17 +13,19 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const editor = computed(() => {
+  return props.richtextEditor.editor.value;
+});
 </script>
 
 <template>
   <div class="flex gap-px">
     <button
-      @click="
-        richtextEditor.editor.value.chain().focus().setTextAlign('left').run()
-      "
+      @click="editor.chain().focus().setTextAlign('left').run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.isActive({ textAlign: 'left' })
+        editor.isActive({ textAlign: 'left' })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -31,12 +35,10 @@ const props = defineProps<Props>();
       <AlignLeft class="size-4" />
     </button>
     <button
-      @click="
-        richtextEditor.editor.value.chain().focus().setTextAlign('center').run()
-      "
+      @click="editor.chain().focus().setTextAlign('center').run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.isActive({ textAlign: 'center' })
+        editor.isActive({ textAlign: 'center' })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -46,12 +48,10 @@ const props = defineProps<Props>();
       <AlignCenter class="size-4" />
     </button>
     <button
-      @click="
-        richtextEditor.editor.value.chain().focus().setTextAlign('right').run()
-      "
+      @click="editor.chain().focus().setTextAlign('right').run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.isActive({ textAlign: 'right' })
+        editor.isActive({ textAlign: 'right' })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"

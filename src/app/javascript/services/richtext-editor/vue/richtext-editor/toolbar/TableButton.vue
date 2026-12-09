@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import TableIcon from '@/services/ui/vue/icon/TableIcon.vue';
 import ClearIcon from '@/services/ui/vue/icon/ClearIcon.vue';
 
@@ -11,13 +13,17 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const editor = computed(() => {
+  return props.richtextEditor.editor.value;
+});
 </script>
 
 <template>
   <div class="flex gap-px">
     <button
       @click="
-        richtextEditor.editor.value
+        editor
           .chain()
           .focus()
           .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
@@ -30,12 +36,10 @@ const props = defineProps<Props>();
       <TableIcon class="size-4" />
     </button>
     <button
-      @click="
-        richtextEditor.editor.value.chain().focus().addColumnAfter().run()
-      "
+      @click="editor.chain().focus().addColumnAfter().run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.can().addColumnAfter()
+        editor.can().addColumnAfter()
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -45,10 +49,10 @@ const props = defineProps<Props>();
       列+
     </button>
     <button
-      @click="richtextEditor.editor.value.chain().focus().deleteColumn().run()"
+      @click="editor.chain().focus().deleteColumn().run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.can().deleteColumn()
+        editor.can().deleteColumn()
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -58,10 +62,10 @@ const props = defineProps<Props>();
       列-
     </button>
     <button
-      @click="richtextEditor.editor.value.chain().focus().addRowAfter().run()"
+      @click="editor.chain().focus().addRowAfter().run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.can().addRowAfter()
+        editor.can().addRowAfter()
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -71,10 +75,10 @@ const props = defineProps<Props>();
       行+
     </button>
     <button
-      @click="richtextEditor.editor.value.chain().focus().deleteRow().run()"
+      @click="editor.chain().focus().deleteRow().run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.can().deleteRow()
+        editor.can().deleteRow()
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -84,10 +88,10 @@ const props = defineProps<Props>();
       行-
     </button>
     <button
-      @click="resetCurrentTableWidths(richtextEditor.editor.value)"
+      @click="resetCurrentTableWidths(editor)"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.isActive('table')
+        editor.isActive('table')
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"

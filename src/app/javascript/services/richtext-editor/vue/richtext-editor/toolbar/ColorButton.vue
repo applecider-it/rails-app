@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import ClearIcon from '@/services/ui/vue/icon/ClearIcon.vue';
 
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
@@ -16,6 +18,10 @@ const COLORS = [
   { label: '青', value: '#2563eb' },
   { label: '緑', value: '#16a34a' },
 ];
+
+const editor = computed(() => {
+  return props.richtextEditor.editor.value;
+});
 </script>
 
 <template>
@@ -23,9 +29,7 @@ const COLORS = [
     <button
       v-for="c in COLORS"
       :key="c.value"
-      @click="
-        richtextEditor.editor.value.chain().focus().setColor(c.value).run()
-      "
+      @click="editor.chain().focus().setColor(c.value).run()"
       :title="c.label"
       class="w-6 h-6 rounded-full border border-gray-300"
       :style="{ backgroundColor: c.value }"
@@ -35,12 +39,9 @@ const COLORS = [
     <input
       type="color"
       class="w-8 h-8 p-0 border border-gray-300 rounded-sm cursor-pointer"
-      :value="
-        richtextEditor.editor.value.getAttributes('textStyle').color ||
-        '#000000'
-      "
+      :value="editor.getAttributes('textStyle').color || '#000000'"
       @input="
-        richtextEditor.editor.value
+        editor
           .chain()
           .focus()
           .setColor(($event.target as HTMLInputElement).value)
@@ -49,7 +50,7 @@ const COLORS = [
     />
 
     <button
-      @click="richtextEditor.editor.value.chain().focus().unsetColor().run()"
+      @click="editor.chain().focus().unsetColor().run()"
       :class="[toolbarCommon.classes.btn, toolbarCommon.classes.btnUnactive]"
       type="button"
       title="色リセット"

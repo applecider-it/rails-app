@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import ListIcon from '@/services/ui/vue/icon/ListIcon.vue';
 import NumIcon from '@/services/ui/vue/icon/NumIcon.vue';
 
@@ -10,17 +12,19 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const editor = computed(() => {
+  return props.richtextEditor.editor.value;
+});
 </script>
 
 <template>
   <div class="flex gap-px">
     <button
-      @click="
-        richtextEditor.editor.value.chain().focus().toggleBulletList().run()
-      "
+      @click="editor.chain().focus().toggleBulletList().run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.isActive('bulletList')
+        editor.isActive('bulletList')
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -31,12 +35,10 @@ const props = defineProps<Props>();
     </button>
 
     <button
-      @click="
-        richtextEditor.editor.value.chain().focus().toggleOrderedList().run()
-      "
+      @click="editor.chain().focus().toggleOrderedList().run()"
       :class="[
         toolbarCommon.classes.btn,
-        richtextEditor.editor.value.isActive('orderedList')
+        editor.isActive('orderedList')
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
