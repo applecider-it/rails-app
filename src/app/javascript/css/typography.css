@@ -82,3 +82,8 @@
 .prose strong {
   color: var(--my-custom-color) !important;
 }
+
+/* Tiptapのリサイズ機能用 */
+.ProseMirror.resize-cursor {
+  cursor: col-resize;
+}

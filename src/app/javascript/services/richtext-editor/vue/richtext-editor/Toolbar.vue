@@ -9,6 +9,7 @@ import ColumnsButton from './toolbar/ColumnsButton.vue';
 import HeadingsButton from './toolbar/HeadingsButton.vue';
 import FileButton from './toolbar/FileButton.vue';
 import ClearButton from './toolbar/ClearButton.vue';
+import TableButton from './toolbar/TableButton.vue';
 
 interface Props {
   richtextEditor: ReturnType<typeof useRichtextEditor>;
@@ -34,6 +35,8 @@ const props = defineProps<Props>();
       <AlignButton :richtextEditor="richtextEditor" />
 
       <ListButton :richtextEditor="richtextEditor" />
+
+      <TableButton :richtextEditor="richtextEditor" />
 
       <FileButton :richtextEditor="richtextEditor" />
 
