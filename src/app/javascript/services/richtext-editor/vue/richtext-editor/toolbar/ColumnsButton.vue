@@ -3,11 +3,7 @@ import Columns2Icon from '@/services/ui/vue/icon/Columns2Icon.vue';
 import Columns3Icon from '@/services/ui/vue/icon/Columns3Icon.vue';
 
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
-import {
-  btnClass,
-  btnActiveClass,
-  btnUnactiveClass,
-} from '../../../richtext-editor/toolbar';
+import { toolbarCommon } from '../../../richtext-editor/toolbar';
 
 interface Props {
   richtextEditor: ReturnType<typeof useRichtextEditor>;
@@ -23,10 +19,10 @@ const props = defineProps<Props>();
         richtextEditor.editor.value.chain().focus().insertColumns(2).run()
       "
       :class="[
-        btnClass,
+        toolbarCommon.classes.btn,
         richtextEditor.editor.value.isActive('columns', { count: 2 })
-          ? btnActiveClass
-          : btnUnactiveClass,
+          ? toolbarCommon.classes.btnActive
+          : toolbarCommon.classes.btnUnactive,
       ]"
       type="button"
       title="2分割"
@@ -38,10 +34,10 @@ const props = defineProps<Props>();
         richtextEditor.editor.value.chain().focus().insertColumns(3).run()
       "
       :class="[
-        btnClass,
+        toolbarCommon.classes.btn,
         richtextEditor.editor.value.isActive('columns', { count: 3 })
-          ? btnActiveClass
-          : btnUnactiveClass,
+          ? toolbarCommon.classes.btnActive
+          : toolbarCommon.classes.btnUnactive,
       ]"
       type="button"
       title="3分割"

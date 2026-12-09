@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
-import {
-  btnClass,
-  btnActiveClass,
-  btnUnactiveClass,
-} from '../../../richtext-editor/toolbar';
+import { toolbarCommon } from '../../../richtext-editor/toolbar';
 
 interface Props {
   richtextEditor: ReturnType<typeof useRichtextEditor>;
@@ -52,7 +48,7 @@ const COLORS = [
 
     <button
       @click="richtextEditor.editor.value.chain().focus().unsetColor().run()"
-      :class="[btnClass, btnUnactiveClass]"
+      :class="[toolbarCommon.classes.btn, toolbarCommon.classes.btnUnactive]"
       type="button"
     >
       色リセット

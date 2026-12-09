@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
-import {
-  btnClass,
-  btnActiveClass,
-  btnUnactiveClass,
-} from '../../../richtext-editor/toolbar';
+import { toolbarCommon } from '../../../richtext-editor/toolbar';
 
 interface Props {
   richtextEditor: ReturnType<typeof useRichtextEditor>;
@@ -18,10 +14,10 @@ const props = defineProps<Props>();
     <button
       @click="richtextEditor.editor.value.chain().focus().toggleBold().run()"
       :class="[
-        btnClass,
+        toolbarCommon.classes.btn,
         richtextEditor.editor.value.isActive('bold')
-          ? btnActiveClass
-          : btnUnactiveClass,
+          ? toolbarCommon.classes.btnActive
+          : toolbarCommon.classes.btnUnactive,
       ]"
       type="button"
       title="太字"
@@ -32,10 +28,10 @@ const props = defineProps<Props>();
     <button
       @click="richtextEditor.editor.value.chain().focus().toggleItalic().run()"
       :class="[
-        btnClass,
+        toolbarCommon.classes.btn,
         richtextEditor.editor.value.isActive('italic')
-          ? btnActiveClass
-          : btnUnactiveClass,
+          ? toolbarCommon.classes.btnActive
+          : toolbarCommon.classes.btnUnactive,
       ]"
       type="button"
       title="斜体"

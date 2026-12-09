@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
-import {
-  btnClass,
-  btnUnactiveClass,
-} from '../../../richtext-editor/toolbar';
+import { toolbarCommon } from '../../../richtext-editor/toolbar';
 
 interface Props {
   richtextEditor: ReturnType<typeof useRichtextEditor>;
@@ -22,7 +19,7 @@ const props = defineProps<Props>();
         .clearNodes()
         .run()
     "
-    :class="[btnClass, btnUnactiveClass]"
+    :class="[toolbarCommon.classes.btn, toolbarCommon.classes.btnUnactive]"
     type="button"
   >
     書式クリア
