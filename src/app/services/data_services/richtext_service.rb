@@ -10,7 +10,7 @@ class DataServices::RichtextService
     allowed_tags = (
       ActionView::Base.sanitized_allowed_tags.to_a +
       %w[figure figcaption iframe] +
-      %w[table tbody thead tr th td]
+      %w[table tbody thead tr th td colgroup col]
     )
 
     allowed_attributes = (

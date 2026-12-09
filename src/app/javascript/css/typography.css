@@ -2,7 +2,7 @@
 
 @plugin "@tailwindcss/typography";
 
-/* リッチテキストtypography */
+/* リッチテキストエディターで使う用のtypography */
 @utility app-richtext {
   @apply prose prose-slate prose-lg max-w-none;
 
@@ -17,13 +17,13 @@
     /* 全セルにボーダー */
     & th,
     & td {
-      @apply border border-gray-300 !px-4 py-2;
+      @apply border border-gray-300 px-4! py-2;
     }
 
-    /* セル内の <p> の余白を消す */
+    /* リッチテキストエディターだとpタグ付きになるため、セル内の <p> の余白を消す */
     & th > p,
     & td > p {
-      @apply !m-0;
+      @apply m-0!;
     }
 
     /* ヘッダー */
