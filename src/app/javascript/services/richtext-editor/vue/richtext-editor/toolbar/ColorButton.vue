@@ -17,7 +17,7 @@ const COLORS = [
 </script>
 
 <template>
-  <div class="flex items-center gap-1">
+  <div class="flex items-center gap-px">
     <button
       v-for="c in COLORS"
       :key="c.value"

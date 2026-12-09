@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import TableIcon from '@/services/ui/vue/icon/TableIcon.vue';
+
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
 import { toolbarCommon } from '../../../richtext-editor/toolbar';
 import { resetCurrentTableWidths } from '../../../richtext-editor/parts/table';
@@ -11,7 +13,7 @@ const props = defineProps<Props>();
 </script>
 
 <template>
-  <div>
+  <div class="flex gap-px">
     <button
       @click="
         richtextEditor.editor.value
@@ -24,7 +26,7 @@ const props = defineProps<Props>();
       type="button"
       title="表追加"
     >
-      表
+      <TableIcon class="size-4" />
     </button>
     <button
       @click="

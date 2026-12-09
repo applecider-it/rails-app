@@ -10,7 +10,7 @@ const props = defineProps<Props>();
 </script>
 
 <template>
-  <div>
+  <div class="flex gap-px">
     <button
       @click="
         richtextEditor.editor.value.chain().focus().setTextAlign('left').run()

@@ -13,7 +13,7 @@ const props = defineProps<Props>();
 </script>
 
 <template>
-  <div class="flex">
+  <div class="flex gap-px">
     <button
       @click="
         richtextEditor.editor.value.chain().focus().insertColumns(2).run()
