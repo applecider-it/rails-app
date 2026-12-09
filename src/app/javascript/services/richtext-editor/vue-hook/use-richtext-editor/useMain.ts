@@ -60,7 +60,8 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
       const el = textareaRef.value;
       if (!el) return;
 
-      el.focus();
+      // { preventScroll: true }がないと、「長文」＋「開いた直後」の条件で、画面がスクロールしてしまう。
+      el.focus({ preventScroll: true });
       el.setSelectionRange(selectionStart, selectionEnd);
       scrollTextareaToSelection(el);
     }
