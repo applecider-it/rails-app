@@ -2,11 +2,12 @@ import { ref, onBeforeUnmount, watch, nextTick } from 'vue';
 
 import { scrollTextareaToSelection } from '@/services/form/textarea';
 
+import { createEditor } from '../../richtext-editor/editor';
+
 import {
-  createEditor,
   getEditorHtmlWithSelection,
   setContentWithSelection,
-} from '../../richtext-editor/editor';
+} from '../../richtext-editor/textarea';
 
 /**
  * メイン部分
@@ -32,32 +33,37 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
 
     if (isCodeView.value) {
       // textarea → エディター
+
       const el = textareaRef.value;
       const start = el?.selectionStart ?? 0;
       const end = el?.selectionEnd ?? 0;
 
       isCodeView.value = false;
-      await nextTick(); // エディターが表示されてから操作する
+
+      // エディターが表示されてから操作する
+      await nextTick();
 
       setContentWithSelection(editor.value, textareaContent.value, start, end);
       editor.value.commands.focus();
-      return;
+    } else {
+      // エディタ → textarea
+
+      const { html, selectionStart, selectionEnd } =
+        await getEditorHtmlWithSelection(editor.value);
+
+      textareaContent.value = html;
+      isCodeView.value = true;
+
+      // v-if で出し入れしている場合、描画されるまで待たないと ref が空
+      await nextTick();
+
+      const el = textareaRef.value;
+      if (!el) return;
+
+      el.focus();
+      el.setSelectionRange(selectionStart, selectionEnd);
+      scrollTextareaToSelection(el);
     }
-
-    // エディタ → textarea
-    const { html, selectionStart, selectionEnd } =
-      await getEditorHtmlWithSelection(editor.value);
-
-    textareaContent.value = html;
-    isCodeView.value = true;
-
-    // v-if で出し入れしている場合、描画されるまで待たないと ref が空
-    await nextTick();
-    const el = textareaRef.value;
-    if (!el) return;
-    el.focus();
-    el.setSelectionRange(selectionStart, selectionEnd);
-    scrollTextareaToSelection(el);
   };
 
   // textareaの値が変わるたびの処理
