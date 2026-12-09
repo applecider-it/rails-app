@@ -2,6 +2,8 @@
 /** モーダルウィンドウ動作確認 */
 import { ref } from 'vue';
 
+import { showToast, setIsLoading } from '@/services/ui/message';
+
 import Modal from '@/services/ui/vue/popup/Modal.vue';
 import { useModal } from '@/services/ui/vue-hook/useModal';
 
@@ -24,6 +26,15 @@ const handleOpenModal = async () => {
   }
 
   result.value = val;
+};
+
+/** ロード画面の動作確認 */
+const loadingTest = () => {
+  console.log('Loading');
+  setIsLoading(true);
+  setTimeout(() => {
+    setIsLoading(false);
+  }, 2000);
 };
 
 const trace = (val: any) => {
@@ -61,6 +72,17 @@ const trace = (val: any) => {
         placeholder="What's happening?"
         v-model="modal.value.value"
       />
+    </div>
+
+    <div class="my-5 space-x-3">
+      <button class="app-btn-secondary" @click="loadingTest">Loading</button>
+
+      <button
+        class="app-btn-secondary"
+        @click="showToast('トーストテスト')"
+      >
+        Toast
+      </button>
     </div>
 
     <button @click="modal.onCommit" class="app-btn-primary mr-2" type="button">
