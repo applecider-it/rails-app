@@ -1,45 +1,11 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
-
-import { ChatMessage } from '../types';
-import type ChatClient from '../ChatClient';
-import { showToast } from '@/services/ui/message';
+import { useChat } from '../vue-hook/useChat';
 
 const props = defineProps<{
-  chatClient: ChatClient;
+  room: string;
 }>();
 
-const message = ref<string>('');
-const messages = ref<ChatMessage[]>([]);
-
-/** 逆順メッセージ */
-const reversedMessages = computed<ChatMessage[]>(() => {
-  return [...messages.value].reverse();
-});
-
-/** Enterキー */
-const onKeydown = (e: KeyboardEvent): void => {
-  if (e.key === 'Enter') sendMessage();
-};
-
-/** メッセージ送信 */
-const sendMessage = async () => {
-  try {
-    await props.chatClient.sendMessage(message.value.trim());
-    message.value = '';
-  } catch (error: any) {
-    if (error.response?.status === 422) {
-      showToast(error.response.data.errors.message[0]);
-    }
-  }
-};
-
-/** 初期化 */
-onMounted(() => {
-  props.chatClient.addMessage = (val: ChatMessage) => {
-    messages.value.push(val);
-  };
-});
+const chat = useChat(props.room);
 </script>
 
 <template>
@@ -49,13 +15,13 @@ onMounted(() => {
         type="text"
         class="app-form-input"
         style="max-width: 30rem"
-        v-model="message"
+        v-model="chat.message.value"
         placeholder="Message"
-        @keydown="onKeydown"
+        @keydown="chat.onKeydown"
       />
 
       <button
-        @click="sendMessage()"
+        @click="chat.sendMessage()"
         class="app-btn-primary w-auto ml-2 mt-2"
       >
         Send
@@ -64,7 +30,11 @@ onMounted(() => {
 
     <div class="h-72 my-5 overflow-y-scroll border-2">
       <ul>
-        <li v-for="(msg, index) in reversedMessages" :key="index" class="p-1">
+        <li
+          v-for="(msg, index) in chat.reversedMessages.value"
+          :key="index"
+          class="p-1"
+        >
           {{ msg.message }}
           <span class="ml-3 text-sm text-gray-500">
             by {{ msg.user.name }} ({{ msg.user.id }})

@@ -4,7 +4,6 @@
 
 import { createApp } from 'vue';
 
-import ChatClient from './ChatClient';
 import ChatArea from './vue/ChatArea.vue';
 
 type Props = {
@@ -18,9 +17,7 @@ if (el) {
 
   console.log(all);
 
-  const chatClient = new ChatClient(all.room);
-
   createApp(ChatArea, {
-    chatClient: chatClient,
+    room: all.room,
   }).mount(el);
 }

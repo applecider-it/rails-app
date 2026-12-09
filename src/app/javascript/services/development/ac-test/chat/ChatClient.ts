@@ -5,7 +5,7 @@ import { sendApi } from '@/services/api/http';
 import { getCurrentUser } from '@/services/application/application';
 import { User } from '@/services/application/types';
 
-import { ChatMessage, ChatUser } from './types';
+import { ChatMessage, ChatUser } from '../types';
 
 /**
  * チャットクライアント
@@ -14,10 +14,11 @@ export default class ChatClient {
   private room: string;
   private user: User;
 
-  addMessage: (data: ChatMessage) => void;
+  private addMessage: (data: ChatMessage) => void;
 
-  constructor(room: string) {
+  constructor(room: string, addMessage: (data: ChatMessage) => void) {
     this.room = room;
+    this.addMessage = addMessage;
     this.user = getCurrentUser();
 
     console.log('this.room', this.room);
