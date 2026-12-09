@@ -21,6 +21,9 @@ onMounted(() => {
   console.log('RichtextEditor.vue');
   console.log({ ...props });
 });
+
+// ref用に展開
+const { textareaRef } = richtextEditor;
 </script>
 
 <template>
@@ -37,6 +40,7 @@ onMounted(() => {
       />
       <textarea
         v-else
+        ref="textareaRef"
         v-model="richtextEditor.textareaContent.value"
         class="flex-1 w-full resize-none font-mono text-sm p-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
         placeholder="HTMLを入力..."

@@ -1,6 +1,11 @@
-import { ref, onBeforeUnmount, watch } from 'vue';
+import { ref, onBeforeUnmount, watch, nextTick } from 'vue';
 
-import { createEditor, getEditorHtml } from '../../richtext-editor/editor';
+import { scrollTextareaToSelection } from '@/services/form/textarea';
+
+import {
+  createEditor,
+  getEditorHtmlWithSelection,
+} from '../../richtext-editor/editor';
 
 /**
  * メイン部分
@@ -12,6 +17,9 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
   /** textareaの値（作業用で実態ではない） */
   const textareaContent = ref('');
 
+  /** textarea要素への参照（テンプレートで ref="textareaRef" を付ける） */
+  const textareaRef = ref<HTMLTextAreaElement | null>(null);
+
   // TipTapエディタの初期化
   const editor = createEditor(initialValue, async (html) => {
     onChange(html);
@@ -22,19 +30,26 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
     if (!editor.value) return;
 
     if (isCodeView.value) {
-      // textareaからエディタに切り替わるとき
-
-      // エディタに反映する。
+      // textarea → エディタ
       editor.value.commands.setContent(textareaContent.value);
-    } else {
-      // エディタからtextareaに切り替わるとき
-
-      // textareaに反映する。
-      const html = await getEditorHtml(editor.value);
-      textareaContent.value = html;
+      isCodeView.value = false;
+      return;
     }
 
-    isCodeView.value = !isCodeView.value;
+    // エディタ → textarea
+    const { html, selectionStart, selectionEnd } =
+      await getEditorHtmlWithSelection(editor.value);
+
+    textareaContent.value = html;
+    isCodeView.value = true;
+
+    // v-if で出し入れしている場合、描画されるまで待たないと ref が空
+    await nextTick();
+    const el = textareaRef.value;
+    if (!el) return;
+    el.focus();
+    el.setSelectionRange(selectionStart, selectionEnd);
+    scrollTextareaToSelection(el);
   };
 
   // textareaの値が変わるたびの処理
@@ -52,5 +67,6 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
     isCodeView,
     textareaContent,
     toggleView,
+    textareaRef,
   };
 }
