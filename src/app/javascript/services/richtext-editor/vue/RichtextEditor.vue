@@ -36,7 +36,7 @@ const { textareaRef } = richtextEditor;
       <EditorContent
         v-if="!richtextEditor.isCodeView.value"
         :editor="richtextEditor.editor.value"
-        class="flex-1 app-richtext focus:outline-hidden overflow-y-auto"
+        class="flex-1 app-typography-richtexteditor focus:outline-hidden overflow-y-auto"
       />
       <textarea
         v-else

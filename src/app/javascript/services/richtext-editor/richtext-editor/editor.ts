@@ -22,6 +22,7 @@ export function createEditor(
 ) {
   const editor = useEditor({
     content: initialValue,
+    autofocus: true,  // 起動時にフォーカスにしないと、画像クリックしたときに、スクロールする
     extensions: [
       StarterKit, // 基本機能（太字・斜体・リストなど）
       CustomImage, // style属性を保持できる画像

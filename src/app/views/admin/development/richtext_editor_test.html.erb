@@ -24,7 +24,7 @@
     </div>
 
     <div class="my-5">結果：</div>
-    <div id="trace" class="mt-4 p-5 border-4 prose prose-slate max-w-none h-100 overflow-y-auto"><%= app_sanitize_richtext @content %></div>
+    <div id="trace" class="mt-4 p-5 border-4 app-typography-richtexteditor h-100 overflow-y-auto"><%= app_sanitize_richtext @content %></div>
     
     <div>
       <textarea id="content_preview" class="w-full h-100"><%= @content %></textarea>
@@ -36,5 +36,5 @@
   <% end %>
 
   <div class="my-5">初期状態：</div>
-  <div class="mt-4 p-5 border-4 prose prose-slate max-w-none h-100 overflow-y-auto"><%= app_sanitize_richtext @content %></div>
+  <div class="mt-4 p-5 border-4 app-typography-richtexteditor h-100 overflow-y-auto"><%= app_sanitize_richtext @content %></div>
 </div>

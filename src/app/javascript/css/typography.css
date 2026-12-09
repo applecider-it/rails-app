@@ -2,14 +2,9 @@
 
 @plugin "@tailwindcss/typography";
 
-/* リッチテキストエディターで使う用のtypography */
-@utility app-richtext {
-  @apply prose prose-slate prose-lg max-w-none;
-
-  /* 出力される空のpタグはつぶれてしまうので、エディターと見た目を同じにする措置 */
-  & p:empty::before {
-    content: '\00a0'; /* 改行しない空白 */
-  }
+/* 共通のtypography */
+@utility app-typography {
+  @apply prose prose-slate prose-lg max-w-none prose-a:text-indigo-600 prose-img:rounded-xl;
 
   & table {
     @apply w-full border-collapse text-sm;
@@ -18,12 +13,6 @@
     & th,
     & td {
       @apply border border-gray-300 px-4! py-2;
-    }
-
-    /* リッチテキストエディターだとpタグ付きになるため、セル内の <p> の余白を消す */
-    & th > p,
-    & td > p {
-      @apply m-0!;
     }
 
     /* ヘッダー */
@@ -36,29 +25,60 @@
       @apply bg-gray-50;
     }
 
-    /* thead がない（Tiptap）テーブル：見出し行を除いたデータ2, 4行目... */
+    /* thead がないテーブル：見出し行を除いたデータ2, 4行目... */
     & tr:has(th) ~ tr:nth-child(odd) td {
       @apply bg-gray-50;
     }
 
     /* ホバー */
-    & tr:hover td {
+    & thead ~ tbody tr:hover td,
+    & tr:has(th) ~ tr:hover td {
       @apply bg-blue-50;
+    }
+  }
+}
+
+/* 通常のtypography */
+@utility app-typography-normal {
+  @apply app-typography;
+}
+
+/* リッチテキストエディターで使う用のtypography */
+@utility app-typography-richtexteditor {
+  @apply app-typography;
+
+  /* 出力される空のpタグはつぶれてしまうので、エディターと見た目を同じにする措置 */
+  & p:empty::before {
+    content: '\00a0'; /* 改行しない空白 */
+  }
+
+  & table {
+    /* リッチテキストエディターだとpタグ付きになるため、セル内の <p> の余白を消す */
+    & th > p,
+    & td > p {
+      @apply m-0!;
     }
   }
 
   /* リッチテキストのカラム */
-  .app-richtext-column {
+  .app-typography-richtexteditor-column {
     @apply min-w-0 border border-dashed border-gray-300 p-2;
   }
 
   /* リッチテキストの2カラムセット */
-  .app-richtext-columns-2 {
+  .app-typography-richtexteditor-columns-2 {
     @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
   }
 
   /* リッチテキストの3カラムセット */
-  .app-richtext-columns-3 {
+  .app-typography-richtexteditor-columns-3 {
     @apply grid grid-cols-1 gap-4 sm:grid-cols-3;
   }
+}
+
+/* CSSの指定 */
+
+/* .prose（Tailwind CSSのTypographyプラグイン）のスタイルが優先されてしまい、<strong> タグの文字色が固定されてしまう問題対応 */
+.prose strong {
+  color: var(--my-custom-color) !important;
 }
