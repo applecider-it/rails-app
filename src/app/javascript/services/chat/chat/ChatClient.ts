@@ -4,7 +4,7 @@ import { showToast } from '@/services/ui/message';
 import { pusher, delimiterString } from '@/services/api/pusher';
 import { sendApi } from '@/services/api/http';
 
-import { ChatMessage, PusherUserSending, PusherUser } from './types';
+import { ChatMessage, PusherUserSending, PusherUser } from '../types';
 
 /**
  * チャットクライアント
@@ -13,11 +13,17 @@ export default class ChatClient {
   private room: string;
   private users: PusherUser[] = [];
 
-  addMessage: (data: ChatMessage) => void;
-  setUsers: (users: PusherUser[]) => void;
+  private addMessage: (data: ChatMessage) => void;
+  private setUsers: (users: PusherUser[]) => void;
 
-  constructor(room: string) {
+  constructor(
+    room: string,
+    addMessage: (data: ChatMessage) => void,
+    setUsers: (users: PusherUser[]) => void,
+  ) {
     this.room = room;
+    this.addMessage = addMessage;
+    this.setUsers = setUsers;
 
     console.log('this.room', this.room);
 
