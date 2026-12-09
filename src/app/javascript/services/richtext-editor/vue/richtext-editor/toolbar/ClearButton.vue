@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ClearIcon from '@/services/ui/vue/icon/ClearIcon.vue';
+
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
 import { toolbarCommon } from '../../../richtext-editor/toolbar';
 
@@ -21,7 +23,11 @@ const props = defineProps<Props>();
     "
     :class="[toolbarCommon.classes.btn, toolbarCommon.classes.btnUnactive]"
     type="button"
+    title="書式クリア"
   >
-    書式クリア
+    <div class="flex items-center">
+      <span>書式</span>
+      <ClearIcon class="size-4" />
+    </div>
   </button>
 </template>

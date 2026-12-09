@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TableIcon from '@/services/ui/vue/icon/TableIcon.vue';
+import ClearIcon from '@/services/ui/vue/icon/ClearIcon.vue';
 
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
 import { toolbarCommon } from '../../../richtext-editor/toolbar';
@@ -93,7 +94,10 @@ const props = defineProps<Props>();
       type="button"
       title="幅Reset"
     >
-      幅Reset
+      <div class="flex items-center">
+        <span>幅</span>
+        <ClearIcon class="size-4" />
+      </div>
     </button>
   </div>
 </template>

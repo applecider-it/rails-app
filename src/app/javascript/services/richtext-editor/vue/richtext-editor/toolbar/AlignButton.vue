@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import AlignRight from '@/services/ui/vue/icon/AlignRight.vue';
+import AlignLeft from '@/services/ui/vue/icon/AlignLeft.vue';
+import AlignCenter from '@/services/ui/vue/icon/AlignCenter.vue';
+
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
 import { toolbarCommon } from '../../../richtext-editor/toolbar';
 
@@ -24,7 +28,7 @@ const props = defineProps<Props>();
       type="button"
       title="左揃え"
     >
-      左
+      <AlignLeft class="size-4" />
     </button>
     <button
       @click="
@@ -39,7 +43,7 @@ const props = defineProps<Props>();
       type="button"
       title="中央揃え"
     >
-      中央
+      <AlignCenter class="size-4" />
     </button>
     <button
       @click="
@@ -54,7 +58,7 @@ const props = defineProps<Props>();
       type="button"
       title="右揃え"
     >
-      右
+      <AlignRight class="size-4" />
     </button>
   </div>
 </template>

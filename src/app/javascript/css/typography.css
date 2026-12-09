@@ -36,6 +36,11 @@
       @apply bg-blue-50;
     }
   }
+
+  /* .prose（Tailwind CSSのTypographyプラグイン）のスタイルが優先されてしまい、<strong> タグの文字色が固定されてしまう問題対応 */
+  & strong {
+    @apply text-(--my-custom-color)!;
+  }
 }
 
 /* 通常のtypography */
@@ -76,14 +81,9 @@
   }
 }
 
-/* CSSの指定 */
-
-/* .prose（Tailwind CSSのTypographyプラグイン）のスタイルが優先されてしまい、<strong> タグの文字色が固定されてしまう問題対応 */
-.prose strong {
-  color: var(--my-custom-color) !important;
-}
+/* エディタ用 */
 
 /* Tiptapのリサイズ機能用 */
 .ProseMirror.resize-cursor {
-  cursor: col-resize;
+  @apply cursor-col-resize;
 }

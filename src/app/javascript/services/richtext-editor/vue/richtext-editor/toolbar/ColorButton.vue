@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ClearIcon from '@/services/ui/vue/icon/ClearIcon.vue';
+
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
 import { toolbarCommon } from '../../../richtext-editor/toolbar';
 
@@ -50,8 +52,12 @@ const COLORS = [
       @click="richtextEditor.editor.value.chain().focus().unsetColor().run()"
       :class="[toolbarCommon.classes.btn, toolbarCommon.classes.btnUnactive]"
       type="button"
+      title="色リセット"
     >
-      色リセット
+      <div class="flex items-center">
+        <span>色</span>
+        <ClearIcon class="size-4" />
+      </div>
     </button>
   </div>
 </template>

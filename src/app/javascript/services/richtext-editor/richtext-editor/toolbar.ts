@@ -2,7 +2,7 @@
 export const toolbarCommon = {
   classes: {
     /** ツールバーボタン共通のクラス */
-    btn: 'px-3 py-1.5 text-sm font-medium rounded-sm border transition-colors cursor-pointer',
+    btn: 'px-2 py-1.5 text-sm font-medium rounded-sm border transition-colors cursor-pointer',
 
     /** ボタンが有効状態のときのクラス */
     btnActive: 'bg-blue-600 text-white border-blue-600',

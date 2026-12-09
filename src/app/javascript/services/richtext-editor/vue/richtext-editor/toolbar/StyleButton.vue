@@ -10,7 +10,7 @@ const props = defineProps<Props>();
 </script>
 
 <template>
-  <div>
+  <div class="flex gap-px">
     <button
       @click="richtextEditor.editor.value.chain().focus().toggleBold().run()"
       :class="[
@@ -22,7 +22,7 @@ const props = defineProps<Props>();
       type="button"
       title="太字"
     >
-      B
+      <div class="w-2">B</div>
     </button>
 
     <button
@@ -36,7 +36,7 @@ const props = defineProps<Props>();
       type="button"
       title="斜体"
     >
-      I
+      <div class="w-2">I</div>
     </button>
   </div>
 </template>
