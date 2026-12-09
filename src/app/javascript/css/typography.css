@@ -1,0 +1,64 @@
+/* typography */
+
+@plugin "@tailwindcss/typography";
+
+/* リッチテキストtypography */
+@utility app-richtext {
+  @apply prose prose-slate prose-lg max-w-none;
+
+  /* 出力される空のpタグはつぶれてしまうので、エディターと見た目を同じにする措置 */
+  & p:empty::before {
+    content: '\00a0'; /* 改行しない空白 */
+  }
+
+  & table {
+    @apply w-full border-collapse text-sm;
+
+    /* 全セルにボーダー */
+    & th,
+    & td {
+      @apply border border-gray-300 !px-4 py-2;
+    }
+
+    /* セル内の <p> の余白を消す */
+    & th > p,
+    & td > p {
+      @apply !m-0;
+    }
+
+    /* ヘッダー */
+    & th {
+      @apply bg-gray-100 font-semibold text-gray-700;
+    }
+
+    /* thead がある通常のテーブル：データ2, 4行目... */
+    & thead ~ tbody tr:nth-child(even) td {
+      @apply bg-gray-50;
+    }
+
+    /* thead がない（Tiptap）テーブル：見出し行を除いたデータ2, 4行目... */
+    & tr:has(th) ~ tr:nth-child(odd) td {
+      @apply bg-gray-50;
+    }
+
+    /* ホバー */
+    & tr:hover td {
+      @apply bg-blue-50;
+    }
+  }
+
+  /* リッチテキストのカラム */
+  .app-richtext-column {
+    @apply min-w-0 border border-dashed border-gray-300 p-2;
+  }
+
+  /* リッチテキストの2カラムセット */
+  .app-richtext-columns-2 {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+
+  /* リッチテキストの3カラムセット */
+  .app-richtext-columns-3 {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-3;
+  }
+}

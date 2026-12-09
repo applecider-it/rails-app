@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
+@import url('./typography.css');
+
 @theme {
   --font-sans:
-    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'EmojiSymbols';
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'EmojiSymbols';
 }
-
-@plugin "@tailwindcss/typography";
 
 /* PWAかの判別 */
 @custom-variant app-pwa (@media (display-mode: standalone));
@@ -105,23 +105,6 @@
   & td {
     @apply px-6 py-4 whitespace-nowrap;
   }
-}
-
-/* リッチテキスト */
-
-/* リッチテキストのカラム */
-@utility app-richtext-column {
-  @apply min-w-0 border border-dashed border-gray-300 p-2;
-}
-
-/* リッチテキストの2カラムセット */
-@utility app-richtext-columns-2 {
-  @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
-}
-
-/* リッチテキストの3カラムセット */
-@utility app-richtext-columns-3 {
-  @apply grid grid-cols-1 gap-4 sm:grid-cols-3;
 }
 
 /* CSSの指定 */
