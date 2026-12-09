@@ -3,7 +3,7 @@ import { useRichtextEditor } from '../../vue-hook/useRichtextEditor';
 type Editor = ReturnType<typeof useRichtextEditor>['editor'];
 
 /** 見出しボタンに表示するレベル */
-export const HEADING_LEVELS = [1, 2, 3, 4] as const;
+const HEADING_LEVELS = [1, 2, 3, 4] as const;
 
 /** ブロック種別のセレクトボックスの選択肢 */
 export const BLOCK_OPTIONS = [
