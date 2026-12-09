@@ -1,19 +1,21 @@
 <script setup lang="ts">
 import TweetNew from './tweet-area/TweetNew.vue';
 import TweetList from './tweet-area/TweetList.vue';
-import type TweetClient from '../TweetClient';
+
+import { useTweet } from '../vue-hook/useTweet.js';
 
 const props = defineProps<{
-  tweetClient: TweetClient;
 }>();
+
+const tweet = useTweet();
 </script>
 
 <template>
   <div>
     <h2 class="app-h2">ツイート</h2>
 
-    <TweetNew :tweetClient="tweetClient" />
+    <TweetNew :tweet="tweet" />
 
-    <TweetList :tweetClient="tweetClient" class="mt-10" />
+    <TweetList :tweet="tweet" class="mt-10" />
   </div>
 </template>
