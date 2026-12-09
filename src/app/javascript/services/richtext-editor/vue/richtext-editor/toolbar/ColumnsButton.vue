@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import ColumnsIcon from '@/services/ui/vue/icon/ColumnsIcon.vue';
+import Columns2Icon from '@/services/ui/vue/icon/Columns2Icon.vue';
+import Columns3Icon from '@/services/ui/vue/icon/Columns3Icon.vue';
 
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
 import {
@@ -16,17 +17,36 @@ const props = defineProps<Props>();
 </script>
 
 <template>
-  <button
-    @click="richtextEditor.editor.value.chain().focus().insertColumns().run()"
-    :class="[
-      btnClass,
-      richtextEditor.editor.value.isActive('columns')
-        ? btnActiveClass
-        : btnUnactiveClass,
-    ]"
-    type="button"
-    title="分割"
-  >
-    <ColumnsIcon class="size-4" />
-  </button>
+  <div>
+    <button
+      @click="
+        richtextEditor.editor.value.chain().focus().insertColumns(2).run()
+      "
+      :class="[
+        btnClass,
+        richtextEditor.editor.value.isActive('columns', { count: 2 })
+          ? btnActiveClass
+          : btnUnactiveClass,
+      ]"
+      type="button"
+      title="2分割"
+    >
+      <Columns2Icon class="size-4" />
+    </button>
+    <button
+      @click="
+        richtextEditor.editor.value.chain().focus().insertColumns(3).run()
+      "
+      :class="[
+        btnClass,
+        richtextEditor.editor.value.isActive('columns', { count: 3 })
+          ? btnActiveClass
+          : btnUnactiveClass,
+      ]"
+      type="button"
+      title="3分割"
+    >
+      <Columns3Icon class="size-4" />
+    </button>
+  </div>
 </template>
