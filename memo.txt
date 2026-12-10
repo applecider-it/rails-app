@@ -218,10 +218,15 @@ bin/kamal config          # deploy.yml を読み込んで、解釈後の設定�
 
 bin/kamal secrets print
 
+# ビルド設定（arch、registry、cache）の確認
+
+bin/kamal build details
+
 
 ビルド
 
 docker build -t myapp .
+
 
 
 ローカルでテスト実行
@@ -239,3 +244,9 @@ docker run --rm -p 3000:80 \
   -e PUSHER_CLIENT_HOST=localhost \
   -e PUSHER_CLIENT_PORT=6001 \
   myapp
+
+
+Kamalが成否判定に使うヘルスチェック
+
+curl -i http://localhost:3000/up
+
