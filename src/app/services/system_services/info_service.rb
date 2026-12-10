@@ -11,22 +11,28 @@ class SystemServices::InfoService
         # ファイルモーダル用API。管理画面とサイトでは別のURLになる
         stored_files_index: nil
       },
-      pusher: pusher_info
+      pusher: meta_pusher_info
     }
   end
 
-  # Pusher情報
-  def self.pusher_info
+  # Metaタグ用のPusher情報
+  def self.meta_pusher_info
     is_pusher = Pusher.host.to_s.end_with?(".pusher.com")
+
+    # Dockerからローカルへの接続の場合はlocalhost
+    host = (Pusher.host == "host.docker.internal") ? "localhost" : Pusher.host
+    tls = (Pusher.scheme == "https")
+    # soketiの場合はダミーの値があればいい
+    cluster = is_pusher ? Pusher.host[/\Aapi-(.+)\.pusher\.com\z/, 1] : "mt1"
 
     {
       key: Pusher.key,
-      host: ENV.fetch("PUSHER_CLIENT_HOST", Pusher.host), # PUSHER_CLIENT_HOSTはローカルDockerで試すときに必要
-      port: ENV.fetch("PUSHER_CLIENT_PORT", Pusher.port), # PUSHER_CLIENT_PORTはローカルDockerで試すときに必要
-      tls: (Pusher.scheme == "https"),
-      cluster: is_pusher ? Pusher.host[/\Aapi-(.+)\.pusher\.com\z/, 1] : "mt1",
+      host: host,
+      port: Pusher.port,
+      tls: tls,
+      cluster: cluster,
       is_pusher: is_pusher
     }
   end
-  private_class_method :pusher_info
+  private_class_method :meta_pusher_info
 end

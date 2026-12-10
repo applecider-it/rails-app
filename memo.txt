@@ -43,6 +43,8 @@ bin/rails db:seed
 
 bin/rails runner 'AdminUser.find(1).unlock_access!'
 
+セキュリティ上、管理者のアンロックの仕組みはWEB上にはない
+
 -----------------------------------
 
 セットアップ
@@ -277,16 +279,20 @@ docker build -t myapp .
 
 環境はproductionになる
 
+
+Soketiを使う場合は、
+
 ドッカーからのサーバーへの接続が、host.docker.internal
 ブラウザからのサーバーへの接続が、localhost
+
+
+Soketiを使う場合の起動例
 
 docker run --rm -p 3000:80 \
   --env-file .env \
   -e RAILS_MASTER_KEY=$(cat config/master.key) \
   -e DATABASE_HOST=host.docker.internal \
   -e PUSHER_URL=http://app-key:app-secret@host.docker.internal:6001/apps/app-id \
-  -e PUSHER_CLIENT_HOST=localhost \
-  -e PUSHER_CLIENT_PORT=6001 \
   myapp
 
 
