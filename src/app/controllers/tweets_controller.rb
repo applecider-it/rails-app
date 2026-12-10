@@ -1,5 +1,5 @@
 # JSツイート管理コントローラー
-# 
+#
 # ドキュメント
 # /documents/features/tweet.md
 class TweetsController < ApplicationController
@@ -18,12 +18,12 @@ class TweetsController < ApplicationController
     keyword = params[:keyword]
     @tweets = list_service.get_list page, keyword
 
-    #sleep 1 # JS動作確認用
+    # sleep 1 # JS動作確認用
 
     render json: {
       tweets: json_service.to_list_json(@tweets),
-      pagination_meta: DataServices::PaginationService.pagination_meta(@tweets),
-      #pagination_meta: DataServices::PaginationService.pagination_meta_by_lib(@tweets, view_context),
+      pagination_meta: DataServices::PaginationService.pagination_meta(@tweets)
+      # pagination_meta: DataServices::PaginationService.pagination_meta_by_lib(@tweets, view_context),
     }
   end
 
@@ -32,18 +32,18 @@ class TweetsController < ApplicationController
     @tweet = UserTweet.new(tweet_params)
     @tweet.user = current_user
 
-    #sleep 1 # JS動作確認用
+    # sleep 1 # JS動作確認用
 
     if @tweet.valid?
       # エラーがないとき
 
       @tweet.save
 
-      render json: {status: true}
+      render json: { status: true }
     else
       # エラーがあるとき
-      
-      render json: {errors: @tweet.errors}, status: :unprocessable_entity
+
+      render json: { errors: @tweet.errors }, status: :unprocessable_entity
     end
   end
 

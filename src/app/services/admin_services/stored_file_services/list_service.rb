@@ -5,11 +5,11 @@ class AdminServices::StoredFileServices::ListService
   # 一覧取得
   def get_list(page, images_only)
     @stored_files = StoredFile
-      .includes([:file_attachment])
+      .includes([ :file_attachment ])
       .order(id: :desc)
       .page(page)
       .per(3)
-    
+
     @stored_files = @stored_files.images_only if images_only
 
     @stored_files

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # ユーザーモデル
-# 
+#
 # ドキュメント
 # /documents/models/user.md
 class User < ApplicationRecord
@@ -12,7 +12,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
          :confirmable, :lockable, :trackable,
-         :omniauthable, omniauth_providers: [:google_oauth2]
+         :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   has_many :user_tweets
 
@@ -27,37 +27,37 @@ class User < ApplicationRecord
   }
 
   # ログインユーザーのJSONで出力可能な項目
-  # 
+  #
   # <meta name="user" で利用するハッシュを返す
   def self.meta_info(user)
     user.as_json(only: %i[id name])
   end
 
   # ログイン可能かチェック
-  # 
+  #
   # Devise が内部で使ってるメソッド
   def active_for_authentication?
     super && !discarded?
   end
 
   # アカウントが無効な理由のメッセージに使われるキーを返す
-  # 
+  #
   # 言語ファイルの、devise.failure.{returnvalue}を表示
-  # 
+  #
   # Devise が内部で使ってるメソッド
   def inactive_message
     discarded? ? :deleted_account : super
   end
 
   # メーラーを設定
-  # 
+  #
   # Devise が内部で使ってるメソッド
   def devise_mailer
     UserDeviseMailer
   end
-  
+
   # 失敗できるログイン回数
-  # 
+  #
   # Devise が内部で使ってるメソッド
   def self.maximum_attempts
     5

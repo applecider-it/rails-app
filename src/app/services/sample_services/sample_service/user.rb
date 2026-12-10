@@ -7,7 +7,7 @@ class SampleServices::SampleService::User
   def self.find(id)
     {
       id: id,
-      name: 'ダミー',
+      name: "ダミー"
     }
   end
 end

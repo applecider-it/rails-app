@@ -6,12 +6,12 @@
 # gems/kaminari-core-*/lib/kaminari/helpers/paginator.rb
 class DataServices::PaginationService
   # ページネーターからページリンクデータ生成
-  # 
+  #
   # ページリンクの処理がカオスなため、変な処理になっている。
   # 具体的には、描画部分でデータ生成のようなことをしている。
   # ライブラリーは、内部的に*_tagで使うクラスを保存し、was_truncated?で、それに合わせた処理があるため、
   # 空でも*_tagの実行が必要なので注意。
-  # 
+  #
   # paginatorは、ライブラリーの場合でも、ページリンク生成専用クラスの場合でも同じように動く
   def self.make_pages(paginator)
     pages = []
@@ -23,7 +23,7 @@ class DataServices::PaginationService
           type: :page,
           page: page.to_i,
           current: page.current?,
-          rel: page.rel,
+          rel: page.rel
         }
       elsif !page.was_truncated?
         paginator.gap_tag
@@ -42,9 +42,9 @@ class DataServices::PaginationService
   end
 
   # ライブラリーを使い、ページネーションのメタ情報
-  # 
+  #
   # templateには、コントローラーから、view_contextを渡す
-  # 
+  #
   # pagination_metaが動作しなくなった場合でも、こちらなら多分動くと思う。
   def self.pagination_meta_by_lib(collection, template, **options)
     collection_meta(collection).merge(
@@ -63,13 +63,13 @@ class DataServices::PaginationService
       per_page: collection.limit_value,
       is_out_of_range: collection.out_of_range?,
       is_first_page: collection.first_page?,
-      is_last_page: collection.last_page?,
+      is_last_page: collection.last_page?
     }
   end
   private_class_method :collection_meta
 
   # ページリンクを生成
-  # 
+  #
   # 変な構造になっている理由は、ライブラリーと同じ構造を再現してるから
   def self.get_pages(scope, **options)
     paginator = PaginatorForPagelink.new(

@@ -17,11 +17,11 @@ class Admin::StoredFilesController < Admin::BaseController
       format.json {
         stored_files_json = json_service.to_list_json(view_context, @stored_files)
 
-        #sleep 1 # JS動作確認用
+        # sleep 1 # JS動作確認用
 
         render json: {
           stored_files: stored_files_json,
-          pagination_meta: DataServices::PaginationService.pagination_meta(@stored_files),
+          pagination_meta: DataServices::PaginationService.pagination_meta(@stored_files)
         }
       }
     end
@@ -48,15 +48,15 @@ class Admin::StoredFilesController < Admin::BaseController
       respond_to do |format|
         format.html { redirect_to admin_stored_files_path, notice: "ファイルをアップロードしました。" }
         format.json {
-          #sleep 1 # JS動作確認用
+          # sleep 1 # JS動作確認用
 
-          render json: {status: true}
+          render json: { status: true }
         }
       end
     else
       respond_to do |format|
         format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: {errors: @stored_file.errors}, status: :unprocessable_entity }
+        format.json { render json: { errors: @stored_file.errors }, status: :unprocessable_entity }
       end
     end
   end
@@ -73,7 +73,7 @@ class Admin::StoredFilesController < Admin::BaseController
       redirect_to edit_admin_stored_file_path(@stored_file), notice: "更新しました。", status: :see_other
     else
       # エラーがあるとき
-      
+
       render :edit, status: :unprocessable_entity
     end
   end

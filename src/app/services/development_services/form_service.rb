@@ -22,7 +22,7 @@ class DevelopmentServices::FormService
     {
       form: form,
       list_vals: list_vals,
-      radio_vals: radio_vals,
+      radio_vals: radio_vals
     }
   end
 
@@ -41,8 +41,8 @@ class DevelopmentServices::FormService
   def upload_test(uploaded_file)
     file_name = uploaded_file.original_filename
     file_content = uploaded_file.read
-    
-    File.open(Rails.root.join('tmp', 'upload_test___' + file_name), 'wb') do |file|
+
+    File.open(Rails.root.join("tmp", "upload_test___" + file_name), "wb") do |file|
       file.write(file_content)
     end
   end

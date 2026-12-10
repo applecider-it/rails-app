@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 # サニタイズの変更
-# 
+#
 # 新しいCSSには適応できていないので、変更が必要
-# 
+#
 # 参考
 # gems/loofah-2.25.3/lib/loofah/html5/safelist.rb
 

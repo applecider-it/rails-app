@@ -7,7 +7,7 @@ class Admin::Users::TweetsController < Admin::BaseController
     list_service = AdminServices::UserServices::TweetServices::ListService.new
 
     page = params[:page]
-    
+
     @tweets = list_service.get_list(@user, page)
   end
 

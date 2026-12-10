@@ -16,8 +16,8 @@ class TweetsTest < ApplicationSystemTestCase
 
     fill_in "content", with: "ツイートテスト"
 
-    #take_screenshot
-    
+    # take_screenshot
+
     assert_difference -> { UserTweet.count }, 1 do
       click_on "送信"
 

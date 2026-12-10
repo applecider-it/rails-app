@@ -42,7 +42,7 @@ Rails.application.configure do
 
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
-    address: 'localhost',
+    address: "localhost",
     port: 1025
   }
 
@@ -88,5 +88,5 @@ Rails.application.configure do
   # アプリケーション独自の設定
 
   # RedisのURL
-  config.x.redis_url = 'redis://127.0.0.1:6379/0'
+  config.x.redis_url = "redis://127.0.0.1:6379/0"
 end

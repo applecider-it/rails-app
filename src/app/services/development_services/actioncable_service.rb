@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'redis'
+require "redis"
 
 # 開発者向けページのActionCable管理
 class DevelopmentServices::ActioncableService
@@ -16,7 +16,7 @@ class DevelopmentServices::ActioncableService
           message: message,
           user: {
             id: user.id,
-            name: user.name,
+            name: user.name
           }
         }
       }

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # ファイルモデル
-# 
+#
 # ドキュメント
 # /documents/models/stored_file.md
 class StoredFile < ApplicationRecord

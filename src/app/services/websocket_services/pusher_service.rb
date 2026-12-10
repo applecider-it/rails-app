@@ -21,7 +21,7 @@ class WebsocketServices::PusherService
       socket_id,
       user_id: user.id.to_s, # 文字列で渡す
       user_info: {
-        name: user.name,
+        name: user.name
       }
     )
   end

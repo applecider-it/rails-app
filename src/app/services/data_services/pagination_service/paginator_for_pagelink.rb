@@ -1,7 +1,7 @@
 # Kaminari::Helpers::Paginator に相当するページリンク生成専用のクラス
-# 
+#
 # Kaminari::Helpers::Paginator には依存せず、同じ構造を自前で持つ。
-# 
+#
 # scope:    Kaminariでページング済みのリレーション
 # options:  window / inner_window / outer_window / left / right
 #           （省略時は Kaminari.config の値を使用）
@@ -18,7 +18,7 @@ class DataServices::PaginationService::PaginatorForPagelink
       left: left.zero? ? outer_window : left,
       right: right.zero? ? outer_window : right,
       current_page: current_page,
-      total_pages: total_pages,
+      total_pages: total_pages
     }
   end
 
@@ -53,9 +53,9 @@ class DataServices::PaginationService::PaginatorForPagelink
   private def relevant_pages
     options = @window_options
 
-    left_window_plus_one = [*1..(options[:left] + 1)]
-    right_window_plus_one = [*(options[:total_pages] - options[:right])..options[:total_pages]]
-    inside_window_plus_each_sides = [*(options[:current_page] - options[:window] - 1)..(options[:current_page] + options[:window] + 1)]
+    left_window_plus_one = [ *1..(options[:left] + 1) ]
+    right_window_plus_one = [ *(options[:total_pages] - options[:right])..options[:total_pages] ]
+    inside_window_plus_each_sides = [ *(options[:current_page] - options[:window] - 1)..(options[:current_page] + options[:window] + 1) ]
 
     (left_window_plus_one | inside_window_plus_each_sides | right_window_plus_one)  # 3つの配列を1つにまとめつつ、重複を取り除く
       .sort # 昇順に並べ替える

@@ -25,10 +25,10 @@ Rails.application.configure do
   config.active_storage.service = :local
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
-  #ローカルで動作確認するため一時的に無効化     config.assume_ssl = true
+  # ローカルで動作確認するため一時的に無効化     config.assume_ssl = true
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  #ローカルで動作確認するため一時的に無効化     config.force_ssl = true
+  # ローカルで動作確認するため一時的に無効化     config.force_ssl = true
 
   # Skip http-to-https redirect for the default health check endpoint.
   # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
@@ -58,7 +58,7 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  #config.action_mailer.default_url_options = { host: "example.com" }
+  # config.action_mailer.default_url_options = { host: "example.com" }
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
@@ -71,7 +71,7 @@ Rails.application.configure do
   # }
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
-    address: 'localhost',
+    address: "localhost",
     port: 1025
   }
 
@@ -97,5 +97,5 @@ Rails.application.configure do
   # アプリケーション独自の設定
 
   # RedisのURL
-  config.x.redis_url = 'redis://127.0.0.1:6379/0'
+  config.x.redis_url = "redis://127.0.0.1:6379/0"
 end

@@ -1,8 +1,8 @@
 # ホームコントローラー
-# 
+#
 # 細かい機能をいろいろ配置している
 class HomeController < ApplicationController
-  before_action :authenticate_user!, only: [:pusher_auth]
+  before_action :authenticate_user!, only: [ :pusher_auth ]
 
   def index
   end
@@ -43,6 +43,6 @@ class HomeController < ApplicationController
 
   # アプリの開始画面
   def appli_start
-    render layout: 'blank'
+    render layout: "blank"
   end
 end

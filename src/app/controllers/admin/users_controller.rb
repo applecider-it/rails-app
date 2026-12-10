@@ -33,7 +33,7 @@ class Admin::UsersController < Admin::BaseController
       redirect_to edit_admin_user_path(@user), notice: "作成しました。"
     else
       # エラーがあるとき
-      
+
       render :new, status: :unprocessable_entity
     end
   end
@@ -56,7 +56,7 @@ class Admin::UsersController < Admin::BaseController
       redirect_to edit_admin_user_path(@user), notice: "更新しました。", status: :see_other
     else
       # エラーがあるとき
-      
+
       render :edit, status: :unprocessable_entity
     end
   end

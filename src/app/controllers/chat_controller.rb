@@ -1,5 +1,5 @@
 # チャットコントローラー (Pusher)
-# 
+#
 # ドキュメント
 # /documents/features/chat.md
 class ChatController < ApplicationController
@@ -12,7 +12,7 @@ class ChatController < ApplicationController
     room = params[:room]
 
     ret = room_service.get_room_info(room)
-    
+
     @rooms = ret[:rooms]
     @room = ret[:room]
   end
@@ -23,17 +23,17 @@ class ChatController < ApplicationController
     form = ChatForm.new
 
     form.assign_attributes({
-      message: params[:message],
+      message: params[:message]
     })
 
-    #sleep 1 # JS動作確認用
+    # sleep 1 # JS動作確認用
 
     if form.valid?
       pusher_service.broadcast(params[:room], form.message, current_user)
 
-      render json: { status: 'OK' }
+      render json: { status: "OK" }
     else
-      render json: {errors: form.errors}, status: :unprocessable_entity
+      render json: { errors: form.errors }, status: :unprocessable_entity
     end
   end
 end

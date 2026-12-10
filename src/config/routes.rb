@@ -7,20 +7,20 @@ Rails.application.routes.draw do
   post "chat/store"
 
   # ツイート (JS)
-  resources :tweets, only: [:index, :create] do
+  resources :tweets, only: [ :index, :create ] do
     get :list, on: :collection
   end
 
   # ブログ
-  resources :posts, only: [:index, :show]
+  resources :posts, only: [ :index, :show ]
 
   # ユーザー関連
   devise_for :users, path: "account", controllers: {
-    sessions: 'users/sessions',
-    registrations: 'users/registrations',
-    passwords: 'users/passwords',
-    confirmations: 'users/confirmations',
-    unlocks: 'users/unlocks',
+    sessions: "users/sessions",
+    registrations: "users/registrations",
+    passwords: "users/passwords",
+    confirmations: "users/confirmations",
+    unlocks: "users/unlocks",
     omniauth_callbacks: "users/omniauth_callbacks"
   }
 
@@ -74,32 +74,32 @@ Rails.application.routes.draw do
 
   # 管理画面
   scope "/admin_secret" do
-    devise_for :admin_users, path: "account", skip: [:unlocks], controllers: {
-      sessions: 'admin/admin_users/sessions',
+    devise_for :admin_users, path: "account", skip: [ :unlocks ], controllers: {
+      sessions: "admin/admin_users/sessions"
     }
 
     scope as: "admin", module: "admin" do
       get "", to: "home#index"
 
       # ユーザー管理
-      resources :users, except: [:show] do
+      resources :users, except: [ :show ] do
         member do
           patch :restore
         end
       end
 
       # ファイル管理
-      resources :stored_files, except: [:show]
+      resources :stored_files, except: [ :show ]
 
       scope module: :users, path: "users/:user_id", as: :users do
-        resources :tweets, only: [:index]
+        resources :tweets, only: [ :index ]
       end
 
       # ブログ管理
-      resources :posts, except: [:show]
+      resources :posts, except: [ :show ]
 
       get "development/index"
-      match "development/richtext_editor_test", via: [:get, :post]
+      match "development/richtext_editor_test", via: [ :get, :post ]
       get "development/javascript_test"
     end
   end

@@ -7,11 +7,11 @@ class ApplicationController < ActionController::Base
   def after_sign_in_path_for(resource)
     # 直前に訪れたページか、指定のページを返す
     stored_location_for(resource) || case resource
-    when AdminUser
-      admin_path
-    else
-      root_path
-    end
+                                     when AdminUser
+                                      admin_path
+                                     else
+                                      root_path
+                                     end
   end
 
   # deviseのログアウト後のパスを変更

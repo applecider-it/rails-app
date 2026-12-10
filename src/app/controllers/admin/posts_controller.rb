@@ -40,7 +40,6 @@ class Admin::PostsController < Admin::BaseController
 
   # 更新処理
   def update
-
     @post.assign_attributes(post_params)
 
     if @post.valid?

@@ -3,7 +3,7 @@
 # スライドエディターのデータ管理（ダミー）
 class SlideEditorServices::StoreService
   # ダミーデータの保存場所
-  def self.file_path = Rails.root.join('tmp', 'slide_editor.json')
+  def self.file_path = Rails.root.join("tmp", "slide_editor.json")
 
   # ロード
   def load

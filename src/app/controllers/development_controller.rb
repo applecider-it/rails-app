@@ -1,6 +1,6 @@
 # 開発者向けページ
 class DevelopmentController < ApplicationController
-  before_action :authenticate_user!, only: [:ruby_test, :mail_test, :ac_test]
+  before_action :authenticate_user!, only: [ :ruby_test, :mail_test, :ac_test ]
 
   def index
   end
@@ -43,18 +43,18 @@ class DevelopmentController < ApplicationController
         if confirm
           # 確認ボタンの時
           # 確認画面に遷移
-          
+
           render :form_test_confirm
         else
           # 戻るボタンの時
-          
+
           render :form_test
         end
       end
     else
       # エラーがあるとき
       # 全てのボタンで共通
-      
+
       render :form_test, status: :unprocessable_entity
     end
   end
@@ -71,7 +71,7 @@ class DevelopmentController < ApplicationController
 
   # Javascript送信動作確認
   def javascript_send_test
-    render json: {status: true, form_data: params[:form_data]}
+    render json: { status: true, form_data: params[:form_data] }
   end
 
   # テスト用フォームデータのセットアップ
@@ -88,7 +88,7 @@ class DevelopmentController < ApplicationController
   def respond_to_test
     respond_to do |format|
       format.html { render plain: "Test" }
-      format.json { render json: {status: true} }
+      format.json { render json: { status: true } }
     end
   end
 
@@ -102,16 +102,16 @@ class DevelopmentController < ApplicationController
 
   # スライドエディター動作確認
   def slide_editor_test
-    render layout: 'blank'
+    render layout: "blank"
   end
 
   # スライドエディター動作確認 (Load)
   def slide_editor_test_load
     store_service = SlideEditorServices::StoreService.new
 
-    #sleep 1 # JS動作確認用
+    # sleep 1 # JS動作確認用
 
-    render json: {content: store_service.load}
+    render json: { content: store_service.load }
   end
 
   # スライドエディター動作確認 (Save)
@@ -122,9 +122,9 @@ class DevelopmentController < ApplicationController
 
     store_service.save(content)
 
-    #sleep 1 # JS動作確認用
+    # sleep 1 # JS動作確認用
 
-    render json: {status: true}
+    render json: { status: true }
   end
 
   # 地図動作確認
@@ -141,9 +141,9 @@ class DevelopmentController < ApplicationController
     respond_to do |format|
       format.html { redirect_to development_view_test_path, notice: "アップロードが完了しました！" }
       format.json {
-        #sleep 1 # JS動作確認用
+        # sleep 1 # JS動作確認用
 
-        render json: {status: true}
+        render json: { status: true }
       }
     end
   end
@@ -165,15 +165,15 @@ class DevelopmentController < ApplicationController
     form = AcTestForm.new
 
     form.assign_attributes({
-      message: params[:message],
+      message: params[:message]
     })
 
     if form.valid?
       actioncable_service.broadcast(params[:room], form.message, current_user)
 
-      render json: { status: 'OK' }
+      render json: { status: "OK" }
     else
-      render json: {errors: form.errors}, status: :unprocessable_entity
+      render json: { errors: form.errors }, status: :unprocessable_entity
     end
   end
 

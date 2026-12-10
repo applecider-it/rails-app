@@ -18,7 +18,7 @@ class PusherChannelServices::ChatChannelService
 
     # 必要に応じて、ここに、権限関連のロジックを追加
 
-    #false
+    # false
     true
   end
 end

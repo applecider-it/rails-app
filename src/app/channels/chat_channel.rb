@@ -19,7 +19,7 @@ class ChatChannel < ApplicationCable::Channel
   end
 
   # 入退室イベントを部屋の全員に配信
-  # 
+  #
   # type: "subscribed" または "unsubscribed"
   private def broadcast_presence(type)
     user = current_user
@@ -29,8 +29,8 @@ class ChatChannel < ApplicationCable::Channel
         type: type,
         data: {
           id: user.id,
-          name: user.name,
-        },
+          name: user.name
+        }
       }
     )
   end

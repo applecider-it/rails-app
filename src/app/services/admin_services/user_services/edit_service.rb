@@ -3,7 +3,7 @@
 # 管理画面　ユーザー登録関連管理クラス
 class AdminServices::UserServices::EditService
   # 更新処理を上書き
-  # 
+  #
   # パスワードがなくても更新できるようしている
   def update_params(params)
     if params[:password].blank? && params[:password_confirmation].blank?

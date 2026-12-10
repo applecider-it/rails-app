@@ -38,7 +38,7 @@ class InfoServices::InfoService
     # タグ（!ruby/object:クラス名）を無効化した安全な読み込み
     YAML.safe_load_file(
       path,
-      permitted_classes: [Date],  # Date 型として読むために許可
+      permitted_classes: [ Date ],  # Date 型として読むために許可
       symbolize_names: true       # キーをシンボル化する
     )
   end

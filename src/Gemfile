@@ -5,18 +5,18 @@ gem "rails", "~> 8.1.4"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use sqlite3 as the database for Active Record
-#gem "sqlite3", ">= 2.1"
+# gem "sqlite3", ">= 2.1"
 gem "pg"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
-#gem "importmap-rails"
+# gem "importmap-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
-#gem "turbo-rails"
+# gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
-#gem "stimulus-rails"
+# gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
-#gem "jbuilder"
+# gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -63,37 +63,37 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem 'devise'
+gem "devise"
 
-gem 'vite_rails'
+gem "vite_rails"
 
-#gem "sprockets-rails"
-#gem 'sassc'
-#gem 'sass-rails'
-#gem 'sassc-rails'
+# gem "sprockets-rails"
+# gem 'sassc'
+# gem 'sass-rails'
+# gem 'sassc-rails'
 
-gem 'discard'
+gem "discard"
 
-#gem 'jwt'
-gem 'dotenv-rails', groups: [:development, :test]
+# gem 'jwt'
+gem "dotenv-rails", groups: [ :development, :test ]
 
-#gem 'websocket-client-simple'
+# gem 'websocket-client-simple'
 
-gem 'redis'
+gem "redis"
 
 group :development do
-  gem 'rack-mini-profiler'
-  gem 'bullet'
-  gem 'memory_profiler'
+  gem "rack-mini-profiler"
+  gem "bullet"
+  gem "memory_profiler"
 end
 
-gem 'kaminari'
+gem "kaminari"
 
-gem 'pusher'
+gem "pusher"
 
-gem 'gretel'
+gem "gretel"
 
-gem 'rack-cors'
+gem "rack-cors"
 
 gem "omniauth"
 gem "omniauth-google-oauth2"

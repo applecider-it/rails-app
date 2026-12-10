@@ -6,8 +6,8 @@ class TweetServices::ListService
   def get_list(page, keyword)
     UserTweet
       .kept
-      #.discarded
-      #.with_discarded
+      # .discarded
+      # .with_discarded
       .includes(:user)
       .order(id: :desc)
       .search_by_keyword(keyword)

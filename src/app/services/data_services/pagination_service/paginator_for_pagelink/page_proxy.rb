@@ -1,5 +1,5 @@
 # ページ番号をラップし、判定用メソッドを提供する
-# 
+#
 # DataServices::PaginationService::PaginatorForPagelink専用クラス
 class DataServices::PaginationService::PaginatorForPagelink::PageProxy
   def initialize(options, page, last)
@@ -35,9 +35,9 @@ class DataServices::PaginationService::PaginatorForPagelink::PageProxy
   # 現在ページとの関係
   def rel
     if next?
-      'next'
+      "next"
     elsif prev?
-      'prev'
+      "prev"
     end
   end
 
