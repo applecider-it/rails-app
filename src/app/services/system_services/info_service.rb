@@ -17,12 +17,15 @@ class SystemServices::InfoService
 
   # Pusher情報
   def self.pusher_info
+    is_pusher = Pusher.host.to_s.end_with?(".pusher.com")
+
     {
       key: Pusher.key,
-      host: ENV.fetch("PUSHER_CLIENT_HOST", Pusher.host),
-      port: ENV.fetch("PUSHER_CLIENT_PORT", Pusher.port),
+      host: ENV.fetch("PUSHER_CLIENT_HOST", Pusher.host), # PUSHER_CLIENT_HOSTはローカルDockerで試すときに必要
+      port: ENV.fetch("PUSHER_CLIENT_PORT", Pusher.port), # PUSHER_CLIENT_PORTはローカルDockerで試すときに必要
       tls: (Pusher.scheme == "https"),
-      cluster: ENV.fetch("PUSHER_CLUSTER", "mt1")
+      cluster: is_pusher ? Pusher.host[/\Aapi-(.+)\.pusher\.com\z/, 1] : "mt1",
+      is_pusher: is_pusher
     }
   end
   private_class_method :pusher_info

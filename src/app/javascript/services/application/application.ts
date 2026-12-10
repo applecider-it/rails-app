@@ -17,6 +17,7 @@ type AppInfo = {
     port: number;
     tls: boolean;
     cluster: string;
+    is_pusher: boolean;
   };
 };
 

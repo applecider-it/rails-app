@@ -8,11 +8,13 @@ console.log('pusherConf', pusherConf);
 
 // Pusher(soketi) 接続
 export const pusher = new Pusher(pusherConf.key, {
-  wsHost: pusherConf.host,
-  wsPort: pusherConf.port,
-  forceTLS: pusherConf.tls,
+  ...(!pusherConf.is_pusher && {
+    wsHost: pusherConf.host,
+    wsPort: pusherConf.port,
+    forceTLS: pusherConf.tls,
+  }),
+  cluster: pusherConf.cluster,
   disableStats: true,
-  cluster: pusherConf.cluster, // ← ★必須（Pusher互換だから、実際には使われない）
   channelAuthorization: {
     endpoint: '/pusher/auth',
     transport: 'ajax',
