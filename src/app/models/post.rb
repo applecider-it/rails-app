@@ -11,4 +11,11 @@ class Post < ApplicationRecord
       "%#{sanitize_sql_like(keyword)}%"
     )
   }
+
+  # 一覧用テキスト
+  def excerpt(length:)
+    text = ActionController::Base.helpers.strip_tags(body.to_s)
+    text = CGI.unescapeHTML(text).squish
+    text.truncate(length)
+  end
 end
