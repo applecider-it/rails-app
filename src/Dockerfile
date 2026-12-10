@@ -61,6 +61,7 @@ COPY . .
 RUN bundle exec bootsnap precompile app/ lib/
 
 # Precompiling assets for production without requiring secret RAILS_MASTER_KEY
+# ビルドを通すためにPUSHER_URLのダミーの値を設定している。（実際には使われない）
 RUN SECRET_KEY_BASE_DUMMY=1 PUSHER_URL=http://key:secret@localhost/apps/0 ./bin/rails assets:precompile && \
     rm -rf node_modules
 
