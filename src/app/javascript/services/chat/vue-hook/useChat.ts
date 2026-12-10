@@ -62,5 +62,6 @@ export function useChat(room: string) {
     sendMessage,
     reversedMessages,
     userList,
+    inputRef,
   };
 }

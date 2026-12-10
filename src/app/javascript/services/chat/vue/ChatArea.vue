@@ -6,6 +6,9 @@ const props = defineProps<{
 }>();
 
 const chat = useChat(props.room);
+
+// ref用に展開
+const { inputRef } = chat;
 </script>
 
 <template>
