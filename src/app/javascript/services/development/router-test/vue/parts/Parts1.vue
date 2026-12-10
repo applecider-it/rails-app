@@ -4,7 +4,7 @@ import { RouterPartsProps } from "../../types";
 
 const props = defineProps<RouterPartsProps>();
 
-const commonCnt = defineModel<number>("commonCnt");
+const commonCnt = defineModel<number>("commonCnt", { required: true });
 
 const cnt = ref<number>(0);
 

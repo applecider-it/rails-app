@@ -12,7 +12,7 @@ const modal = useModal<string>();
 
 const initialValue = ref('');
 
-const result = ref('');
+const result = ref<string | null>('');
 
 /** モーダルウィンドウを開いて結果を待機する */
 const handleOpenModal = async () => {
@@ -77,10 +77,7 @@ const trace = (val: any) => {
     <div class="my-5 space-x-3">
       <button class="app-btn-secondary" @click="loadingTest">Loading</button>
 
-      <button
-        class="app-btn-secondary"
-        @click="showToast('トーストテスト')"
-      >
+      <button class="app-btn-secondary" @click="showToast('トーストテスト')">
         Toast
       </button>
     </div>

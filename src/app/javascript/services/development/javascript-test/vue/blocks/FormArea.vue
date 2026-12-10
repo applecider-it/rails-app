@@ -188,11 +188,11 @@ const sendFormValue = async () => {
       <SubForm2Area
         :formData="formData"
         :listVal="listVal"
-        @update:listVal="listVal = $event"
+        @update:listVal="listVal = $event as any"
         :radioVal="radioVal"
-        @update:radioVal="radioVal = $event"
+        @update:radioVal="radioVal = $event as any"
         :dateTimeVal="dateTimeVal"
-        @update:dateTimeVal="dateTimeVal = $event"
+        @update:dateTimeVal="dateTimeVal = $event as any"
       />
     </div>
   </div>
