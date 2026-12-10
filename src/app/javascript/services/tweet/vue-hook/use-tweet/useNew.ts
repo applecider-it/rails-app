@@ -2,9 +2,10 @@ import { ref, onMounted, nextTick } from 'vue';
 
 import { setIsLoading, showToast } from '@/services/ui/message';
 
-import type TweetClient from '../../tweet/TweetClient';
+import { sendTweet } from '../../tweet/api';
+import type { useList } from './useList';
 
-export function useNew(tweetClient: TweetClient) {
+export function useNew(refreshList: ReturnType<typeof useList>['refreshList']) {
   type Errors = {
     content?: string[];
   };
@@ -22,7 +23,7 @@ export function useNew(tweetClient: TweetClient) {
     setIsLoading(true);
 
     try {
-      await tweetClient.sendTweet(content.value);
+      await sendTweet(content.value);
 
       errors.value = {};
 
@@ -30,7 +31,7 @@ export function useNew(tweetClient: TweetClient) {
 
       content.value = '';
 
-      tweetClient.refreshList({ resetPage: true });
+      refreshList({ resetPage: true });
 
       // フォーカスを戻す
       await nextTick();
@@ -48,5 +49,6 @@ export function useNew(tweetClient: TweetClient) {
     onSubmit,
     content,
     errors,
+    textareaRef,
   };
 }

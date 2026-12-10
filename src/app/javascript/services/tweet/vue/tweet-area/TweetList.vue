@@ -14,11 +14,14 @@ const props = defineProps<{
 const list = computed(() => {
   return props.tweet.list;
 });
+
+// ref用に展開
+const { scrollTarget } = props.tweet.list;
 </script>
 
 <template>
   <div>
-    <h3 class="app-h3 scroll-mt-2" ref="target">ツイート一覧</h3>
+    <h3 class="app-h3 scroll-mt-2" ref="scrollTarget">ツイート一覧</h3>
 
     <div v-if="list.isInit.value">
       <div>

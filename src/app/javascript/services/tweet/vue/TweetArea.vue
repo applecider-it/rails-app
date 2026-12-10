@@ -4,8 +4,7 @@ import TweetList from './tweet-area/TweetList.vue';
 
 import { useTweet } from '../vue-hook/useTweet.js';
 
-const props = defineProps<{
-}>();
+const props = defineProps<{}>();
 
 const tweet = useTweet();
 </script>

@@ -1,16 +1,17 @@
 import { useList } from './use-tweet/useList';
 import { useNew } from './use-tweet/useNew';
 
-import TweetClient from '../tweet/TweetClient';
+import { RefreshListOptions } from './use-tweet/useList';
 
 /**
  * ツイート管理
  */
 export function useTweet() {
-  const tweetClient = new TweetClient();
+  const list = useList();
 
-  const list = useList(tweetClient);
-  const newCtrl = useNew(tweetClient);
+  const newCtrl = useNew(async (options: RefreshListOptions) => {
+    list.refreshList(options);
+  });
 
   return { list, newCtrl };
 }

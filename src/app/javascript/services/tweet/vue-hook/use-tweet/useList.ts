@@ -3,17 +3,24 @@ import { ref, onMounted, nextTick } from 'vue';
 import { PaginationMeta } from '@/services/ui/types';
 
 import { TweetContainer, Tweet } from '../../types';
-import type TweetClient from '../../tweet/TweetClient';
-import { RefreshListOptions } from '../../tweet/TweetClient';
+import { getList } from '../../tweet/api';
 
-export function useList(tweetClient: TweetClient) {
+export type RefreshListOptions = {
+  scroll?: boolean;
+  resetPage?: boolean;
+};
+
+/**
+ * リスト管理
+ */
+export function useList() {
   const isInit = ref(false);
   const isLoading = ref(false);
   const tweetContainers = ref<TweetContainer[]>([]);
   const page = ref(1);
   const keyword = ref('');
   const paginationMeta = ref<PaginationMeta | null>(null);
-  const target = ref(null);
+  const scrollTarget = ref(null);
 
   /** 一覧を最新にする */
   const refreshList = async (
@@ -22,7 +29,7 @@ export function useList(tweetClient: TweetClient) {
     if (options.resetPage) page.value = 1;
 
     isLoading.value = true;
-    const data = await tweetClient.getList(page.value, keyword.value);
+    const data = await getList(page.value, keyword.value);
     isLoading.value = false;
 
     console.log('refreshList', data);
@@ -41,7 +48,7 @@ export function useList(tweetClient: TweetClient) {
 
     if (options.scroll) {
       await nextTick();
-      target.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollTarget.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -59,8 +66,7 @@ export function useList(tweetClient: TweetClient) {
   };
 
   onMounted(() => {
-    tweetClient.refreshList = refreshList;
-    tweetClient.refreshList();
+    refreshList();
   });
 
   return {
@@ -72,5 +78,6 @@ export function useList(tweetClient: TweetClient) {
     paginationMeta,
     changePage,
     isLoading,
+    scrollTarget,
   };
 }

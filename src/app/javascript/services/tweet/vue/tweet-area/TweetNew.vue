@@ -12,6 +12,9 @@ const props = defineProps<{
 const newCtrl = computed(() => {
   return props.tweet.newCtrl;
 });
+
+// ref用に展開
+const { textareaRef } = props.tweet.newCtrl;
 </script>
 
 <template>
