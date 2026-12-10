@@ -19,8 +19,8 @@ class SystemServices::InfoService
   def self.pusher_info
     {
       key: Pusher.key,
-      host: Pusher.host,
-      port: Pusher.port,
+      host: ENV.fetch("PUSHER_CLIENT_HOST", Pusher.host),
+      port: ENV.fetch("PUSHER_CLIENT_PORT", Pusher.port),
       tls: (Pusher.scheme == "https"),
       cluster: ENV.fetch("PUSHER_CLUSTER", "mt1"),
     }

@@ -376,21 +376,3 @@ npm install @tiptap/extension-table @tiptap/extension-table-row @tiptap/extensio
 
 -----------------------------------
 
-
-
-bin/kamal version
-bin/kamal config          # deploy.yml を読み込んで、解釈後の設定を表示
-
-bin/kamal secrets print
-
-
-docker build -t myapp .
-
-docker run --rm -p 3000:80 \
-  --env-file .env \
-  -e RAILS_MASTER_KEY=$(cat config/master.key) \
-  -e DATABASE_HOST=host.docker.internal \
-  -e PUSHER_URL=http://app-key:app-secret@host.docker.internal:6001/apps/app-id \
-  myapp
-
-

@@ -205,3 +205,37 @@ http://localhost:3000/rails/mailers/sample_mailer
 /test/mailers/previews/sample_mailer_preview.rb
 
 
+
+-----------------------------------
+
+kamal動作確認
+
+
+情報
+
+bin/kamal version
+bin/kamal config          # deploy.yml を読み込んで、解釈後の設定を表示
+
+bin/kamal secrets print
+
+
+ビルド
+
+docker build -t myapp .
+
+
+ローカルでテスト実行
+
+環境はproductionになる
+
+ドッカーからのサーバーへの接続が、host.docker.internal
+ブラウザからのサーバーへの接続が、localhost
+
+docker run --rm -p 3000:80 \
+  --env-file .env \
+  -e RAILS_MASTER_KEY=$(cat config/master.key) \
+  -e DATABASE_HOST=host.docker.internal \
+  -e PUSHER_URL=http://app-key:app-secret@host.docker.internal:6001/apps/app-id \
+  -e PUSHER_CLIENT_HOST=localhost \
+  -e PUSHER_CLIENT_PORT=6001 \
+  myapp
