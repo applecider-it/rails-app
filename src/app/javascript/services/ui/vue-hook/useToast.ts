@@ -1,6 +1,6 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 
-import { getAppHeader } from '@/services/system/html';
+import { getAppHeader } from '@/services/application/html';
 
 import type { Toast } from '../types';
 
