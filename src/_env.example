@@ -1,11 +1,7 @@
-# Pusher関連
-PUSHER_URL="http://app-key:app-secret@localhost:6001/apps/app-id"
+# "でくくると、--env-file .envでは機能しないので注意
 
-VITE_PUSHER_APP_KEY=app-key
-VITE_PUSHER_HOST=localhost
-VITE_PUSHER_PORT=6001
-VITE_PUSHER_APP_CLUSTER=mt1
-VITE_PUSHER_FORCE_TLS=false
+# Pusher関連
+PUSHER_URL=http://app-key:app-secret@localhost:6001/apps/app-id
 
 DATABASE_USERNAME=postgres
 DATABASE_HOST=localhost

@@ -5,13 +5,11 @@ import '@/services/application/bootstrap/window';
 
 console.log('admin/application init');
 
-import { getCurrentAdminUser, getAdminInfo } from './application';
+import { getCurrentAdminUser } from './application';
 import { getAppInfo } from '@/services/application/application';
 
 const adminUser = getCurrentAdminUser();
-const adminInfo = getAdminInfo();
 const appInfo = getAppInfo();
 
 console.log('adminUser', adminUser);
-console.log('adminInfo', adminInfo);
 console.log('appInfo', appInfo);

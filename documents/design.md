@@ -160,21 +160,15 @@ window.App.funcs <- Viewから直接利用したい関数を登録する
 
 `app-`がプレフィックス
 
-`app-admin-`が管理画面専用のプレフィックス
-
 app-user: ログイン中のユーザー情報
 
 app-info: アプリケーション情報（管理画面でも利用する部分もある）
 
 app-admin-user: ログイン中の管理者情報
 
-app-admin-info: 管理画面専用で利用する情報（現在は利用していない）
-
 ## システムで利用するHTML ID
 
 `app-`がプレフィックス
-
-レイアウト関連は、`app-layout-`がプレフィックス
 
 app-layout-header: アプリケーション用ヘッダー
 

@@ -10,6 +10,14 @@ type AppInfo = {
     /** ファイルモーダル用API。管理画面とサイトでは別のURLになる。 */
     stored_files_index: string;
   };
+
+  pusher: {
+    key: string;
+    host: string;
+    port: number;
+    tls: boolean;
+    cluster: string;
+  };
 };
 
 /**

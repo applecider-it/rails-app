@@ -8,10 +8,3 @@ import { AdminUser } from './types';
 export function getCurrentAdminUser(): AdminUser | null {
   return getMetaJson('app-admin-user');
 }
-
-/**
- * 管理画面情報を返す。
- */
-export function getAdminInfo(): any {
-  return getMetaJson('app-admin-info');
-}
