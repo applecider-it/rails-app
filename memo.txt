@@ -80,6 +80,11 @@ bin/rails s -p 3000
 
 npx vue-tsc --noEmit
 
+
+ビルド結果のクリア
+
+bin/rails assets:clobber
+
 -----------------------------------
 
 ローカルで、本番環境の動作確認
