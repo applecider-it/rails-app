@@ -1,3 +1,3 @@
-import { setupContainerCommon } from '../html';
+import { setupContainerCommon } from '../application';
 
 setupContainerCommon();
