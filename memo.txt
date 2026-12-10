@@ -75,6 +75,11 @@ rails assets:precompile
 
 bin/rails s -p 3000
 
+
+型チェック
+
+npx vue-tsc --noEmit
+
 -----------------------------------
 
 ローカルで、本番環境の動作確認

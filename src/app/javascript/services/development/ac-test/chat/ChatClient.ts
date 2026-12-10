@@ -19,7 +19,7 @@ export default class ChatClient {
   constructor(room: string, addMessage: (data: ChatMessage) => void) {
     this.room = room;
     this.addMessage = addMessage;
-    this.user = getCurrentUser();
+    this.user = getCurrentUser() as User;
 
     console.log('this.room', this.room);
 

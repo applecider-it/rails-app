@@ -8,7 +8,7 @@ import TestArea from './vue/TestArea.vue';
 const el = document.getElementById('test-root');
 
 if (el) {
-  const all = JSON.parse(el.dataset.all);
+  const all = JSON.parse(el.dataset.all as string) ;
 
   console.log('all', all);
 

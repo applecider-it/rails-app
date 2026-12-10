@@ -8,7 +8,7 @@ import RouterArea from './vue/RouterArea.vue';
 const el = document.getElementById('router-test');
 
 if (el) {
-  const all = JSON.parse(el.dataset.all);
+  const all = JSON.parse(el.dataset.all as string);
 
   console.log('vue all', all);
 

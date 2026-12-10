@@ -14,7 +14,7 @@ type Prop = {
 };
 
 if (el) {
-  const all = JSON.parse(el.dataset.all) as Prop;
+  const all = JSON.parse(el.dataset.all as string) as Prop;
 
   console.log('all', all);
 

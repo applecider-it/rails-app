@@ -13,7 +13,7 @@ type Props = {
 const el = document.getElementById('chat-root');
 
 if (el) {
-  const all = JSON.parse(el.dataset.all) as Props;
+  const all = JSON.parse(el.dataset.all as string) as Props;
 
   console.log(all);
 

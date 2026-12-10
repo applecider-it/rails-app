@@ -6,7 +6,7 @@ import { format } from 'prettier/standalone';
 import * as htmlPlugin from 'prettier/plugins/html';
 
 /** HTMLエスケープ */
-export function escapeHtml(str) {
+export function escapeHtml(str: any) {
   str = String(str);
   return str
     .replace(/&/g, '&amp;')
@@ -24,7 +24,7 @@ export function getMetaJson(name: string) {
 
   if (meta) {
     const json = meta.dataset.json;
-    const arr = JSON.parse(json);
+    const arr = JSON.parse(json as string);
 
     return arr;
   }

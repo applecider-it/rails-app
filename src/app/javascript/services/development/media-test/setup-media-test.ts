@@ -8,7 +8,7 @@ import MediaArea from './vue/MediaArea.vue';
 const el = document.getElementById('media-area');
 
 if (el) {
-  const all = JSON.parse(el.dataset.all);
+  const all = JSON.parse(el.dataset.all as string);
 
   console.log('vue all', all);
 
