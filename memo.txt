@@ -114,6 +114,20 @@ bundle exec bundler-audit check --update
 
 bundle update 対象のgem 対象のgem --conservative
 
+-----------------------------------
+
+npmの脆弱性チェック
+
+
+本番に入るものだけ
+
+npm audit --omit=dev
+
+
+全部チェック
+こちらのチェックは無視したほうがいい場合もある
+
+npm audit
 
 -----------------------------------
 
