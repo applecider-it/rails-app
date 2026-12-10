@@ -22,7 +22,7 @@ class SystemServices::InfoService
       host: ENV.fetch("PUSHER_CLIENT_HOST", Pusher.host),
       port: ENV.fetch("PUSHER_CLIENT_PORT", Pusher.port),
       tls: (Pusher.scheme == "https"),
-      cluster: ENV.fetch("PUSHER_CLUSTER", "mt1"),
+      cluster: ENV.fetch("PUSHER_CLUSTER", "mt1")
     }
   end
   private_class_method :pusher_info

@@ -13,7 +13,7 @@ class AdminServices::SystemServices::InfoService
         # ファイルモーダル用API。管理画面とサイトでは別のURLになる
         stored_files_index: routes.admin_stored_files_path
       },
-      pusher: nil,
+      pusher: nil
     }
   end
 end
