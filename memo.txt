@@ -71,6 +71,8 @@ bin/rails db:seed
 
 ビルド
 
+cd ~/workspace/github/rails-app/src
+
 rails assets:precompile
 
 bin/rails s -p 3000
@@ -89,6 +91,8 @@ bin/rails assets:clobber
 
 rubyの静的チェック
 
+cd ~/workspace/github/rails-app/src
+
 スタイルチェック
 
 bin/rubocop
@@ -106,6 +110,8 @@ bin/brakeman
 gemの脆弱性チェック
 
 
+cd ~/workspace/github/rails-app/src
+
 チェック
 
 bundle exec bundler-audit check --update
@@ -118,6 +124,8 @@ bundle update 対象のgem 対象のgem --conservative
 
 npmの脆弱性チェック
 
+
+cd ~/workspace/github/rails-app/src
 
 本番に入るものだけ
 
@@ -133,6 +141,8 @@ npm audit
 
 ローカルで、本番環境の動作確認
 
+
+cd ~/workspace/github/rails-app/src
 
 ローカルで動作確認するため
 config.assume_ssl
@@ -183,6 +193,8 @@ http://localhost:3000/admin_secret_jobs
 カスタムジェネレーター
 
 
+cd ~/workspace/github/rails-app/src
+
 有効化
 
 ln -s ../app/views/custom_generators/templates lib/templates
@@ -205,6 +217,8 @@ gemの場所
 -----------------------------------
 
 ユニットテスト
+
+cd ~/workspace/github/rails-app/src
 
 railsは起動しないでも動く
 
@@ -238,6 +252,8 @@ http://localhost:3000/rails/mailers/sample_mailer
 
 kamal動作確認
 
+
+cd ~/workspace/github/rails-app/src
 
 情報
 
