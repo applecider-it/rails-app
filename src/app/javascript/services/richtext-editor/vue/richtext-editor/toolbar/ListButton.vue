@@ -21,10 +21,10 @@ const editor = computed(() => {
 <template>
   <div class="flex gap-px">
     <button
-      @click="editor.chain().focus().toggleBulletList().run()"
+      @click="editor?.chain().focus().toggleBulletList().run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive('bulletList')
+        editor?.isActive('bulletList')
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -35,10 +35,10 @@ const editor = computed(() => {
     </button>
 
     <button
-      @click="editor.chain().focus().toggleOrderedList().run()"
+      @click="editor?.chain().focus().toggleOrderedList().run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive('orderedList')
+        editor?.isActive('orderedList')
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"

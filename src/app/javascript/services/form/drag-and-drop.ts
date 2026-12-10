@@ -3,7 +3,7 @@
  */
 export const setupFileDragAndDrop = (
   dropZone: HTMLElement,
-  target: HTMLInputElement | null,
+  target: HTMLInputElement,
   infoCallback: (val: string) => void,
   dragoverClass: string,
 ): void => {

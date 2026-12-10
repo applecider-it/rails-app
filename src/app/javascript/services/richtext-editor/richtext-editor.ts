@@ -6,7 +6,7 @@ export const setupRichtextEditor = (
   el: HTMLElement,
   val: string,
   callback: (val: string) => void,
-  heightClass: string = null,
+  heightClass: string | null = null,
 ) => {
   const app = createApp(RichtextEditor, {
     initialValue: val,

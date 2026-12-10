@@ -18,10 +18,10 @@ const editor = computed(() => {
 <template>
   <div class="flex gap-px">
     <button
-      @click="editor.chain().focus().toggleBold().run()"
+      @click="editor?.chain().focus().toggleBold().run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive('bold')
+        editor?.isActive('bold')
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -32,10 +32,10 @@ const editor = computed(() => {
     </button>
 
     <button
-      @click="editor.chain().focus().toggleItalic().run()"
+      @click="editor?.chain().focus().toggleItalic().run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive('italic')
+        editor?.isActive('italic')
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"

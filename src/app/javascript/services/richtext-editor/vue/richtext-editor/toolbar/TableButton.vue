@@ -24,7 +24,7 @@ const editor = computed(() => {
     <button
       @click="
         editor
-          .chain()
+          ?.chain()
           .focus()
           .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
           .run()
@@ -36,10 +36,10 @@ const editor = computed(() => {
       <TableIcon class="size-4" />
     </button>
     <button
-      @click="editor.chain().focus().addColumnAfter().run()"
+      @click="editor?.chain().focus().addColumnAfter().run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.can().addColumnAfter()
+        editor?.can().addColumnAfter()
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -49,10 +49,10 @@ const editor = computed(() => {
       列+
     </button>
     <button
-      @click="editor.chain().focus().deleteColumn().run()"
+      @click="editor?.chain().focus().deleteColumn().run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.can().deleteColumn()
+        editor?.can().deleteColumn()
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -62,10 +62,10 @@ const editor = computed(() => {
       列-
     </button>
     <button
-      @click="editor.chain().focus().addRowAfter().run()"
+      @click="editor?.chain().focus().addRowAfter().run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.can().addRowAfter()
+        editor?.can().addRowAfter()
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -75,10 +75,10 @@ const editor = computed(() => {
       行+
     </button>
     <button
-      @click="editor.chain().focus().deleteRow().run()"
+      @click="editor?.chain().focus().deleteRow().run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.can().deleteRow()
+        editor?.can().deleteRow()
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -91,7 +91,7 @@ const editor = computed(() => {
       @click="resetCurrentTableWidths(editor)"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive('table')
+        editor?.isActive('table')
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"

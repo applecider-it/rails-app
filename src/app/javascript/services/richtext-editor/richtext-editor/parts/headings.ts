@@ -25,6 +25,8 @@ export const currentBlock = (editor: Editor): string => {
 /** セレクトボックスの選択に応じて、見出し／通常の段落に変換する */
 export const changeBlock = (editor: Editor, value: string) => {
   const chain = editor.value?.chain().focus();
+  if (!chain) return;
+
   if (value === 'paragraph') {
     chain.setParagraph().run();
   } else {

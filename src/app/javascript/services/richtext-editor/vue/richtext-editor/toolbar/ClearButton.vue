@@ -19,7 +19,7 @@ const editor = computed(() => {
 
 <template>
   <button
-    @click="editor.chain().focus().unsetAllMarks().clearNodes().run()"
+    @click="editor?.chain().focus().unsetAllMarks().clearNodes().run()"
     :class="[toolbarCommon.classes.btn, toolbarCommon.classes.btnUnactive]"
     type="button"
     title="書式クリア"

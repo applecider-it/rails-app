@@ -1,7 +1,8 @@
 import { findParentNode, Editor } from '@tiptap/core';
 
 /** カーソルがあるテーブルだけ、幅をリセット */
-export async function resetCurrentTableWidths(editor: Editor) {
+export async function resetCurrentTableWidths(editor: Editor | undefined) {
+  if (!editor) return;
   const { state, view } = editor;
 
   // findParentNodeは、「いまの選択位置から親を辿っていき、条件に合う最初のノードを探す」ユーティリティ

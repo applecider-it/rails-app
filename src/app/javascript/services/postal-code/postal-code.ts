@@ -47,9 +47,11 @@ export const setupPostalCodeSearch = async (
     //console.log(result);
     if (result.success) {
       console.log(result.data);
-      prefectureEl.value = result.data.prefcode;
-      cityEl.value = result.data.address2;
-      addressLine1El.value = result.data.address3;
+      if (result.data) {
+        prefectureEl.value = result.data.prefcode;
+        cityEl.value = result.data.address2;
+        addressLine1El.value = result.data.address3;
+      }
     } else {
       showToast(result.message, 'alert');
     }

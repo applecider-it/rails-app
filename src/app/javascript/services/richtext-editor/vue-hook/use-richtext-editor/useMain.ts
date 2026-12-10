@@ -70,7 +70,7 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
   // textareaの値が変わるたびの処理
   watch(textareaContent, (html) => {
     // エディタに反映する。
-    editor.value.commands.setContent(html);
+    editor.value?.commands.setContent(html);
   });
 
   onBeforeUnmount(() => {

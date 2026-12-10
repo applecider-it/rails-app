@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  errors: {};
+  errors: Record<string, string[]>;
   field: string;
 }>();
 </script>

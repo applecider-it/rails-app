@@ -46,19 +46,21 @@ export function useUpload(resetList: () => void) {
 
   const clear = () => {
     selectedFile.value = null;
-    fileInput.value.value = null;
-    fileInfo.value.textContent = null;
+    if (fileInput.value) fileInput.value.value = '';
+    if (fileInfo.value) fileInfo.value.textContent = '';
   };
 
   onMounted(() => {
     if (!dropZone.value || !fileInput.value || !fileInfo.value) return;
 
+    // コールバック内ではnull絞り込みが効かないので、ローカル変数に取り出す
+    const info = fileInfo.value;
     const dragoverClass = 'bg-gray-300';
 
     setupFileDragAndDrop(
       dropZone.value,
       fileInput.value,
-      (text) => (fileInfo.value.textContent = text),
+      (text) => (info.textContent = text),
       dragoverClass,
     );
   });

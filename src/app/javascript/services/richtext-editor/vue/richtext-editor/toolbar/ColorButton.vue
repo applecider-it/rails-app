@@ -29,7 +29,7 @@ const editor = computed(() => {
     <button
       v-for="c in COLORS"
       :key="c.value"
-      @click="editor.chain().focus().setColor(c.value).run()"
+      @click="editor?.chain().focus().setColor(c.value).run()"
       :title="c.label"
       class="w-6 h-6 rounded-full border border-gray-300"
       :style="{ backgroundColor: c.value }"
@@ -39,10 +39,10 @@ const editor = computed(() => {
     <input
       type="color"
       class="w-8 h-8 p-0 border border-gray-300 rounded-sm cursor-pointer"
-      :value="editor.getAttributes('textStyle').color || '#000000'"
+      :value="editor?.getAttributes('textStyle').color || '#000000'"
       @input="
         editor
-          .chain()
+          ?.chain()
           .focus()
           .setColor(($event.target as HTMLInputElement).value)
           .run()
@@ -50,7 +50,7 @@ const editor = computed(() => {
     />
 
     <button
-      @click="editor.chain().focus().unsetColor().run()"
+      @click="editor?.chain().focus().unsetColor().run()"
       :class="[toolbarCommon.classes.btn, toolbarCommon.classes.btnUnactive]"
       type="button"
       title="色リセット"

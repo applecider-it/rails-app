@@ -22,10 +22,10 @@ const editor = computed(() => {
 <template>
   <div class="flex gap-px">
     <button
-      @click="editor.chain().focus().setTextAlign('left').run()"
+      @click="editor?.chain().focus().setTextAlign('left').run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive({ textAlign: 'left' })
+        editor?.isActive({ textAlign: 'left' })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -35,10 +35,10 @@ const editor = computed(() => {
       <AlignLeft class="size-4" />
     </button>
     <button
-      @click="editor.chain().focus().setTextAlign('center').run()"
+      @click="editor?.chain().focus().setTextAlign('center').run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive({ textAlign: 'center' })
+        editor?.isActive({ textAlign: 'center' })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -48,10 +48,10 @@ const editor = computed(() => {
       <AlignCenter class="size-4" />
     </button>
     <button
-      @click="editor.chain().focus().setTextAlign('right').run()"
+      @click="editor?.chain().focus().setTextAlign('right').run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive({ textAlign: 'right' })
+        editor?.isActive({ textAlign: 'right' })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"

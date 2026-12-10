@@ -21,10 +21,10 @@ const editor = computed(() => {
 <template>
   <div class="flex gap-px">
     <button
-      @click="editor.chain().focus().insertColumns(2).run()"
+      @click="editor?.chain().focus().insertColumns(2).run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive('columns', { count: 2 })
+        editor?.isActive('columns', { count: 2 })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
@@ -34,10 +34,10 @@ const editor = computed(() => {
       <Columns2Icon class="size-4" />
     </button>
     <button
-      @click="editor.chain().focus().insertColumns(3).run()"
+      @click="editor?.chain().focus().insertColumns(3).run()"
       :class="[
         toolbarCommon.classes.btn,
-        editor.isActive('columns', { count: 3 })
+        editor?.isActive('columns', { count: 3 })
           ? toolbarCommon.classes.btnActive
           : toolbarCommon.classes.btnUnactive,
       ]"
