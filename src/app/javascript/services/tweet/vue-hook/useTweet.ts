@@ -9,7 +9,7 @@ import { RefreshListOptions } from './use-tweet/useList';
 export function useTweet() {
   const list = useList();
 
-  const newCtrl = useNew(async (options: RefreshListOptions) => {
+  const newCtrl = useNew(async (options?: RefreshListOptions) => {
     list.refreshList(options);
   });
 

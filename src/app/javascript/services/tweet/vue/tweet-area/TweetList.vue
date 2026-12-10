@@ -62,6 +62,7 @@ const { scrollTarget } = props.tweet.list;
       </div>
 
       <Pagination
+        v-if="list.paginationMeta.value"
         :paginationMeta="list.paginationMeta.value"
         @change-page="list.changePage"
         :isLoading="list.isLoading.value"

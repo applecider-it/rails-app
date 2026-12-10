@@ -43,7 +43,7 @@ export function useModal<T = string>(options: Options = {}) {
   };
 
   /** 終了処理 */
-  const end = (val: T) => {
+  const end = (val: T | null) => {
     isOpen.value = false;
     if (resolvePromise) {
       resolvePromise(val);

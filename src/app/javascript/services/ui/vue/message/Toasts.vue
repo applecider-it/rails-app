@@ -9,11 +9,12 @@ defineProps<{
 function computedClass(toast: Toast) {
   let colors = ['bg-blue-200', 'border-cyan-900'];
 
-  const otherColors = {
+  const otherColors: Record<string, string[]> = {
     alert: ['bg-red-200', 'border-amber-800'],
   };
 
-  if (toast.type in otherColors) colors = otherColors[toast.type];
+  const other = otherColors[toast.type];
+  if (other) colors = other;
 
   return [
     'relative', // これがないと、.toast-leave-active適用時にposition: absoluteの影響で消えるトーストが前面になることがある

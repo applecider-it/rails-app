@@ -8,12 +8,16 @@ export type Toast = {
 export type Toasts = Toast[];
 
 /** ページネーションのメタ情報のページ情報 */
-type PaginationMetaPage = {
-  type: 'page' | 'gap';
-  page?: number;
-  current?: boolean;
-  rel?: string;
-};
+type PaginationMetaPage =
+  | {
+      type: 'page';
+      page: number;
+      current: boolean;
+      rel: string;
+    }
+  | {
+      type: 'gap';
+    };
 
 /** ページネーションのメタ情報 */
 export type PaginationMeta = {
