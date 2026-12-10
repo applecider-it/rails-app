@@ -2,6 +2,7 @@ import './bootstrap/alpinejs';
 import './bootstrap/container';
 import './bootstrap/window';
 import './bootstrap/swiper';
+import './bootstrap/pwa';
 
 // 動作確認
 

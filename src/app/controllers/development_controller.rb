@@ -176,4 +176,8 @@ class DevelopmentController < ApplicationController
       render json: {errors: form.errors}, status: :unprocessable_entity
     end
   end
+
+  # アプリテスト
+  def appli_test
+  end
 end

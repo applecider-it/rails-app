@@ -70,6 +70,7 @@ Rails.application.routes.draw do
   get "development/mail_test"
   get "development/ac_test"
   post "development/ac_test_store"
+  get "development/appli_test"
 
   # 管理画面
   scope "/admin_secret" do
