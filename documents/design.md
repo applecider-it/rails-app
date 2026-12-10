@@ -178,6 +178,8 @@ app-admin-info: 管理画面専用で利用する情報（現在は利用して�
 
 app-layout-header: アプリケーション用ヘッダー
 
+app-container-common: 共通のコンテナ
+
 ## その他
 
 - `/config/locales/ja.yml`の、`errors.format`を`"%{message}"`にすることで、エラーメッセージを自由に組み立てられるようにしています。
