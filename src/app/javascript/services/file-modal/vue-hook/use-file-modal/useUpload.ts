@@ -19,7 +19,7 @@ export function useUpload(resetList: () => void) {
     selectedFile.value = input.files?.[0] ?? null;
   };
 
-  const upload = async () => {
+  const uploadFile = async () => {
     if (!selectedFile.value) return;
 
     setIsLoading(true);
@@ -31,19 +31,23 @@ export function useUpload(resetList: () => void) {
       showToast('アップロード完了');
 
       // ファイル入力をクリア
-      selectedFile.value = null;
-      fileInput.value.value = '';
-      fileInfo.value.textContent = '';
+      clear();
 
       resetList();
     } catch (error: any) {
       setIsLoading(false);
-      
+
       if (error.response?.status === 422) {
         showToast('アップロード失敗');
         console.error(error.response.data.errors);
       }
     }
+  };
+
+  const clear = () => {
+    selectedFile.value = null;
+    fileInput.value.value = null;
+    fileInfo.value.textContent = null;
   };
 
   onMounted(() => {
@@ -61,10 +65,11 @@ export function useUpload(resetList: () => void) {
 
   return {
     handleFileChange,
-    upload,
+    uploadFile,
     fileInput,
     dropZone,
     fileInfo,
     selectedFile,
+    clear,
   };
 }

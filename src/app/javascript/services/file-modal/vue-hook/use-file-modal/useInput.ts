@@ -26,8 +26,13 @@ export function useInput(modal: ReturnType<typeof useModal<FileModalValue>>) {
     modal.onCommit();
   };
 
+  const clear = () => {
+    inputValue.value = '';
+  };
+
   return {
     inputValue,
     onInputCommit,
+    clear,
   };
 }

@@ -31,7 +31,7 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
   };
 
   /** ページ変更 */
-  const changePage = async(p: number) => {
+  const changePage = async (p: number) => {
     page.value = p;
     await setFiles();
   };
@@ -53,6 +53,12 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
     await changePage(1);
   };
 
+  const clear = () => {
+    files.value = [];
+    page.value = 0;
+    paginationMeta.value = null;
+  };
+
   return {
     setFiles,
     onSelectFile,
@@ -61,5 +67,6 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
     paginationMeta,
     changePage,
     resetList,
+    clear,
   };
 }

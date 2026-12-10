@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import type { useFileModal } from '../../vue-hook/useFileModal';
 
 interface Props {
@@ -7,8 +9,10 @@ interface Props {
 
 const props = defineProps<Props>();
 
+const upload = computed(() => props.fileModal.upload);
+
 // ref用に展開
-const { dropZone, fileInput, fileInfo } = props.fileModal;
+const { dropZone, fileInput, fileInfo } = props.fileModal.upload;
 </script>
 
 <template>
@@ -27,10 +31,10 @@ const { dropZone, fileInput, fileInfo } = props.fileModal;
       <input
         type="file"
         ref="fileInput"
-        @change="fileModal.handleFileChange"
+        @change="upload.handleFileChange"
         class="app-form-input w-auto"
       />
-      <button class="app-btn-primary ml-2" @click="fileModal.upload">
+      <button class="app-btn-primary ml-2" @click="upload.uploadFile">
         アップロード
       </button>
     </div>

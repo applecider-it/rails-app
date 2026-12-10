@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 import type { useFileModal } from '../../vue-hook/useFileModal';
 
 interface Props {
@@ -6,6 +8,8 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const input = computed(() => props.fileModal.input);
 </script>
 
 <template>
@@ -16,11 +20,11 @@ const props = defineProps<Props>();
     <input
       type="text"
       class="app-form-input w-auto"
-      v-model="fileModal.inputValue.value"
+      v-model="input.inputValue.value"
     />
 
     <button
-      @click="fileModal.onInputCommit"
+      @click="input.onInputCommit"
       class="app-btn-primary mr-2"
       type="button"
     >

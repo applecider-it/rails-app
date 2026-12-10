@@ -13,56 +13,32 @@ import { FileModalValue } from '../types';
 export function useFileModal() {
   const modal = useModal<FileModalValue>({
     onOpened: async () => {
-      setFiles();
+      list.setFiles();
     },
   });
 
-  const {
-    setFiles,
-    onSelectFile,
-    files,
-    page,
-    paginationMeta,
-    changePage,
-    resetList,
-  } = useList(modal);
+  const list = useList(modal);
 
-  const {
-    handleFileChange,
-    upload,
-    fileInput,
-    dropZone,
-    fileInfo,
-    selectedFile,
-  } = useUpload(resetList);
+  const upload = useUpload(async () => {
+    list.resetList();
+  });
 
-  const { inputValue, onInputCommit } = useInput(modal);
+  const input = useInput(modal);
 
   /** ファイルモーダルを開く */
   const open = async () => {
-    files.value = [];
-    page.value = 1;
-    paginationMeta.value = null;
-    inputValue.value = '';
+    input.clear();
+    list.clear();
+    upload.clear();
 
     return await modal.open();
   };
 
   return {
     modal,
-    onSelectFile,
-    files,
     open,
-    page,
-    paginationMeta,
-    changePage,
-    handleFileChange,
+    list,
     upload,
-    fileInput,
-    dropZone,
-    fileInfo,
-    selectedFile,
-    inputValue,
-    onInputCommit,
+    input,
   };
 }
