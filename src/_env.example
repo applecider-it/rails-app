@@ -1,7 +1,11 @@
 # "でくくると、--env-file .envでは機能しないので注意
 
 # Pusher関連
+
+# Soketi(開発環境向け)
 PUSHER_URL=http://app-key:app-secret@localhost:6001/apps/app-id
+# Pusher
+# PUSHER_URL=https://<key>:<secret>@api-<cluster>.pusher.com/apps/<app_id>
 
 DATABASE_USERNAME=postgres
 DATABASE_HOST=localhost
