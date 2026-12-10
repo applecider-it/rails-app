@@ -19,16 +19,8 @@ export const createSlideElement = (type: ElementType) => {
 
 /** 保存データの後方互換 */
 export const NormalizeSaveData = (saveData: any[]): SlideElement[] => {
-  const list: SlideElement[] = [];
-
-  saveData.forEach((row, index) => {
-    const newRow = createSlideElement(row.type);
-    for (const [key, value] of Object.entries(row)) {
-      newRow[key] = value;
-    }
-
-    list.push(newRow);
-  });
-
-  return list;
+  return saveData.map((row) => ({
+    ...createSlideElement(row.type),
+    ...row,
+  }));
 };

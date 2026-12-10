@@ -39,8 +39,8 @@ const upload = async () => {
 
   // ファイル入力をクリア
   selectedFile.value = null;
-  if (fileInput.value) fileInput.value.value = null;
-  if (fileInfo.value) fileInfo.value.textContent = null;
+  if (fileInput.value) fileInput.value.value = '';
+  if (fileInfo.value) fileInfo.value.textContent = '';
 };
 
 onMounted(() => {

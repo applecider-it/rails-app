@@ -11,7 +11,7 @@ import { ElementType, SlideElement } from '../../types';
  */
 export function useElements() {
   /** 変更監視用タイマー */
-  let watchTimer = null;
+  let watchTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** スライド上の全要素を管理するリアクティブな配列（後ろにあるほど手前に描画されます） */
   const elements = ref<SlideElement[]>([]);

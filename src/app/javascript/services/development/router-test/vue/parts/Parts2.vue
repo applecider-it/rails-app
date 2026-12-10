@@ -1,26 +1,26 @@
 <script setup lang="ts">
-import { ref, onMounted, onActivated } from "vue";
-import { showToast } from "@/services/ui/message";
-import { RouterPartsProps } from "../../types";
+import { ref, onMounted, onActivated } from 'vue';
+import { showToast } from '@/services/ui/message';
+import { RouterPartsProps } from '../../types';
 
 const props = defineProps<RouterPartsProps>();
 
-const commonCnt = defineModel<number>("commonCnt");
+const commonCnt = defineModel<number>('commonCnt', { required: true });
 
 const cnt = ref<number>(0);
 
 const execToast = () => {
-  showToast("トーストテスト");
+  showToast('トーストテスト');
 };
 
 // 初期化時
 onMounted(() => {
-  console.log("parts2 mounted");
+  console.log('parts2 mounted');
 });
 
 // 遷移時
 onActivated(() => {
-  console.log("parts2 activated");
+  console.log('parts2 activated');
 });
 </script>
 
