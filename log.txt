@@ -376,3 +376,8 @@ npm install @tiptap/extension-table @tiptap/extension-table-row @tiptap/extensio
 
 -----------------------------------
 
+bundle install
+bundle exec bundler-audit check --update
+
+bundle update addressable bcrypt net-ssh puma rack websocket-driver --conservative
+

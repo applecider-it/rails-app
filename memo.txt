@@ -103,6 +103,20 @@ bin/brakeman
 
 -----------------------------------
 
+gemの脆弱性チェック
+
+
+チェック
+
+bundle exec bundler-audit check --update
+
+更新
+
+bundle update 対象のgem 対象のgem --conservative
+
+
+-----------------------------------
+
 ローカルで、本番環境の動作確認
 
 
