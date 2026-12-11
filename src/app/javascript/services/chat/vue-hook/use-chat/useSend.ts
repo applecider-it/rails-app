@@ -3,9 +3,9 @@ import type { Members, PresenceChannel } from 'pusher-js';
 
 import { showToast, setIsLoading } from '@/services/ui/message';
 import { pusher, delimiterString } from '@/services/api/pusher';
-import { sendApi } from '@/services/api/http';
 
 import { ChatMessage, PusherUserSending } from '../../types';
+import { sendChatStore } from '../../chat/api';
 
 import { useUsers } from './useUsers';
 
@@ -31,7 +31,10 @@ export function useSend(room: string) {
       pusher.disconnect();
     });
 
-    channel.bind('new-message', (data: ChatMessage) => onMessage(data));
+    channel.bind('new-message', (data: ChatMessage) => {
+      console.log('受信:', data);
+      messages.value.push(data);
+    });
 
     // 接続時
     channel.bind('pusher:subscription_succeeded', (members: Members) => {
@@ -49,26 +52,6 @@ export function useSend(room: string) {
     });
   };
 
-  /** Pusherメッセージ受信 */
-  const onMessage = (data: ChatMessage) => {
-    console.log('受信:', data);
-    messages.value.push(data);
-  };
-
-  /** メッセージ送信 */
-  const send = async (message: string) => {
-    console.log('sendMessage', message);
-
-    const data: any = { message, room: room };
-    console.log(data);
-
-    const url = '/chat/store';
-
-    const response = await sendApi('POST', url, data);
-
-    console.log('response.data', response.data);
-  };
-
   /** 逆順メッセージ */
   const reversedMessages = computed<ChatMessage[]>(() => {
     return [...messages.value].reverse();
@@ -83,7 +66,7 @@ export function useSend(room: string) {
   const sendMessage = async () => {
     setIsLoading(true);
     try {
-      await send(message.value.trim());
+      await sendChatStore(room, message.value.trim());
       message.value = '';
 
       // フォーカスを戻す

@@ -3,6 +3,7 @@ import type { Members } from 'pusher-js';
 
 import { showToast } from '@/services/ui/message';
 
+import { conertPusherUser } from '../../chat/pusher';
 import { PusherUserSending, PusherUser } from '../../types';
 
 /**
@@ -38,14 +39,6 @@ export function useUsers() {
     userList.value = userList.value.filter((u) => u.id !== user.id);
 
     showToast(`${user.name}さんが、退室しました。`);
-  };
-
-  /** 通信用のPusherユーザー情報を内部処理用に変換 */
-  const conertPusherUser = (m: PusherUserSending): PusherUser => {
-    return {
-      name: m.info.name,
-      id: Number(m.id),
-    };
   };
 
   return {
