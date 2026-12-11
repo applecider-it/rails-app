@@ -4,11 +4,18 @@ import axios from 'axios';
  * APIのhttp関連
  */
 
-/** JSON通信用のヘッダー */
-function jsonRequestHeaders() {
+/** csrfトークン */
+export function csrfToken() {
   const token = document
     .querySelector('meta[name="csrf-token"]')
     ?.getAttribute('content');
+
+  return token;
+}
+
+/** JSON通信用のヘッダー */
+function jsonRequestHeaders() {
+  const token = csrfToken();
 
   const headers = {
     'X-CSRF-Token': token,

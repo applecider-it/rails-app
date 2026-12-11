@@ -1,6 +1,7 @@
 import Pusher from 'pusher-js';
 
 import { getAppInfo } from '@/services/application/application';
+import { csrfToken } from './http';
 
 const pusherConf = getAppInfo().pusher;
 
@@ -19,9 +20,7 @@ export const pusher = new Pusher(pusherConf.key, {
     endpoint: '/pusher/auth',
     transport: 'ajax',
     headers: {
-      'X-CSRF-TOKEN':
-        document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')
-          ?.content ?? '',
+      'X-CSRF-TOKEN': csrfToken(),
     },
   },
 });
