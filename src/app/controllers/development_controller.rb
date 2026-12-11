@@ -162,19 +162,8 @@ class DevelopmentController < ApplicationController
   # ActionCableテストの送信
   def ac_test_store
     actioncable_service = DevelopmentServices::ActioncableService.new
-    form = AcTestForm.new
 
-    form.assign_attributes({
-      message: params[:message]
-    })
-
-    if form.valid?
-      actioncable_service.broadcast(params[:room], form.message, current_user)
-
-      render json: { status: "OK" }
-    else
-      render json: { errors: form.errors }, status: :unprocessable_entity
-    end
+    actioncable_service.broadcast(params[:room], params[:message], current_user)
   end
 
   # アプリテスト
