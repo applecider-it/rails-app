@@ -1,10 +1,33 @@
-<div class="border-2 p-10 space-y-5">
+<div class="border-2 p-10 space-y-7">
   <div>
-    <div class="app-development-tailwind-test">
-      <span class="hidden in-[.app-development-tailwind-test]:block">表示される</span>
+    <h4 class="app-h4">inの利用例</h4>
+    <div class="border p-5">
+      <div class="app-development-tailwind-test">
+        <span class="hidden in-[.app-development-tailwind-test]:block">表示される</span>
+      </div>
+      <div>
+        <span class="hidden in-[.app-development-tailwind-test]:block">表示されない</span>
+      </div>
     </div>
-    <div>
-      <span class="hidden in-[.app-development-tailwind-test]:block">表示されない</span>
+  </div>
+
+  <div>
+    <h4 class="app-h4">groupの利用例</h4>
+    <div class="group p-10 border rounded space-y-2">
+      <div class="text-gray-500 hover:text-red-700 p-2 border">group指定なしのためこの上の場合だけhoverが有効</div>
+      <div class="text-gray-500 group-hover:text-red-700 p-2 border">groupによってhoverが有効</div>
+      <div class="opacity-0 group-hover:opacity-100 transition p-2 border">groupによってhoverが有効</div>
+    </div>
+  </div>
+
+  <div>
+    <h4 class="app-h4">borderの動作確認</h4>
+    <div class="space-y-2">
+      <div class="text-red-500 p-2 border">class="text-red-500 p-2 border"</div>
+      <div class="text-red-500 p-2 border border-gray-500">class="text-red-500 p-2 border border-gray-500"</div>
+      <div class="p-2 border" style="color: red;">class="p-2 border" style="color: red;"</div>
+      <div style="color: red; border: 1px solid; padding: 0.5rem;">color: red; border: 1px solid; padding: 0.5rem;</div>
+      <div style="color: red; border: 1px solid gray; padding: 0.5rem;">color: red; border: 1px solid gray; padding: 0.5rem;</div>
     </div>
   </div>
 </div>
