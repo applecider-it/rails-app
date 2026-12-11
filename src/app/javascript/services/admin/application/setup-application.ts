@@ -1,4 +1,4 @@
-import '@/services/application/bootstrap/container';
+import './bootstrap/container';
 import './bootstrap/window';
 
 // 動作確認

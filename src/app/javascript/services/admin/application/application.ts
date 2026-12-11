@@ -1,3 +1,6 @@
+import { createApp } from 'vue';
+
+import AppCommon from './vue/AppCommon.vue';
 import { getMetaJson } from '@/services/data/html';
 
 import { AdminUser } from './types';
@@ -7,4 +10,12 @@ import { AdminUser } from './types';
  */
 export function getCurrentAdminUser(): AdminUser | null {
   return getMetaJson('app-admin-user');
+}
+
+/** 共通JSの初期化 */
+export function setupContainerCommon() {
+  const el = document.getElementById('app-container-common');
+  if (el) {
+    createApp(AppCommon).mount(el);
+  }
 }
