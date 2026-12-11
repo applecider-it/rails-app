@@ -12,6 +12,7 @@ import {
 } from '@/services/form/check-form-changes';
 
 export const App = {
+  /** ERBから使える関数 */
   funcs: {
     setupRichtextEditor,
     setupFileDragAndDrop,

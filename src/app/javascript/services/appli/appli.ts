@@ -14,10 +14,14 @@ export function isPWA() {
   return isStandalone || isIOSStandalone;
 }
 
-/** PWA用のセットアップ */
+/**
+ * PWA用のセットアップ
+ * 
+ * PWAとして動作しているときだけ、外部リンクを別ウィンドウで開く。
+ * 
+ * document にイベント委譲しているので、Vueが後から描画したリンクにも効く。
+ */
 export function setupPwa() {
-  // PWAとして動作しているときだけ、外部リンクを別ウィンドウで開く。
-  // document にイベント委譲しているので、Vueが後から描画したリンクにも効く。
   document.addEventListener('click', (e: MouseEvent) => {
     // PWA（スタンドアロン表示）以外では何もしない。
     // 通常のブラウザでは、ブラウザ標準の挙動に任せる。

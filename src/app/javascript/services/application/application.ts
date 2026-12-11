@@ -5,12 +5,14 @@ import { getMetaJson } from '@/services/data/html';
 
 import { User } from './types';
 
+/** アプリケーション情報 */
 type AppInfo = {
   urls: {
     /** ファイルモーダル用API。管理画面とサイトでは別のURLになる。 */
     stored_files_index: string;
   };
 
+  /** Pusherクライアント用 */
   pusher: {
     key: string;
     host: string;
