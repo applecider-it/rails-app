@@ -14,10 +14,7 @@ class SystemServices::InfoService
   # <meta name="app-info" で利用するハッシュを返す
   def self.meta_app_info
     {
-      urls: {
-        # ファイルモーダル用API。管理画面とサイトでは別のURLになる
-        stored_files_index: nil
-      },
+      urls: nil,
       pusher: meta_pusher_info
     }
   end

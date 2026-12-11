@@ -16,7 +16,7 @@ export async function getFiles(page: number) {
 
   const response = await sendApi(
     'GET',
-    getAppInfo().urls.stored_files_index,
+    getAppInfo().urls.stored_files,
     data,
   );
 
@@ -41,7 +41,7 @@ export async function createFile(file: File) {
 
   const result = await sendApi(
     'POST',
-    getAppInfo().urls.stored_files_index,
+    getAppInfo().urls.stored_files,
     formData,
     {
       multipart: true,
