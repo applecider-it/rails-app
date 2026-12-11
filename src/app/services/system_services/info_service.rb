@@ -2,10 +2,17 @@
 
 # システム的な情報管理
 class SystemServices::InfoService
+  # ログインユーザーのJSONで出力可能な項目
+  #
+  # <meta name="user" で利用するハッシュを返す
+  def self.meta_user(user)
+    user.as_json(only: %i[id name])
+  end
+
   # アプリケーション情報
   #
   # <meta name="app-info" で利用するハッシュを返す
-  def self.meta_info
+  def self.meta_app_info
     {
       urls: {
         # ファイルモーダル用API。管理画面とサイトでは別のURLになる

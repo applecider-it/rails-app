@@ -9,13 +9,6 @@ class AdminUser < ApplicationRecord
          :validatable,
          :timeoutable, :lockable, :trackable
 
-  # ログイン管理者ユーザーのJSONで出力可能な項目
-  #
-  # <meta name="admin-user" で利用するハッシュを返す
-  def self.meta_info(admin_user)
-    admin_user.as_json(only: %i[id email])
-  end
-
   # 失敗できるログイン回数
   #
   # Devise が内部で使ってるメソッド
