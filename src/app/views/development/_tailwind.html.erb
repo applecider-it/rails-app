@@ -13,10 +13,20 @@
 
   <div>
     <h4 class="app-h4">groupの利用例</h4>
-    <div class="group p-10 border rounded space-y-2">
-      <div class="text-gray-500 hover:text-red-700 p-2 border">group指定なしのためこの上の場合だけhoverが有効</div>
-      <div class="text-gray-500 group-hover:text-red-700 p-2 border">groupによってhoverが有効</div>
-      <div class="opacity-0 group-hover:opacity-100 transition p-2 border">groupによってhoverが有効</div>
+
+    <div class="space-y-4">
+      <div class="group p-10 border rounded space-y-2">
+        <div class="text-gray-500 hover:text-red-700 p-2 border">group指定なしのためこの上の場合だけhoverが有効</div>
+        <div class="text-gray-500 group-hover:text-red-700 p-2 border">groupによってhoverが有効</div>
+        <div class="opacity-0 group-hover:opacity-100 transition p-2 border">groupによってhoverが有効</div>
+      </div>
+
+      <div class="group/outer p-10 border border-gray-600 rounded space-y-2">
+        <div class="group/inner p-5 border border-gray-600">
+          <p class="text-gray-500 group-hover/outer:not-group-hover/inner:text-red-700">外側にホバーで赤</p>
+          <p class="text-gray-500 group-hover/inner:text-blue-700">内側にホバーで青</p>
+        </div>
+      </div>
     </div>
   </div>
 
