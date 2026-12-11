@@ -1,5 +1,5 @@
 import '@/services/application/bootstrap/container';
-import '@/services/application/bootstrap/window';
+import './bootstrap/window';
 
 // 動作確認
 
