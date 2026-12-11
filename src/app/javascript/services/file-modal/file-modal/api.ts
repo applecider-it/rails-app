@@ -14,11 +14,7 @@ export async function getFiles(page: number) {
     //images_only: 1,
   };
 
-  const response = await sendApi(
-    'GET',
-    getAppInfo().urls.stored_files,
-    data,
-  );
+  const response = await sendApi('GET', getAppInfo().urls.stored_files, data);
 
   const result = response.data as {
     pagination_meta: PaginationMeta;
@@ -31,9 +27,9 @@ export async function getFiles(page: number) {
 }
 
 /** ファイル登録 */
-export async function createFile(file: File) {
+export async function createFile(file: File | null) {
   const formData = new FormData();
-  formData.append('stored_file[file]', file);
+  if (file) formData.append('stored_file[file]', file);
   formData.append(
     'stored_file[description]',
     'ファイルモーダルから追加されました。',

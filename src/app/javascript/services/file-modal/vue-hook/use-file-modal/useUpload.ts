@@ -20,8 +20,6 @@ export function useUpload(resetList: () => void) {
   };
 
   const uploadFile = async () => {
-    if (!selectedFile.value) return;
-
     setIsLoading(true);
     try {
       await createFile(selectedFile.value);
@@ -38,8 +36,8 @@ export function useUpload(resetList: () => void) {
       setIsLoading(false);
 
       if (error.response?.status === 422) {
-        showToast('アップロード失敗');
         console.error(error.response.data.errors);
+        showToast(error.response.data.errors.file[0], 'alert');
       }
     }
   };

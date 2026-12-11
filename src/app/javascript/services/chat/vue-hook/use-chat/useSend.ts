@@ -3,6 +3,7 @@ import type { Members, PresenceChannel } from 'pusher-js';
 
 import { showToast, setIsLoading } from '@/services/ui/message';
 import { pusher, delimiterString } from '@/services/api/pusher';
+import { firstError } from '@/services/form/error';
 
 import { ChatMessage, PusherUserSending } from '../../types';
 import { sendChatStore } from '../../chat/api';
@@ -78,7 +79,7 @@ export function useSend(room: string) {
       setIsLoading(false);
 
       if (error.response?.status === 422) {
-        showToast(error.response.data.errors.message[0]);
+        showToast(firstError(error.response.data.errors));
       }
     }
   };
