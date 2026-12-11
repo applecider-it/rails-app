@@ -19,9 +19,11 @@ export function useInput(modal: ReturnType<typeof useModal<FileModalValue>>) {
     const isImage = isImageUrl(url);
     modal.value.value = {
       title,
-      fileUrl: url,
-      downloadUrl: url,
-      isImage,
+      attached: {
+        fileUrl: url,
+        downloadUrl: url,
+        isImage,
+      },
     };
     modal.onCommit();
   };

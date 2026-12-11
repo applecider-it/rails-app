@@ -12,9 +12,9 @@ export const addFileToEditor = async (editor: ReturnType<typeof useEditor>) => {
 
   const chain = editor.value.chain().focus();
 
-  if (fileModalValue.isImage) {
+  if (fileModalValue.attached.isImage) {
     chain
-      .setImage({ src: fileModalValue.fileUrl, title: fileModalValue.title })
+      .setImage({ src: fileModalValue.attached.fileUrl, title: fileModalValue.title })
       .run();
     return;
   }
@@ -28,7 +28,7 @@ export const addFileToEditor = async (editor: ReturnType<typeof useEditor>) => {
           {
             type: 'link',
             attrs: {
-              href: fileModalValue.downloadUrl,
+              href: fileModalValue.attached.downloadUrl,
               target: '_blank',
               rel: 'noopener noreferrer',
             },

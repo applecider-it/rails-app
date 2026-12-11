@@ -24,8 +24,8 @@ const list = computed(() => props.fileModal.list);
         <div class="flex flex-wrap gap-1 items-center my-2">
           <template v-for="(file, index) in list.files.value" :key="index">
             <img
-              v-if="file.is_image"
-              :src="file.file_url"
+              v-if="file.attached.is_image"
+              :src="file.attached.file_url"
               :title="file.title"
               class="size-11 object-cover border cursor-pointer"
               @click="list.onSelectFile(file)"

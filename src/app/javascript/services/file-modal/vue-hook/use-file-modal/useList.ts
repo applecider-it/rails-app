@@ -41,9 +41,11 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
     console.log('onSelectImage', cloneJson(file));
     modal.value.value = {
       title: file.title,
-      fileUrl: file.file_url,
-      downloadUrl: file.download_url,
-      isImage: file.is_image,
+      attached: {
+        fileUrl: file.attached.file_url,
+        downloadUrl: file.attached.download_url,
+        isImage: file.attached.is_image,
+      },
     };
     modal.onCommit();
   };

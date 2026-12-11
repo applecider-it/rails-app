@@ -6,13 +6,14 @@ class AdminServices::StoredFileServices::JsonService
   def to_list_json(view_context, stored_files)
     stored_files.map do |stored_file|
       file = stored_file.file
-      attached = file.attached?
 
       stored_file.as_json(only: %i[id title created_at]).merge(
-        file_url: attached ? view_context.rails_blob_path(file, disposition: "inline") : nil,
-        download_url: attached ? view_context.rails_blob_path(file, disposition: "attachment") : nil,
-        is_image: attached && file.image?,
-        file_name: attached ? file.filename.to_s : nil
+        attached: {
+          file_url: view_context.rails_blob_path(file, disposition: "inline"),
+          download_url: view_context.rails_blob_path(file, disposition: "attachment"),
+          is_image: file.image?,
+          file_name: file.filename.to_s
+        }
       )
     end
   end
