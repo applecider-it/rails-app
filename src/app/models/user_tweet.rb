@@ -14,6 +14,9 @@ class UserTweet < ApplicationRecord
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
     return all if keyword.blank?
-    where("content LIKE ?", "%#{sanitize_sql_like(keyword)}%")
+
+    pattern = "%#{sanitize_sql_like(keyword)}%"
+
+    where("user_tweets.content LIKE :q", q: pattern)
   }
 end

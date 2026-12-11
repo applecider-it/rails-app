@@ -8,9 +8,10 @@ class Admin::StoredFilesController < Admin::BaseController
     json_service = AdminServices::StoredFileServices::JsonService.new
 
     page = params[:page]
-    images_only = params[:images_only]
+    @images_only = params[:images_only]
+    @keyword = params[:keyword]
 
-    @stored_files = list_service.get_list(page, images_only)
+    @stored_files = list_service.get_list(page, @images_only == "1", @keyword)
 
     respond_to do |format|
       format.html { render }

@@ -23,7 +23,10 @@ class User < ApplicationRecord
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
     return all if keyword.blank?
-    where("email LIKE ?", "%#{sanitize_sql_like(keyword)}%")
+
+    pattern = "%#{sanitize_sql_like(keyword)}%"
+
+    where("users.email LIKE :q OR users.name LIKE :q", q: pattern)
   }
 
   # ログインユーザーのJSONで出力可能な項目

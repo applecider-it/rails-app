@@ -1,0 +1,8 @@
+<%= form_with url: admin_stored_files_path, method: :get, local: true do |form| %>
+  <%= form.text_field :keyword, value: @keyword, placeholder: "キーワード検索", class: "app-form-input inline-block w-auto" %>
+  <label class="inline-flex items-center gap-1">
+    <%= form.check_box :images_only, { checked: @images_only == "1" }, "1", nil %>
+    画像のみ
+  </label>
+  <%= form.submit "検索", class: "app-btn-primary inline-block w-auto" %>
+<% end %>

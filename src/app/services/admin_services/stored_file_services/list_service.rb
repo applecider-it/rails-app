@@ -3,10 +3,11 @@
 # ファイル一覧関連管理
 class AdminServices::StoredFileServices::ListService
   # 一覧取得
-  def get_list(page, images_only)
+  def get_list(page, images_only, keyword)
     @stored_files = StoredFile
       .includes([ :file_attachment ])
       .order(id: :desc)
+      .search_by_keyword(keyword)
       .page(page)
       .per(3)
 

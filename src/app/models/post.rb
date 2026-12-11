@@ -5,10 +5,11 @@ class Post < ApplicationRecord
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
     return all if keyword.blank?
+
+    pattern = "%#{sanitize_sql_like(keyword)}%"
+
     where(
-      "(title LIKE ? OR body LIKE ?)",
-      "%#{sanitize_sql_like(keyword)}%",
-      "%#{sanitize_sql_like(keyword)}%"
+      "posts.title LIKE :q OR posts.body LIKE :q", q: pattern
     )
   }
 
