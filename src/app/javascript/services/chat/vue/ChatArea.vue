@@ -8,7 +8,7 @@ const props = defineProps<{
 const chat = useChat(props.room);
 
 // ref用に展開
-const { inputRef } = chat;
+const { inputRef } = chat.send;
 </script>
 
 <template>
@@ -19,19 +19,19 @@ const { inputRef } = chat;
         type="text"
         class="app-form-input"
         style="max-width: 30rem"
-        v-model="chat.message.value"
+        v-model="chat.send.message.value"
         placeholder="Message"
-        @keydown="chat.onKeydown"
+        @keydown="chat.send.onKeydown"
       />
 
-      <button @click="chat.sendMessage" class="app-btn-primary">Send</button>
+      <button @click="chat.send.sendMessage" class="app-btn-primary">Send</button>
     </div>
 
     <div
       class="h-72 my-5 overflow-y-scroll border p-3 border-cyan-600 shadow-xl"
     >
       <ul class="space-y-3">
-        <li v-for="(msg, index) in chat.reversedMessages.value" :key="index">
+        <li v-for="(msg, index) in chat.send.reversedMessages.value" :key="index">
           {{ msg.message }}
           <span class="ml-3 text-sm text-gray-500">
             by {{ msg.user.name }}
@@ -46,7 +46,7 @@ const { inputRef } = chat;
         class="border border-red-200 p-2 h-40 mt-2 overflow-y-scroll shadow-xl"
       >
         <ul class="space-y-3">
-          <li v-for="(user, index) in chat.userList.value" :key="index">
+          <li v-for="(user, index) in chat.users.userList.value" :key="index">
             {{ user.name }}
           </li>
         </ul>
