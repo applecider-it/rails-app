@@ -87,7 +87,7 @@ class DataServices::PaginationService
   private_class_method :get_pages
 
   # ライブラリーを使い、ページリンクを生成
-  # 
+  #
   # scope, optionsはget_pagesと同じ
   def self.get_pages_by_lib(scope, template, **options)
     paginator = Kaminari::Helpers::Paginator.new(
