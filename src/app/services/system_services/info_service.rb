@@ -4,7 +4,7 @@
 class SystemServices::InfoService
   # ログインユーザーのJSONで出力可能な項目
   #
-  # <meta name="user" で利用するハッシュを返す
+  # <meta name="app-user" で利用するハッシュを返す
   def self.meta_user(user)
     user.as_json(only: %i[id name])
   end

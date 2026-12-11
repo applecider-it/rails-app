@@ -71,6 +71,10 @@ class DataServices::PaginationService
   # ページリンクを生成
   #
   # 変な構造になっている理由は、ライブラリーと同じ構造を再現してるから
+  #
+  # scope:    Kaminariでページング済みのリレーション
+  # options:  window / inner_window / outer_window / left / right
+  #           （省略時は Kaminari.config の値を使用）
   def self.get_pages(scope, **options)
     paginator = PaginatorForPagelink.new(
       current_page: scope.current_page,
@@ -83,6 +87,8 @@ class DataServices::PaginationService
   private_class_method :get_pages
 
   # ライブラリーを使い、ページリンクを生成
+  # 
+  # scope, optionsはget_pagesと同じ
   def self.get_pages_by_lib(scope, template, **options)
     paginator = Kaminari::Helpers::Paginator.new(
       template,

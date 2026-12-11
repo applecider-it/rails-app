@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# スライドエディターのデータ管理（ダミー）
-class SlideEditorServices::StoreService
+# スライドエディターの管理（ダミー）
+class DevelopmentServices::SlideEditorService
   # ダミーデータの保存場所
   def self.file_path = Rails.root.join("tmp", "slide_editor.json")
 

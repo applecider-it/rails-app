@@ -1,10 +1,6 @@
 # Kaminari::Helpers::Paginator に相当するページリンク生成専用のクラス
 #
 # Kaminari::Helpers::Paginator には依存せず、同じ構造を自前で持つ。
-#
-# scope:    Kaminariでページング済みのリレーション
-# options:  window / inner_window / outer_window / left / right
-#           （省略時は Kaminari.config の値を使用）
 class DataServices::PaginationService::PaginatorForPagelink
   def initialize(current_page:, total_pages:, window: nil,
                   outer_window: Kaminari.config.outer_window,

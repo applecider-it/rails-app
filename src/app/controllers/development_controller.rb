@@ -107,7 +107,7 @@ class DevelopmentController < ApplicationController
 
   # スライドエディター動作確認 (Load)
   def slide_editor_test_load
-    store_service = SlideEditorServices::StoreService.new
+    store_service = DevelopmentServices::SlideEditorService.new
 
     # sleep 1 # JS動作確認用
 
@@ -116,7 +116,7 @@ class DevelopmentController < ApplicationController
 
   # スライドエディター動作確認 (Save)
   def slide_editor_test_save
-    store_service = SlideEditorServices::StoreService.new
+    store_service = DevelopmentServices::SlideEditorService.new
 
     content = params[:content]
 

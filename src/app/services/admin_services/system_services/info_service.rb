@@ -4,7 +4,7 @@
 class AdminServices::SystemServices::InfoService
   # ログイン管理者ユーザーのJSONで出力可能な項目
   #
-  # <meta name="admin-user" で利用するハッシュを返す
+  # <meta name="app-admin-user" で利用するハッシュを返す
   def self.meta_admin_user(admin_user)
     admin_user.as_json(only: %i[id email])
   end
