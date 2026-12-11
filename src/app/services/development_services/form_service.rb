@@ -2,9 +2,19 @@
 
 # 開発者向けページのFormテスト管理
 class DevelopmentServices::FormService
+  class DevelopmentServicesFormServiceTestForm
+    include ActiveModel::Model
+
+    attr_accessor :list_val, :radio_val, :datetime_val
+
+    validates :list_val, presence: true
+    validates :radio_val, presence: true
+    validates :datetime_val, presence: true
+  end
+
   # テスト用フォームデータ
   def form_data
-    form = TestForm.new
+    form = DevelopmentServicesFormServiceTestForm.new
     form.list_val = 2
     form.radio_val = "val1"
     form.datetime_val = "2026-02-15T14:30"
