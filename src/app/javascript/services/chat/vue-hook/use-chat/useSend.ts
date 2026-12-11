@@ -79,6 +79,7 @@ export function useSend(room: string) {
       setIsLoading(false);
 
       if (error.response?.status === 422) {
+        console.error(error.response.data.errors);
         showToast(firstError(error.response.data.errors));
       }
     }
