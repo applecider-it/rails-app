@@ -7,6 +7,10 @@ class ChatServices::PusherService
     channel_id = PusherChannelServices::ChatChannelService.channel_id(room)
     p("ChatServices::PusherService::broadcast channel_id", channel_id)
 
+    authenticate_service = ChatServices::AuthenticateService.new
+
+    raise ArgumentError, "チャットブロードキャスト権限エラー" unless authenticate_service.check_authenticate(user, room)
+
     Pusher.trigger(
       channel_id,
       "new-message",

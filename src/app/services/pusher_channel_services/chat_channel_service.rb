@@ -16,9 +16,7 @@ class PusherChannelServices::ChatChannelService
     p("PusherChannelServices::ChatChannelService::check_authenticate user", user)
     p("PusherChannelServices::ChatChannelService::check_authenticate room", room)
 
-    # 必要に応じて、ここに、権限関連のロジックを追加
-
-    # false
-    true
+    authenticate_service = ChatServices::AuthenticateService.new
+    authenticate_service.check_authenticate(user, room)
   end
 end
