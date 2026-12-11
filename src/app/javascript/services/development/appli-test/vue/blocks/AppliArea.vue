@@ -3,7 +3,9 @@
 
 import { useAppli } from '@/services/appli/vue-hook/useAppli';
 
-const { pwa } = useAppli();
+const { isActive } = useAppli((flg) => {
+  console.log('アプリフラグが変更されました。', flg);
+});
 </script>
 
 <template>
@@ -11,7 +13,7 @@ const { pwa } = useAppli();
     <h3 class="app-h3">アプリ動作確認(Vue)</h3>
 
     <div class="my-10 p-10 border-4">
-      <div v-if="pwa">アプリで起動</div>
+      <div v-if="isActive">アプリで起動</div>
       <div v-else>ブラウザで起動</div>
     </div>
 
