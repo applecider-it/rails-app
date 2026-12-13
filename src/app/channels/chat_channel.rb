@@ -1,37 +1,21 @@
 # チャットチャンネル
 class ChatChannel < ApplicationCable::Channel
-  # ActionCable のストリーム名
-  private def stream_name = DevelopmentServices::ActioncableService.get_channel_id(@room)
-
   # クライアントがチャンネルを購読したとき
   def subscribed
+    actioncable_service = DevelopmentServices::ActioncableService.new
+
     @room = params[:room]
 
     # この部屋のブロードキャストを受信できるようにする
-    stream_from stream_name
+    stream_from actioncable_service.get_channel_id(@room)
 
-    broadcast_presence("subscribed")
+    actioncable_service.broadcast_presence(@room, "subscribed", current_user)
   end
 
   # クライアントが購読解除・切断したとき
   def unsubscribed
-    broadcast_presence("unsubscribed")
-  end
+    actioncable_service = DevelopmentServices::ActioncableService.new
 
-  # 入退室イベントを部屋の全員に配信
-  #
-  # type: "subscribed" または "unsubscribed"
-  private def broadcast_presence(type)
-    user = current_user
-    ActionCable.server.broadcast(
-      stream_name,
-      {
-        type: type,
-        data: {
-          id: user.id,
-          name: user.name
-        }
-      }
-    )
+    actioncable_service.broadcast_presence(@room, "unsubscribed", current_user)
   end
 end
