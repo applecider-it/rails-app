@@ -2,14 +2,7 @@
 
 class PusherChannelServices::ChatChannelService
   # ベースのチャンネルID
-  def self.base_channel_id
-    "presence-rails-chat-channel"
-  end
-
-  # チャンネルID
-  def self.channel_id(room)
-    "#{base_channel_id}#{WebsocketServices::PusherService.delimiter_string}#{room}"
-  end
+  def base_channel_id = ChatServices::PusherService.new.base_channel_id
 
   # 権限確認
   def check_authenticate(user, room)

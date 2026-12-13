@@ -32,11 +32,12 @@ class WebsocketServices::PusherService
     p("PusherService::check_authenticate channel", channel)
     p("PusherService::check_authenticate channel_detail", channel_detail)
 
-    if PusherChannelServices::ChatChannelService.base_channel_id == channel
+    chat_channel_service = PusherChannelServices::ChatChannelService.new
+
+    if chat_channel_service.base_channel_id == channel
       # チャットの場合
 
-      pusher_service = PusherChannelServices::ChatChannelService.new
-      return pusher_service.check_authenticate(user, channel_detail)
+      return chat_channel_service.check_authenticate(user, channel_detail)
     end
 
     false
