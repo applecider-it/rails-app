@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-
 import type { useFileModal } from '../../vue-hook/useFileModal';
 
 interface Props {
@@ -9,7 +7,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const input = computed(() => props.fileModal.input);
+const { inputValue, onInputCommit } = props.fileModal.input;
 </script>
 
 <template>
@@ -17,17 +15,9 @@ const input = computed(() => props.fileModal.input);
 
   <div class="my-4 flex flex-wrap gap-1 items-center">
     <div>URL:</div>
-    <input
-      type="text"
-      class="app-form-input w-auto"
-      v-model="input.inputValue.value"
-    />
+    <input type="text" class="app-form-input w-auto" v-model="inputValue" />
 
-    <button
-      @click="input.onInputCommit"
-      class="app-btn-primary mr-2"
-      type="button"
-    >
+    <button @click="onInputCommit" class="app-btn-primary mr-2" type="button">
       決定
     </button>
   </div>
