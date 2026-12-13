@@ -7,8 +7,6 @@
     editor,
     editor.dataset.val,
     (val) => {
-      console.log('結果', val);
-
       document.getElementById('post_body').value = val;
 
       window.App.funcs.setIsDirty(true);

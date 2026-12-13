@@ -13,7 +13,7 @@ function init() {
       }
     });
 
-    console.log('checkFormChanges init');
+    traceLog('checkFormChanges init');
 
     isInit = true;
   }
@@ -30,7 +30,7 @@ function init() {
 export function checkFormChanges(form: HTMLFormElement, options: any = {}) {
   const clearOnly = !!options?.clearOnly;
 
-  console.log('checkFormChanges setup', { options, clearOnly });
+  traceLog('checkFormChanges setup', { options, clearOnly });
 
   init();
 
@@ -39,14 +39,14 @@ export function checkFormChanges(form: HTMLFormElement, options: any = {}) {
 
     // 変更時に変更監視フラグを有効化
     form.addEventListener('change', () => {
-      console.log('checkFormChanges on');
+      traceLog('checkFormChanges on');
       isDirty = true;
     });
   }
 
   // 送信時に変更監視フラグを無効化
   form.addEventListener('submit', () => {
-    console.log('checkFormChanges off');
+    traceLog('checkFormChanges off');
     isDirty = false;
   });
 }

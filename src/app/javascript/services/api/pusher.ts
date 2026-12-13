@@ -5,7 +5,7 @@ import { csrfToken } from './http';
 
 const pusherConf = getAppInfo().pusher;
 
-console.log('pusherConf', pusherConf);
+traceLog('pusherConf', pusherConf);
 
 // Pusher(soketi) 接続
 export const pusher = new Pusher(pusherConf.key, {

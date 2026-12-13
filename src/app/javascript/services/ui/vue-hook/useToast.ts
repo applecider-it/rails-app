@@ -23,7 +23,7 @@ export function useToast() {
 
   /** Top位置更新 */
   const updateTop = () => {
-    //console.log('updateTop');
+    //traceLog('updateTop');
     const header = getAppHeader();
     if (!header) return;
     const bottom = header.getBoundingClientRect().bottom;

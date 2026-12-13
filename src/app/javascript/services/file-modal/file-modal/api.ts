@@ -1,10 +1,6 @@
 import { sendApi } from '@/services/api/http';
 import { getAppInfo } from '@/services/application/application';
 
-import { PaginationMeta } from '@/services/ui/types';
-
-import { StoredFile } from '../types';
-
 /** ファイル取得 */
 export async function getFiles(page: number) {
   traceLog('getFiles', { page });
@@ -13,14 +9,10 @@ export async function getFiles(page: number) {
 
   const response = await sendApi('GET', getAppInfo().urls.stored_files, data);
 
-  const result = response.data as {
-    pagination_meta: PaginationMeta;
-    stored_files: StoredFile[];
-  };
+  traceLog('getFiles response', response);
+  traceLog('getFiles response.data', response.data);
 
-  traceLog('getFiles result', result);
-
-  return result;
+  return response;
 }
 
 /** ファイル登録 */
@@ -32,7 +24,7 @@ export async function createFile(file: File | null) {
     'ファイルモーダルから追加されました。',
   );
 
-  const result = await sendApi(
+  const response = await sendApi(
     'POST',
     getAppInfo().urls.stored_files,
     formData,
@@ -41,6 +33,6 @@ export async function createFile(file: File | null) {
     },
   );
 
-  console.log('result', result);
-  console.log('result.data', result.data);
+  traceLog('createFile response', response);
+  traceLog('createFile response.data', response.data);
 }

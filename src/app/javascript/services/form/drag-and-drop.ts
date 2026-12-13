@@ -16,13 +16,13 @@ export const setupFileDragAndDrop = (
 
   // dropZone がクリックされたら、target のクリックイベントを起動
   dropZone.addEventListener('click', () => {
-    console.log('setupFileDragAndDrop click');
+    traceLog('setupFileDragAndDrop click');
     target.click();
   });
 
   // ファイルが選択されたときの処理など
   target.addEventListener('change', (e) => {
-    console.log('setupFileDragAndDrop change');
+    traceLog('setupFileDragAndDrop change');
     const input = e.target as HTMLInputElement;
     const files: FileList | null = input.files;
 
@@ -71,7 +71,7 @@ export const setupFileDragAndDrop = (
   dropZone.addEventListener(
     'drop',
     (e: Event) => {
-      console.log('setupFileDragAndDrop drop');
+      traceLog('setupFileDragAndDrop drop');
       const dragEvent = e as DragEvent;
       const dt = dragEvent.dataTransfer;
       if (!dt) return;

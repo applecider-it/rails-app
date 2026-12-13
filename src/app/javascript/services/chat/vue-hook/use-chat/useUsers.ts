@@ -26,7 +26,7 @@ export function useUsers() {
     const exists = userList.value.some((u) => u.id === user.id);
 
     if (!exists) {
-      console.log('push user', user);
+      traceLog('push user', user);
       userList.value.push(user);
 
       showToast(`${user.name}さんが、入室しました。`);

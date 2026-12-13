@@ -5,7 +5,7 @@ export async function sendTweet(content: string) {
   const data = { content };
 
   const response = await sendApi('POST', '/tweets', data);
-  console.log('response.data', response.data);
+  traceLog('response.data', response.data);
   return response.data;
 }
 

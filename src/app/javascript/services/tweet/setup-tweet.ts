@@ -12,7 +12,7 @@ const el = document.getElementById('tweet-root');
 if (el) {
   const all = JSON.parse(el.dataset.all as string) as Props;
 
-  console.log(all);
+  traceLog(all);
 
   createApp(TweetArea, {}).mount(el);
 }

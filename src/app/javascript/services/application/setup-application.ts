@@ -6,12 +6,12 @@ import './bootstrap/pwa';
 
 // 動作確認
 
-console.log('application init');
+traceLog('application init');
 
 import { getCurrentUser, getAppInfo } from './application';
 
 const user = getCurrentUser();
 const appInfo = getAppInfo();
 
-console.log('user', user);
-console.log('appInfo', appInfo);
+traceLog('user', user);
+traceLog('appInfo', appInfo);

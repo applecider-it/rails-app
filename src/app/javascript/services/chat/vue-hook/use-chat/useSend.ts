@@ -33,7 +33,7 @@ export function useSend(room: string) {
     });
 
     channel.bind('new-message', (data: ChatMessage) => {
-      console.log('受信:', data);
+      traceLog('受信:', data);
       messages.value.push(data);
     });
 

@@ -21,10 +21,14 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
   /** ファイルを設定 */
   const setFiles = async () => {
     setIsLoading(true);
-    const result = await getFiles(page.value);
+    const response = await getFiles(page.value);
+    const result = response.data as {
+      pagination_meta: PaginationMeta;
+      stored_files: StoredFile[];
+    };
     setIsLoading(false);
 
-    console.log({ result });
+    traceLog({ result });
 
     files.value = result.stored_files;
     paginationMeta.value = result.pagination_meta;
@@ -38,7 +42,7 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
 
   /** ファイル選択時 */
   const onSelectFile = (file: StoredFile) => {
-    console.log('onSelectImage', cloneJson(file));
+    traceLog('onSelectImage', cloneJson(file));
     modal.value.value = {
       title: file.title,
       attached: {

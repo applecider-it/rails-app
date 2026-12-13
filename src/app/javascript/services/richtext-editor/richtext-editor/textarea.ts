@@ -22,7 +22,7 @@ export async function getEditorHtmlWithSelection(editor: Editor) {
   // 選択範囲の開始位置と終了位置（ProseMirror 独自の位置）を取得
   const { from, to } = state.selection;
 
-  //console.log({ from, to });
+  //traceLog({ from, to });
 
   // 選択の両端が「テキストを置ける場所（段落など）」かどうか。
   // 画像のノード選択や全選択だと、両端が doc 直下になり false になる。

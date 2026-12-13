@@ -1,4 +1,4 @@
-import { ref, onMounted, nextTick } from 'vue';
+import { ref, nextTick } from 'vue';
 
 import { setIsLoading, showToast } from '@/services/ui/message';
 
@@ -13,10 +13,6 @@ export function useNew(refreshList: ReturnType<typeof useList>['refreshList']) {
   const content = ref<string>('');
   const errors = ref<Errors>({});
   const textareaRef = ref<HTMLTextAreaElement | null>(null);
-
-  onMounted(() => {
-    console.log('init new');
-  });
 
   /** 送信 */
   const onSubmit = async () => {

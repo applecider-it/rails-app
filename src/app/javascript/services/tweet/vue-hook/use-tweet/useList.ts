@@ -32,7 +32,7 @@ export function useList() {
     const data = await getList(page.value, keyword.value);
     isLoading.value = false;
 
-    console.log('refreshList', data);
+    traceLog('refreshList', data);
 
     const tweets: Tweet[] = data.tweets;
 
@@ -56,7 +56,7 @@ export function useList() {
   };
 
   const changePage = async (p: number) => {
-    console.log('changePage', p);
+    traceLog('changePage', p);
 
     page.value = p;
 

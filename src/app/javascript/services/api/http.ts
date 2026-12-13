@@ -54,7 +54,7 @@ export async function sendApi(
     ...(upperMethod === 'GET' ? { params: data } : { data }),
   };
 
-  console.log('sendApi', { config });
+  traceLog('sendApi', { config });
 
   const response = await axios.request(config);
 

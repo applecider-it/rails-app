@@ -15,7 +15,7 @@ export function useAppli(callback: (flg: boolean) => void) {
   const mediaQuery = window.matchMedia('(display-mode: standalone)');
 
   const callbackRefresh = (e: MediaQueryListEvent) => {
-    console.log('useAppli::callbackRefresh');
+    traceLog('useAppli::callbackRefresh');
 
     pwa.value = isPWA();
 
@@ -29,13 +29,13 @@ export function useAppli(callback: (flg: boolean) => void) {
   };
 
   onMounted(() => {
-    console.log('useAppli::onMounted');
+    traceLog('useAppli::onMounted');
 
     mediaQuery.addEventListener('change', callbackRefresh);
   });
 
   onUnmounted(() => {
-    console.log('useAppli::onUnmounted');
+    traceLog('useAppli::onUnmounted');
 
     mediaQuery.removeEventListener('change', callbackRefresh);
   });
