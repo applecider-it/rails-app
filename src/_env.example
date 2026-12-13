@@ -1,5 +1,8 @@
 # "でくくると、--env-file .envでは機能しないので注意
 
+# Vite用
+VITE_DEBUG=true
+
 # Pusher関連
 
 # Soketi(開発環境向け)

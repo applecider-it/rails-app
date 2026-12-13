@@ -387,3 +387,7 @@ bundle update addressable bcrypt net-ssh puma rack websocket-driver --conservati
 https://dashboard.pusher.com/
 
 
+-----------------------------------
+
+npm i -D unplugin-auto-import
+

@@ -7,12 +7,9 @@ import { StoredFile } from '../types';
 
 /** ファイル取得 */
 export async function getFiles(page: number) {
-  console.log('getFiles', { page });
+  traceLog('getFiles', { page });
 
-  const data = {
-    page,
-    //images_only: 1,
-  };
+  const data = { page };
 
   const response = await sendApi('GET', getAppInfo().urls.stored_files, data);
 
@@ -21,7 +18,7 @@ export async function getFiles(page: number) {
     stored_files: StoredFile[];
   };
 
-  console.log('getFiles result', result);
+  traceLog('getFiles result', result);
 
   return result;
 }
