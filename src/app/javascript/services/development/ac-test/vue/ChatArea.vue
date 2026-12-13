@@ -8,7 +8,17 @@ import { sendApi } from '@/services/api/http';
 import { getCurrentUser } from '@/services/application/application';
 import { User } from '@/services/application/types';
 
-import { ChatMessage, ChatUser } from '../types';
+/** チャットユーザー */
+export type ChatUser = {
+  id: number;
+  name: string;
+};
+
+/** チャットメッセージ */
+export type ChatMessage = {
+  message: string;
+  user: ChatUser;
+};
 
 const props = defineProps<{
   room: string;
