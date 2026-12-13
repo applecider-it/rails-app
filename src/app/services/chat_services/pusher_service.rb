@@ -12,8 +12,24 @@ class ChatServices::PusherService
     "#{base_channel_id}#{WebsocketServices::PusherService.delimiter_string}#{room}"
   end
 
+  # メッセージをブロードキャスト
+  def broadcast_message(room, message, user)
+    broadcast(
+      room,
+      user,
+      "new-message",
+      {
+        message: message,
+        user: {
+          id: user.id,
+          name: user.name
+        }
+      }
+    )
+  end
+
   # ブロードキャスト
-  def broadcast(room, message, user)
+  private def broadcast(room, user, type, data)
     channel_id = get_channel_id(room)
     p("ChatServices::PusherService::broadcast channel_id", channel_id)
 
@@ -23,14 +39,8 @@ class ChatServices::PusherService
 
     Pusher.trigger(
       channel_id,
-      "new-message",
-      {
-        message: message,
-        user: {
-          id: user.id,
-          name: user.name
-        }
-      }
+      type,
+      data
     )
   end
 end
