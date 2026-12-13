@@ -39,7 +39,7 @@ export function getAppInfo(): AppInfo {
 
 /** アプリケーション用ヘッダー */
 export const getAppHeader = (): HTMLElement | null => {
-  return document.querySelector<HTMLElement>('header#app-layout-header');
+  return document.getElementById('app-layout-header');
 };
 
 /** 共通JSの初期化 */
