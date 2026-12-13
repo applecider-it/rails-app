@@ -163,7 +163,7 @@ class DevelopmentController < ApplicationController
   def ac_test_store
     actioncable_service = DevelopmentServices::ActioncableService.new
 
-    actioncable_service.broadcast(params[:room], params[:message], current_user)
+    actioncable_service.broadcast_message(params[:room], params[:message], current_user)
   end
 
   # ActionCableテストの存在確認の送信

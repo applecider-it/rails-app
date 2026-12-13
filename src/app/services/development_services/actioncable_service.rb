@@ -11,12 +11,10 @@ class DevelopmentServices::ActioncableService
     name: user.name
   }
 
-  # ブロードキャスト
-  def broadcast(room, message, user)
-    channel_id = get_channel_id(room)
-    p("store_ac channel_id", channel_id)
-    ActionCable.server.broadcast(
-      channel_id,
+  # メッセージをブロードキャスト
+  def broadcast_message(room, message, user)
+    broadcast(
+      room,
       {
         type: "message",
         data: {
@@ -29,10 +27,8 @@ class DevelopmentServices::ActioncableService
 
   # 存在確認のブロードキャスト
   def broadcast_stay(room, user)
-    channel_id = get_channel_id(room)
-    p("store_ac channel_id", channel_id)
-    ActionCable.server.broadcast(
-      channel_id,
+    broadcast(
+      room,
       {
         type: "stay",
         data: chat_user(user)
@@ -44,14 +40,22 @@ class DevelopmentServices::ActioncableService
   #
   # type: "subscribed" または "unsubscribed"
   def broadcast_presence(room, type, user)
-    channel_id = get_channel_id(room)
-    p("store_ac channel_id", channel_id)
-    ActionCable.server.broadcast(
-      channel_id,
+    broadcast(
+      room,
       {
         type: type,
         data: chat_user(user)
       }
+    )
+  end
+
+  # ブロードキャスト
+  private def broadcast(room, data)
+    channel_id = get_channel_id(room)
+    p("chat broadcast channel_id", channel_id)
+    ActionCable.server.broadcast(
+      channel_id,
+      data
     )
   end
 end
