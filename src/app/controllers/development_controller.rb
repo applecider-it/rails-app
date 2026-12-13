@@ -166,6 +166,13 @@ class DevelopmentController < ApplicationController
     actioncable_service.broadcast(params[:room], params[:message], current_user)
   end
 
+  # ActionCableテストの存在確認の送信
+  def ac_test_stay
+    actioncable_service = DevelopmentServices::ActioncableService.new
+
+    actioncable_service.broadcast_stay(params[:room], current_user)
+  end
+
   # アプリテスト
   def appli_test
   end

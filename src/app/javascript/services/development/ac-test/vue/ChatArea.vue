@@ -24,10 +24,11 @@ const props = defineProps<{
   room: string;
 }>();
 
-const user = getCurrentUser() as User;
+const curretUser = getCurrentUser() as User;
 
 const message = ref<string>('');
 const messages = ref<ChatMessage[]>([]);
+const userList = ref<ChatUser[]>([]);
 
 const connectAc = () => {
   console.log('this.room', props.room);
@@ -52,15 +53,32 @@ const onMessage = (data: any) => {
   if (data.type === 'message') {
     messages.value.push(data.data as ChatMessage);
   } else if (data.type === 'subscribed') {
-    if (data.data.id !== user.id) {
-      const user = data.data as ChatUser;
+    const user = data.data as ChatUser;
+
+    addIfNotExists(user);
+
+    if (data.data.id !== curretUser.id)
       showToast(`${user.name}さんが、入室しました。`);
-    }
+    if (data.data.id !== curretUser.id) sendStay();
   } else if (data.type === 'unsubscribed') {
-    if (data.data.id !== user.id) {
+    if (data.data.id !== curretUser.id) {
       const user = data.data as ChatUser;
+      userList.value = userList.value.filter((u) => u.id !== user.id);
+
       showToast(`${user.name}さんが、退室しました。`);
     }
+  } else if (data.type === 'stay') {
+    const user = data.data as ChatUser;
+    addIfNotExists(user);
+  }
+};
+
+const addIfNotExists = (user: ChatUser) => {
+  const exists = userList.value.some((u) => u.id === user.id);
+
+  if (!exists) {
+    console.log('push user', user);
+    userList.value.push(user);
   }
 };
 
@@ -85,6 +103,18 @@ const sendMessage = async () => {
 
   console.log('response.data', response.data);
   message.value = '';
+};
+
+/** 滞在確認送信 */
+const sendStay = async () => {
+  const data: any = { room: props.room };
+  console.log(data);
+
+  const url = '/development/ac_test_stay';
+
+  const response = await sendApi('POST', url, data);
+
+  console.log('response.data', response.data);
 };
 
 onMounted(() => {
@@ -118,6 +148,19 @@ onMounted(() => {
           </span>
         </li>
       </ul>
+    </div>
+
+    <div class="mt-7">
+      <div class="text-sm">ユーザー</div>
+      <div
+        class="border border-red-200 p-2 h-40 mt-2 overflow-y-scroll shadow-xl"
+      >
+        <ul class="space-y-3">
+          <li v-for="(user, index) in userList" :key="index">
+            {{ user.name }}
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
