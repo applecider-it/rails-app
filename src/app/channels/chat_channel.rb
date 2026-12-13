@@ -1,7 +1,7 @@
 # チャットチャンネル
 class ChatChannel < ApplicationCable::Channel
   # ActionCable のストリーム名
-  private def stream_name = "chat_channel.#{@room}"
+  private def stream_name = DevelopmentServices::ActioncableService.get_channel_id(@room)
 
   # クライアントがチャンネルを購読したとき
   def subscribed

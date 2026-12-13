@@ -30,6 +30,7 @@ const message = ref<string>('');
 const messages = ref<ChatMessage[]>([]);
 const userList = ref<ChatUser[]>([]);
 
+/** ActionCable接続 */
 const connectAc = () => {
   console.log('this.room', props.room);
 
@@ -50,30 +51,32 @@ const connectAc = () => {
 /** ActionCableメッセージ受信 */
 const onMessage = (data: any) => {
   console.log('受信:', data);
-  if (data.type === 'message') {
+  if (data.type === 'message') {  // メッセージ
     messages.value.push(data.data as ChatMessage);
-  } else if (data.type === 'subscribed') {
+  } else if (data.type === 'subscribed') {  // 自分を含めて接続時
     const user = data.data as ChatUser;
 
-    addIfNotExists(user);
+    addUserIfNotExists(user);
 
-    if (data.data.id !== curretUser.id)
+    if (data.data.id !== curretUser.id) {
       showToast(`${user.name}さんが、入室しました。`);
-    if (data.data.id !== curretUser.id) sendStay();
-  } else if (data.type === 'unsubscribed') {
+      sendStay();
+    }
+  } else if (data.type === 'unsubscribed') {  // 自分を含めて接続時
     if (data.data.id !== curretUser.id) {
       const user = data.data as ChatUser;
       userList.value = userList.value.filter((u) => u.id !== user.id);
 
       showToast(`${user.name}さんが、退室しました。`);
     }
-  } else if (data.type === 'stay') {
+  } else if (data.type === 'stay') {  // 存在確認
     const user = data.data as ChatUser;
-    addIfNotExists(user);
+    addUserIfNotExists(user);
   }
 };
 
-const addIfNotExists = (user: ChatUser) => {
+/** 存在していない場合はユーザー追加 */
+const addUserIfNotExists = (user: ChatUser) => {
   const exists = userList.value.some((u) => u.id === user.id);
 
   if (!exists) {

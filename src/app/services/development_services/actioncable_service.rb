@@ -4,11 +4,12 @@ require "redis"
 
 # 開発者向けページのActionCable管理
 class DevelopmentServices::ActioncableService
-  def get_channel_id(room) = "chat_channel.#{room}"
+  # チャンネルID
+  def self.get_channel_id(room) = "chat_channel.#{room}"
 
   # ブロードキャスト
   def broadcast(room, message, user)
-    channel_id = get_channel_id(room)
+    channel_id = self.class.get_channel_id(room)
     p("store_ac channel_id", channel_id)
     ActionCable.server.broadcast(
       channel_id,
@@ -27,7 +28,7 @@ class DevelopmentServices::ActioncableService
 
   # 存在確認のブロードキャスト
   def broadcast_stay(room, user)
-    channel_id = get_channel_id(room)
+    channel_id = self.class.get_channel_id(room)
     p("store_ac channel_id", channel_id)
     ActionCable.server.broadcast(
       channel_id,
