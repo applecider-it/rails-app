@@ -8,12 +8,14 @@ class DevelopmentServices::JobService
   # 開始
   def start(user)
     percent(user, 0)
+
     SampleJob.perform_later(user)
   end
 
   # パーセント更新
   def percent(user, percent)
     redis = DataServices::RedisService.get_redis
+
     redis.set(redis_key(user), {
       percent: percent,
     }.to_json)
@@ -22,22 +24,38 @@ class DevelopmentServices::JobService
   # 状態確認
   def check(user)
     redis = DataServices::RedisService.get_redis
+
     json = redis.get(redis_key(user))
 
+    # 開始フラグ trueの場合は、開始していい状態
     start = false
+    # 経過パーセント
+    # Jsonがないときは、0
     percent = 0
 
     if json
+      # Jsonがあるとき
+      # 
+      # ジョブが実行中
+      # ジョブが途中で落ちてRedisだけ残っている状態
+      
       data = JSON.parse(json)
+
       Rails.logger.info "Redis: #{data.inspect}"
 
       percent = data["percent"]
 
+      # 100%以上になったら終了
       if percent >= 100
         redis.del(redis_key(user))
         start = true
       end
     else
+      # Jsonがないとき
+      # 
+      # ジョブが起動していない
+      # Redisだけ消えている
+
       start = true
     end
 
