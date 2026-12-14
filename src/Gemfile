@@ -106,4 +106,6 @@ group :development, :test do
   gem "bundler-audit", require: false
 end
 
-gem "sidekiq"
+group :development do
+  gem "sidekiq"
+end

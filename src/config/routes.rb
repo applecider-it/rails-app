@@ -111,4 +111,9 @@ Rails.application.routes.draw do
 
   # ジョブ管理
   mount MissionControl::Jobs::Engine, at: "/admin_secret_jobs"
+
+  if Rails.env.development?
+    # 開発環境用ジョブ管理
+    mount Sidekiq::Web => "/sidekiq"
+  end
 end

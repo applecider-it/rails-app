@@ -235,9 +235,21 @@ npx vitest run app/javascript/tests/
 
 ジョブ
 
-開発環境では、asyncで動くためbin/jobsは必要ない
+開発環境用
 
-bin/jobsはDBキューを動かすものなので、開発環境ではエラーになる
+bundle exec sidekiq
+
+ジョブ管理
+
+http://localhost:3000/sidekiq
+
+admin / secret
+
+テスト環境
+
+asyncで動くためbin/jobsは必要ない
+
+bin/jobsはDBキューを動かすものなので、開発環境、テスト環境ではエラーになる
 
 -----------------------------------
 
