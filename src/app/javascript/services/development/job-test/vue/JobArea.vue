@@ -11,10 +11,7 @@ const percent = ref(0);
 
 /** 開始 */
 const startJob = async () => {
-  if (!enable.value) {
-    showToast('ジョブが実行中です。', 'alert');
-    return;
-  }
+  if (!enable.value) return;
 
   enable.value = false;
   percent.value = 0;
