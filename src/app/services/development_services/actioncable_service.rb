@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 # 開発者向けページのActionCable管理
+#
+# ActionCableはPusherみたいにユーザー管理ができないので、この手順で対応している。
+#
+# 新規ユーザー: 接続ブロードキャスト
+# 既存ユーザー: 接続ブロードキャスト受信 -> 存在確認API -> 存在確認のブロードキャスト
+# 新規ユーザー: 存在確認のブロードキャスト受信 -> ユーザー一覧に反映
 class DevelopmentServices::ActioncableService
   # チャンネルID
   def get_channel_id(room) = "chat_channel.#{room}"
