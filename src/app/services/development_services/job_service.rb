@@ -14,18 +14,14 @@ class DevelopmentServices::JobService
 
   # パーセント更新
   def percent(user, percent)
-    redis = DataServices::RedisService.get_redis
-
-    redis.set(redis_key(user), {
+    Rails.cache.write(redis_key(user), {
       percent: percent,
     }.to_json)
   end
 
   # 状態確認
   def check(user)
-    redis = DataServices::RedisService.get_redis
-
-    json = redis.get(redis_key(user))
+    json = Rails.cache.read(redis_key(user))
 
     # 開始フラグ trueの場合は、開始していい状態
     start = false
@@ -47,14 +43,14 @@ class DevelopmentServices::JobService
 
       # 100%以上になったら終了
       if percent >= 100
-        redis.del(redis_key(user))
+        Rails.cache.delete(redis_key(user))
         start = true
       end
     else
       # Jsonがないとき
       # 
       # ジョブが起動していない
-      # Redisだけ消えている
+      # 経過観察用キャッシュだけ消えている
 
       start = true
     end

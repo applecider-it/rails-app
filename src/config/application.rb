@@ -36,9 +36,6 @@ module Myapp
 
     # アプリケーション独自の設定
 
-    # RedisのURL
-    config.x.redis_url = ""
-
     # お知らせでnewを表示する日数
     config.x.info_new_days = 3
   end

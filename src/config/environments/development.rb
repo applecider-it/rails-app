@@ -26,7 +26,8 @@ Rails.application.configure do
   end
 
   # Change to :null_store to avoid any caching.
-  config.cache_store = :memory_store
+  # config.cache_store = :memory_store
+  config.cache_store = :redis_cache_store, { url: "redis://127.0.0.1:6379/0" }
 
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
@@ -84,9 +85,4 @@ Rails.application.configure do
     Bullet.bullet_logger = true # log/bullet.log
     Bullet.rails_logger = true # Rails log
   end
-
-  # アプリケーション独自の設定
-
-  # RedisのURL
-  config.x.redis_url = "redis://127.0.0.1:6379/0"
 end

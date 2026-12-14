@@ -20,8 +20,8 @@ class DevelopmentServices::RubyService
       p("tweet.as_json(include: :user)", tweet.as_json(include: :user))
     end
 
-    redis = DataServices::RedisService.get_redis
-    redis.set("redis_test", "token_value", ex: 3600)
+    Rails.cache.write("test", "hello", expires_in: 1.minute)
+    p("cache", Rails.cache.read("test"))
 
     memory_mb = `ps -o rss= -p #{Process.pid}`.to_i / 1024.0
     Rails.logger.info "使用メモリ: #{memory_mb.round(2)} MB"
