@@ -2,21 +2,14 @@
 
 # 開発者向けページのJobテスト管理
 class DevelopmentServices::JobService
-  # キャッシュのキー
+  # 状態確認用キャッシュのキー
   def cache_key(user) = "DevelopmentServices::JobService::#{user.id}"
 
   # 開始
   def start(user)
-    percent(user, 0)
+    set_percent(user, 0)
 
     SampleJob.perform_later(user)
-  end
-
-  # パーセント更新
-  def percent(user, percent)
-    Rails.cache.write(cache_key(user), {
-      percent: percent
-    }.to_json)
   end
 
   # 状態確認
@@ -33,11 +26,11 @@ class DevelopmentServices::JobService
       # Jsonがあるとき
       #
       # ジョブが実行中
-      # ジョブが途中で落ちてRedisだけ残っている状態
+      # ジョブが途中で落ちて状態確認用キャッシュだけ残っている状態
 
       data = JSON.parse(json)
 
-      Rails.logger.info "Redis: #{data.inspect}"
+      Rails.logger.info "状態確認用キャッシュ: #{data.inspect}"
 
       percent = data["percent"]
 
@@ -50,7 +43,7 @@ class DevelopmentServices::JobService
       # Jsonがないとき
       #
       # ジョブが起動していない
-      # 経過観察用キャッシュだけ消えている
+      # 状態確認用キャッシュだけ消えている
 
       start = true
     end
@@ -68,16 +61,23 @@ class DevelopmentServices::JobService
 
     Rails.logger.info "処理を開始しました"
 
-    Rails.logger.info "ユーザー情報: #{user.inspect}"
+    Rails.logger.info "ユーザー: #{user.id}"
 
     task_cnt.times do |i|
       sleep 1
       percent = (i + 1) * 100 / task_cnt
-      percent(user, percent)
+      set_percent(user, percent)
       Rails.logger.info "i: #{i}, percent: #{percent}"
     end
 
     Rails.logger.info "処理を終了しました"
-    percent(user, 100)
+    set_percent(user, 100)
+  end
+
+  # パーセント更新
+  private def set_percent(user, percent)
+    Rails.cache.write(cache_key(user), {
+      percent: percent
+    }.to_json)
   end
 end
