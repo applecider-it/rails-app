@@ -6,14 +6,14 @@ class DevelopmentServices::JobService
   def cache_key(user) = "DevelopmentServices::JobService::#{user.id}"
 
   # 開始
-  def start(user)
+  def start_job(user)
     set_percent(user, 0)
 
     SampleJob.perform_later(user)
   end
 
   # 状態確認
-  def check(user)
+  def check_job(user)
     json = Rails.cache.read(cache_key(user))
 
     # 開始フラグ trueの場合は、開始していい状態
