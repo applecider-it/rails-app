@@ -15,7 +15,7 @@ class DevelopmentServices::JobService
   # パーセント更新
   def percent(user, percent)
     Rails.cache.write(cache_key(user), {
-      percent: percent,
+      percent: percent
     }.to_json)
   end
 
@@ -31,10 +31,10 @@ class DevelopmentServices::JobService
 
     if json
       # Jsonがあるとき
-      # 
+      #
       # ジョブが実行中
       # ジョブが途中で落ちてRedisだけ残っている状態
-      
+
       data = JSON.parse(json)
 
       Rails.logger.info "Redis: #{data.inspect}"
@@ -48,7 +48,7 @@ class DevelopmentServices::JobService
       end
     else
       # Jsonがないとき
-      # 
+      #
       # ジョブが起動していない
       # 経過観察用キャッシュだけ消えている
 
@@ -57,7 +57,7 @@ class DevelopmentServices::JobService
 
     {
       start: start,
-      percent: percent,
+      percent: percent
     }
   end
 end
