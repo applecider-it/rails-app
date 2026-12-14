@@ -190,6 +190,12 @@ class DevelopmentController < ApplicationController
     render json: job_service.check_job(current_user)
   end
 
+  # Job動作確認 削除
+  def job_test_delete
+    job_service = DevelopmentServices::JobService.new
+    render json: job_service.delete_job(current_user)
+  end
+
   # アプリテスト
   def appli_test
   end

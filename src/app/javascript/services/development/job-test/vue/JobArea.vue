@@ -43,6 +43,19 @@ const checkJob = async () => {
   }
 };
 
+/** ジョブ削除 */
+const deleteJob = async () => {
+  if (enable.value) return;
+
+  setIsLoading(true);
+  await sendDelete();
+  setIsLoading(false);
+
+  showToast('削除しました。');
+
+  checkJob();
+};
+
 /** 次のチェックの予約 */
 const next = async () => {
   setTimeout(() => {
@@ -74,6 +87,18 @@ const sendCheck = async () => {
   return response;
 };
 
+/** 削除送信 */
+const sendDelete = async () => {
+  const data: any = {};
+  console.log(data);
+
+  const url = '/development/job_test_delete';
+
+  const response = await sendApi('POST', url, data);
+
+  return response;
+};
+
 onMounted(() => {
   checkJob();
 });
@@ -83,14 +108,25 @@ onMounted(() => {
   <div>
     <h3 class="app-h3">Job動作確認</h3>
 
-    <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 items-center">
+    <div class="space-x-2">
       <button
         :class="enable ? `app-btn-primary` : `app-btn-white`"
         @click="startJob"
       >
         Start
       </button>
-      <div>進捗率: {{ percent }}%</div>
+      <span>進捗率: {{ percent }}%</span>
+    </div>
+
+    <div class="mt-5 space-x-2">
+      <span>ジョブが落ちて操作不能になったときは状態管理をクリアする必要がある。</span>
+
+      <button
+        :class="!enable ? `app-btn-danger` : `app-btn-white`"
+        @click="deleteJob"
+      >
+        状態管理をクリア
+      </button>
     </div>
   </div>
 </template>

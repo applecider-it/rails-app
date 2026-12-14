@@ -36,7 +36,7 @@ class DevelopmentServices::JobService
 
       # 100%以上になったら終了
       if percent >= 100
-        Rails.cache.delete(cache_key(user))
+        delete_job(user)
         start = true
       end
     else
@@ -68,10 +68,17 @@ class DevelopmentServices::JobService
       percent = (i + 1) * 100 / task_cnt
       set_percent(user, percent)
       Rails.logger.info "i: #{i}, percent: #{percent}"
+
+      # return # 中断テスト用
     end
 
     Rails.logger.info "処理を終了しました"
     set_percent(user, 100)
+  end
+
+  # 削除
+  def delete_job(user)
+    Rails.cache.delete(cache_key(user))
   end
 
   # パーセント更新
