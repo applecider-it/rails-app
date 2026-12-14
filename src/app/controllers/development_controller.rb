@@ -1,6 +1,6 @@
 # 開発者向けページ
 class DevelopmentController < ApplicationController
-  before_action :authenticate_user!, only: [ :ruby_test, :mail_test, :ac_test ]
+  before_action :authenticate_user!, only: [ :ruby_test, :mail_test, :ac_test, :job_test ]
 
   def index
   end
@@ -171,6 +171,16 @@ class DevelopmentController < ApplicationController
     actioncable_service = DevelopmentServices::ActioncableService.new
 
     actioncable_service.broadcast_stay(params[:room], current_user)
+  end
+
+  # Job動作確認
+  def job_test
+  end
+
+  # Job動作確認
+  def job_test_start
+    SampleJob.perform_later(current_user)
+    render json: { status: true }
   end
 
   # アプリテスト

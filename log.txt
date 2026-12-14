@@ -391,3 +391,9 @@ https://dashboard.pusher.com/
 
 npm i -D unplugin-auto-import
 
+-----------------------------------
+
+bin/rails generate job Sample
+
+
+
