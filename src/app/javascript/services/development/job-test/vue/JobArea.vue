@@ -17,10 +17,15 @@ const startJob = async () => {
   percent.value = 0;
 
   setIsLoading(true);
-  await sendStart();
+  const response = await sendStart();
+  const result = response.data;
   setIsLoading(false);
 
-  showToast('開始しました。');
+  if (result.status) {
+    showToast('開始しました。');
+  } else {
+    showToast('開始できません。', 'alert');
+  }
 
   next();
 };
@@ -73,6 +78,8 @@ const sendStart = async () => {
   const response = await sendApi('POST', url, data);
 
   console.log('response.data', response.data);
+
+  return response;
 };
 
 /** 状態確認送信 */
@@ -119,7 +126,9 @@ onMounted(() => {
     </div>
 
     <div class="mt-5 space-x-2">
-      <span>ジョブが落ちて操作不能になったときは状態管理をクリアする必要がある。</span>
+      <span
+        >ジョブが落ちて操作不能になったときは状態管理をクリアする必要がある。</span
+      >
 
       <button
         :class="!enable ? `app-btn-danger` : `app-btn-white`"

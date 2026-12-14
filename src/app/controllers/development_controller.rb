@@ -180,8 +180,7 @@ class DevelopmentController < ApplicationController
   # Job動作確認 開始
   def job_test_start
     job_service = DevelopmentServices::JobService.new
-    job_service.start_job(current_user)
-    render json: { status: true }
+    render json: { status: job_service.start_job(current_user) }
   end
 
   # Job動作確認 状態確認

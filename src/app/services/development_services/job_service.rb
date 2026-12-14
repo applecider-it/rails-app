@@ -7,9 +7,16 @@ class DevelopmentServices::JobService
 
   # 開始
   def start_job(user)
-    set_percent(user, 0)
+    ret = check_job(user)
+    if ret[:start]
+      set_percent(user, 0)
 
-    SampleJob.perform_later(user)
+      SampleJob.perform_later(user)
+
+      true
+    else
+      false
+    end
   end
 
   # 状態確認
