@@ -60,4 +60,24 @@ class DevelopmentServices::JobService
       percent: percent
     }
   end
+
+  # ジョブの実行
+  def perform(user)
+    percent = 0
+    task_cnt = 10
+
+    Rails.logger.info "処理を開始しました"
+
+    Rails.logger.info "ユーザー情報: #{user.inspect}"
+
+    task_cnt.times do |i|
+      sleep 1
+      percent = (i + 1) * 100 / task_cnt
+      percent(user, percent)
+      Rails.logger.info "i: #{i}, percent: #{percent}"
+    end
+
+    Rails.logger.info "処理を終了しました"
+    percent(user, 100)
+  end
 end
