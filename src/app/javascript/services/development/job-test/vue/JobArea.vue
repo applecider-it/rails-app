@@ -93,7 +93,7 @@ onMounted(() => {
       >
         Start
       </button>
-      <div>percent: {{ percent }}</div>
+      <div>進捗率: {{ percent }}%</div>
     </div>
   </div>
 </template>
