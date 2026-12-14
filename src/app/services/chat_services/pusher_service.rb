@@ -3,14 +3,10 @@
 # チャットのPusher管理
 class ChatServices::PusherService
   # ベースのチャンネルID
-  def base_channel_id
-    "presence-rails-chat-channel"
-  end
+  def base_channel_id = "presence-rails-chat-channel"
 
   # チャンネルID
-  private def get_channel_id(room)
-    "#{base_channel_id}#{WebsocketServices::PusherService.delimiter_string}#{room}"
-  end
+  private def get_channel_id(room) = "#{base_channel_id}#{WebsocketServices::PusherService.delimiter_string}#{room}"
 
   # メッセージをブロードキャスト
   def broadcast_message(room, message, user)
