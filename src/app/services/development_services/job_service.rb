@@ -2,8 +2,8 @@
 
 # 開発者向けページのJobテスト管理
 class DevelopmentServices::JobService
-  # 開始
-  def redis_key(user) = "DevelopmentServices::JobService::#{user.id}"
+  # キャッシュのキー
+  def cache_key(user) = "DevelopmentServices::JobService::#{user.id}"
 
   # 開始
   def start(user)
@@ -14,14 +14,14 @@ class DevelopmentServices::JobService
 
   # パーセント更新
   def percent(user, percent)
-    Rails.cache.write(redis_key(user), {
+    Rails.cache.write(cache_key(user), {
       percent: percent,
     }.to_json)
   end
 
   # 状態確認
   def check(user)
-    json = Rails.cache.read(redis_key(user))
+    json = Rails.cache.read(cache_key(user))
 
     # 開始フラグ trueの場合は、開始していい状態
     start = false
@@ -43,7 +43,7 @@ class DevelopmentServices::JobService
 
       # 100%以上になったら終了
       if percent >= 100
-        Rails.cache.delete(redis_key(user))
+        Rails.cache.delete(cache_key(user))
         start = true
       end
     else
