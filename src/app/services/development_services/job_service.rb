@@ -1,0 +1,49 @@
+# frozen_string_literal: true
+
+# 開発者向けページのJobテスト管理
+class DevelopmentServices::JobService
+  # 開始
+  def redis_key(user) = "DevelopmentServices::JobService::#{user.id}"
+
+  # 開始
+  def start(user)
+    percent(user, 0)
+    SampleJob.perform_later(user)
+  end
+
+  # パーセント更新
+  def percent(user, percent)
+    redis = DataServices::RedisService.get_redis
+    redis.set(redis_key(user), {
+      percent: percent,
+    }.to_json)
+  end
+
+  # 状態確認
+  def check(user)
+    redis = DataServices::RedisService.get_redis
+    json = redis.get(redis_key(user))
+
+    start = false
+    percent = 0
+
+    if json
+      data = JSON.parse(json)
+      Rails.logger.info "Redis: #{data.inspect}"
+
+      percent = data["percent"]
+
+      if percent >= 100
+        redis.del(redis_key(user))
+        start = true
+      end
+    else
+      start = true
+    end
+
+    {
+      start: start,
+      percent: percent,
+    }
+  end
+end
