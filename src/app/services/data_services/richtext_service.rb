@@ -9,13 +9,12 @@ class DataServices::RichtextService
   def self.sanitize_richtext(val)
     allowed_tags = (
       ActionView::Base.sanitized_allowed_tags.to_a +
-      %w[figure figcaption iframe] +
       %w[table tbody thead tr th td colgroup col]
     )
 
     allowed_attributes = (
       ActionView::Base.sanitized_allowed_attributes.to_a +
-      %w[style srcset sizes loading decoding width height]
+      %w[style width height]
     )
 
     ActionController::Base.helpers.sanitize(
