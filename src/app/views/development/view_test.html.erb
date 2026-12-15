@@ -1,5 +1,4 @@
 <%
-  copy_value = "コピーする文字列\n<span>コピーする文字列</span>\n"
   block_style = 'border-gray-600 border p-6 rounded-3xl shadow-lg'
 %>
 <div class="app-container-normal">
@@ -8,21 +7,8 @@
   <div class="space-y-7">
     <div class="<%= block_style %>">
       <h3 class="app-h3">読み込み中表示の動作確認</h3>
-      <div class="mt-5 border-gray-500 border-2 p-0">
-        <%= render 'shared/message/loading' %>
-      </div>
-      <div class="mt-5 border-gray-500 border-2 p-0">
-        <%= render 'shared/message/loading' %>
-      </div>
-      <div class="mt-5 border-gray-500 border-2 p-0">
-        <%= render 'shared/message/loading', height: "h-96" %>
-      </div>
-      <div class="mt-5 border-gray-500 border-2 p-0">
-        <%= render 'shared/message/loading', height: "h-20" %>
-      </div>
-      <div class="mt-5 border-gray-500 border-2 p-0">
-        <%= render 'shared/message/loading_blank' %>
-      </div>
+
+      <%= render "loading" %>
     </div>
 
     <div class="<%= block_style %>">
@@ -40,14 +26,7 @@
     <div class="<%= block_style %>">
       <h3 class="app-h3">コピーの動作確認</h3>
 
-      <div>
-        <button type="button" onclick="App.funcs.writeClipboard(this.dataset.val, this)" data-val="<%= copy_value %>" class="app-btn-primary">Copy</button>
-
-        <div class="mt-5">
-          <div>コピー結果確認用</div>
-          <textarea class="app-form-input w-full h-20 mt-2"></textarea>
-        </div>
-      </div>
+      <%= render "copy" %>
     </div>
 
     <div class="<%= block_style %>">
@@ -57,12 +36,5 @@
     </div>
   </div>
 
-  <script type="module">
-    console.log('モジュールスコープ動作確認')
-    const val1 = 123;
-    console.log(typeof val1);
-  </script>
-  <script type="module">
-    console.log(typeof val1);
-  </script>
+  <%= render "scope" %>
 </div>
