@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# システム的な情報管理
-class SystemServices::InfoService
+# アプリケーション情報管理
+class ApplicationServices::InfoService
   # ログインユーザーのJSONで出力可能な項目
   #
   # <meta name="app-user" で利用するハッシュを返す

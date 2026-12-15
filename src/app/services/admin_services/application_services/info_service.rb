@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# 管理画面　システム的な情報管理
-class AdminServices::SystemServices::InfoService
+# 管理画面　アプリケーション情報管理
+class AdminServices::ApplicationServices::InfoService
   # ログイン管理者ユーザーのJSONで出力可能な項目
   #
   # <meta name="app-admin-user" で利用するハッシュを返す
