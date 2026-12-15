@@ -6,9 +6,6 @@ class PusherChannelServices::ChatChannelService
 
   # 権限確認
   def check_authenticate(user, room)
-    p("PusherChannelServices::ChatChannelService::check_authenticate user", user)
-    p("PusherChannelServices::ChatChannelService::check_authenticate room", room)
-
     authenticate_service = ChatServices::AuthenticateService.new
     authenticate_service.check_authenticate(user, room)
   end

@@ -11,8 +11,7 @@ class WebsocketServices::PusherService
     arr = channel_name.split(self.class.delimiter_string)
     channel = arr[0]
     channel_detail = arr[1]
-    p("PusherService::authenticate channel_name", channel_name)
-    p("PusherService::authenticate socket_id", socket_id)
+    Rails.logger.info("PusherService::authenticate() #{channel_name}:#{socket_id}")
 
     return nil unless check_authenticate(user, channel, channel_detail)
 
@@ -28,10 +27,6 @@ class WebsocketServices::PusherService
 
   # 権限確認
   private def check_authenticate(user, channel, channel_detail)
-    p("PusherService::check_authenticate user", user)
-    p("PusherService::check_authenticate channel", channel)
-    p("PusherService::check_authenticate channel_detail", channel_detail)
-
     chat_channel_service = PusherChannelServices::ChatChannelService.new
 
     if chat_channel_service.base_channel_id == channel

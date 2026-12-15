@@ -27,7 +27,6 @@ class ChatServices::PusherService
   # ブロードキャスト
   private def broadcast(room, user, type, data)
     channel_id = get_channel_id(room)
-    p("ChatServices::PusherService::broadcast channel_id", channel_id)
 
     authenticate_service = ChatServices::AuthenticateService.new
 
