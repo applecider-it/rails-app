@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-
 import LoadingInline from '@/services/ui/vue/message/LoadingInline.vue';
 import Pagination from '@/services/ui/vue/nav/Pagination.vue';
 import { stripTimezone, dateFormat } from '@/services/data/date';
@@ -11,9 +9,16 @@ const props = defineProps<{
   tweet: ReturnType<typeof useTweet>;
 }>();
 
-const list = computed(() => {
-  return props.tweet.list;
-});
+const {
+  isInit,
+  keyword,
+  onKeydown,
+  tweetContainers,
+  refreshList,
+  paginationMeta,
+  changePage,
+  isLoading,
+} = props.tweet.list;
 
 // ref用に展開
 const { scrollTarget } = props.tweet.list;
@@ -23,17 +28,17 @@ const { scrollTarget } = props.tweet.list;
   <div>
     <h3 class="app-h3 scroll-mt-2" ref="scrollTarget">ツイート一覧</h3>
 
-    <div v-if="list.isInit.value">
+    <div v-if="isInit">
       <div>
         <input
           type="text"
           class="app-form-input w-auto"
-          v-model="list.keyword.value"
-          @keydown="list.onKeydown"
+          v-model="keyword"
+          @keydown="onKeydown"
         />
         <button
           class="app-btn-primary ml-2"
-          @click="list.refreshList({ resetPage: true })"
+          @click="refreshList({ resetPage: true })"
         >
           検索
         </button>
@@ -41,7 +46,7 @@ const { scrollTarget } = props.tweet.list;
 
       <div class="space-y-7 mt-7">
         <div
-          v-for="tweetContainer in list.tweetContainers.value"
+          v-for="tweetContainer in tweetContainers"
           :key="tweetContainer.tweet.id"
           class="border rounded-2xl p-6 border-emerald-200 shadow-lg"
         >
@@ -62,10 +67,10 @@ const { scrollTarget } = props.tweet.list;
       </div>
 
       <Pagination
-        v-if="list.paginationMeta.value"
-        :paginationMeta="list.paginationMeta.value"
-        @change-page="list.changePage"
-        :isLoading="list.isLoading.value"
+        v-if="paginationMeta"
+        :paginationMeta="paginationMeta"
+        @change-page="changePage"
+        :isLoading="isLoading"
       />
     </div>
 
