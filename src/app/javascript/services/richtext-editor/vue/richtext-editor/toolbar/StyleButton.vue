@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
 import { toolbarCommon } from '../../../richtext-editor/toolbar';
 
@@ -10,9 +8,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const editor = computed(() => {
-  return props.richtextEditor.editor.value;
-});
+const editor = props.richtextEditor.editor;
 </script>
 
 <template>

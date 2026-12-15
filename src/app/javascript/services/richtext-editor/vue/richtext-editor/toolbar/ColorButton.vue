@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-
 import ClearIcon from '@/services/ui/vue/icon/ClearIcon.vue';
 
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
@@ -19,9 +17,7 @@ const COLORS = [
   { label: '緑', value: '#16a34a' },
 ];
 
-const editor = computed(() => {
-  return props.richtextEditor.editor.value;
-});
+const editor = props.richtextEditor.editor;
 </script>
 
 <template>

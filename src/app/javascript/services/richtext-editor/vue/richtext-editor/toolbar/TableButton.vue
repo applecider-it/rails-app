@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-
 import TableIcon from '@/services/ui/vue/icon/TableIcon.vue';
 import ClearIcon from '@/services/ui/vue/icon/ClearIcon.vue';
 
@@ -14,9 +12,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const editor = computed(() => {
-  return props.richtextEditor.editor.value;
-});
+const editor = props.richtextEditor.editor;
 </script>
 
 <template>

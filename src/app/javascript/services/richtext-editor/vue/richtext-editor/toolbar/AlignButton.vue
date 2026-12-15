@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-
 import AlignRight from '@/services/ui/vue/icon/AlignRight.vue';
 import AlignLeft from '@/services/ui/vue/icon/AlignLeft.vue';
 import AlignCenter from '@/services/ui/vue/icon/AlignCenter.vue';
@@ -14,9 +12,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const editor = computed(() => {
-  return props.richtextEditor.editor.value;
-});
+const editor = props.richtextEditor.editor;
 </script>
 
 <template>
