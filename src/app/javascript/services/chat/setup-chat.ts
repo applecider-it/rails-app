@@ -15,7 +15,7 @@ const el = document.getElementById('chat-root');
 if (el) {
   const all = JSON.parse(el.dataset.all as string) as Props;
 
-  traceLog(all);
+  traceLog('all', all);
 
   createApp(ChatArea, {
     room: all.room,

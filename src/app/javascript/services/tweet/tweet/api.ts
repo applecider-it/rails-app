@@ -5,13 +5,12 @@ export async function sendTweet(content: string) {
   const data = { content };
 
   const response = await sendApi('POST', '/tweets', data);
-  traceLog('response.data', response.data);
-  return response.data;
+  traceLog('sendTweet response.data', response.data);
 }
 
 /** 一覧取得 */
 export async function getList(page: number, keyword: string) {
   const response = await sendApi('GET', '/tweets/list', { page, keyword });
 
-  return response.data;
+  return response;
 }

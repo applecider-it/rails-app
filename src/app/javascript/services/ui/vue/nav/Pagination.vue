@@ -16,8 +16,6 @@ const emit = defineEmits<{
 const changePage = (p: number) => {
   if (props.isLoading) return;
 
-  traceLog('changePage', p);
-
   emit('change-page', p);
 };
 

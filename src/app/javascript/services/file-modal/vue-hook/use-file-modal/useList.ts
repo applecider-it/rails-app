@@ -28,7 +28,7 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
     };
     setIsLoading(false);
 
-    traceLog({ result });
+    traceLog('setFiles result', result);
 
     files.value = result.stored_files;
     paginationMeta.value = result.pagination_meta;
@@ -42,7 +42,7 @@ export function useList(modal: ReturnType<typeof useModal<FileModalValue>>) {
 
   /** ファイル選択時 */
   const onSelectFile = (file: StoredFile) => {
-    traceLog('onSelectImage', cloneJson(file));
+    traceLog('onSelectFile', cloneJson(file));
     modal.value.value = {
       title: file.title,
       attached: {

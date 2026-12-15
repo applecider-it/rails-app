@@ -18,8 +18,6 @@ const height = props.heightClass ? props.heightClass : 'h-100';
 
 onMounted(() => {
   //addFile(); // File処理実装時に有効化すると便利
-  traceLog('RichtextEditor.vue');
-  traceLog({ ...props });
 });
 
 // ref用に展開

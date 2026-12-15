@@ -12,7 +12,6 @@ export function useInput(modal: ReturnType<typeof useModal<FileModalValue>>) {
 
   /** 入力確定時 */
   const onInputCommit = () => {
-    traceLog('onInputCommit');
     const url = inputValue.value;
     if (!url) return;
     const title = getFileName(url) || url;

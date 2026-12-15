@@ -3,13 +3,10 @@ import { getAppInfo } from '@/services/application/application';
 
 /** ファイル取得 */
 export async function getFiles(page: number) {
-  traceLog('getFiles', { page });
-
   const data = { page };
 
   const response = await sendApi('GET', getAppInfo().urls.stored_files, data);
 
-  traceLog('getFiles response', response);
   traceLog('getFiles response.data', response.data);
 
   return response;
@@ -33,6 +30,5 @@ export async function createFile(file: File | null) {
     },
   );
 
-  traceLog('createFile response', response);
   traceLog('createFile response.data', response.data);
 }

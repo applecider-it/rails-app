@@ -29,7 +29,8 @@ export function useList() {
     if (options.resetPage) page.value = 1;
 
     isLoading.value = true;
-    const data = await getList(page.value, keyword.value);
+    const response = await getList(page.value, keyword.value);
+    const data = response.data;
     isLoading.value = false;
 
     traceLog('refreshList', data);

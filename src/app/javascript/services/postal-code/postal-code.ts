@@ -41,12 +41,9 @@ export const setupPostalCodeSearch = async (
   addressLine1El: HTMLInputElement,
 ) => {
   btnEl.addEventListener('click', async () => {
-    traceLog(postalCodeEl.value);
-
     const result = await fetchAddressByPostalCode(postalCodeEl.value);
-    //traceLog(result);
+ 
     if (result.success) {
-      traceLog(result.data);
       if (result.data) {
         prefectureEl.value = result.data.prefcode;
         cityEl.value = result.data.address2;
