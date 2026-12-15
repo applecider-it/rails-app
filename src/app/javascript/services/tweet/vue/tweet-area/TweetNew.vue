@@ -7,10 +7,7 @@ const props = defineProps<{
   tweet: ReturnType<typeof useTweet>;
 }>();
 
-const { onSubmit, content, errors } = props.tweet.newCtrl;
-
-// ref用に展開
-const { textareaRef } = props.tweet.newCtrl;
+const { onSubmit, content, errors, textareaRef } = props.tweet.newCtrl;
 </script>
 
 <template>

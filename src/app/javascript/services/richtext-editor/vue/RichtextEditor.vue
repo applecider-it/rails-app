@@ -20,8 +20,7 @@ onMounted(() => {
   //addFile(); // File処理実装時に有効化すると便利
 });
 
-// ref用に展開
-const { textareaRef } = richtextEditor;
+const { editor, isCodeView, textareaContent, textareaRef } = richtextEditor;
 </script>
 
 <template>
@@ -32,14 +31,14 @@ const { textareaRef } = richtextEditor;
 
     <div class="p-4 flex flex-col" :class="[height]">
       <EditorContent
-        v-if="!richtextEditor.isCodeView.value"
-        :editor="richtextEditor.editor.value"
+        v-if="!isCodeView"
+        :editor="editor"
         class="flex-1 app-typography-richtexteditor focus:outline-hidden overflow-y-auto"
       />
       <textarea
         v-else
         ref="textareaRef"
-        v-model="richtextEditor.textareaContent.value"
+        v-model="textareaContent"
         class="flex-1 w-full resize-none font-mono text-sm p-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
         placeholder="HTMLを入力..."
       ></textarea>

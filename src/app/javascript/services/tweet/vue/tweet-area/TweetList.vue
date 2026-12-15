@@ -13,15 +13,13 @@ const {
   isInit,
   keyword,
   onKeydown,
-  tweetContainers,
   refreshList,
+  tweetContainers,
   paginationMeta,
   changePage,
   isLoading,
+  scrollTarget,
 } = props.tweet.list;
-
-// ref用に展開
-const { scrollTarget } = props.tweet.list;
 </script>
 
 <template>

@@ -7,10 +7,8 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const { handleFileChange, uploadFile } = props.fileModal.upload;
-
-// ref用に展開
-const { dropZone, fileInput, fileInfo } = props.fileModal.upload;
+const { handleFileChange, uploadFile, fileInput, dropZone, fileInfo } =
+  props.fileModal.upload;
 </script>
 
 <template>

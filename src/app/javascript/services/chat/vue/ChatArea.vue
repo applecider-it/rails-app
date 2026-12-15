@@ -7,11 +7,9 @@ const props = defineProps<{
 
 const chat = useChat(props.room);
 
-const { message, onKeydown, reversedMessages, sendMessage } = chat.send;
+const { message, onKeydown, sendMessage, reversedMessages, inputRef } =
+  chat.send;
 const { userList } = chat.users;
-
-// ref用に展開
-const { inputRef } = chat.send;
 </script>
 
 <template>
