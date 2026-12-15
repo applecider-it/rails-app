@@ -30,7 +30,7 @@ class Admin::UsersController < Admin::BaseController
 
       @user.save!
 
-      redirect_to edit_admin_user_path(@user), notice: "作成しました。"
+      redirect_to edit_admin_user_path(@user), notice: t("app.messages.created")
     else
       # エラーがあるとき
 
@@ -53,7 +53,7 @@ class Admin::UsersController < Admin::BaseController
 
       @user.save!
 
-      redirect_to edit_admin_user_path(@user), notice: "更新しました。", status: :see_other
+      redirect_to edit_admin_user_path(@user), notice: t("app.messages.updated"), status: :see_other
     else
       # エラーがあるとき
 
@@ -65,14 +65,14 @@ class Admin::UsersController < Admin::BaseController
   def destroy
     @user.discard!
 
-    redirect_to edit_admin_user_path(@user), notice: "削除しました。", status: :see_other
+    redirect_to edit_admin_user_path(@user), notice: t("app.messages.destroyed"), status: :see_other
   end
 
   # 復元処理
   def restore
     @user.undiscard!
 
-    redirect_to edit_admin_user_path(@user), notice: "復元しました。", status: :see_other
+    redirect_to edit_admin_user_path(@user), notice: t("app.messages.restored"), status: :see_other
   end
 
   # カレントデータの取得

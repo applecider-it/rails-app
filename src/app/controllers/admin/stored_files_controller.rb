@@ -47,7 +47,7 @@ class Admin::StoredFilesController < Admin::BaseController
 
     if @stored_file.save
       respond_to do |format|
-        format.html { redirect_to admin_stored_files_path, notice: "ファイルをアップロードしました。" }
+        format.html { redirect_to admin_stored_files_path, notice: t("app.messages.created") }
         format.json {
           # sleep 1 # JS動作確認用
 
@@ -71,7 +71,7 @@ class Admin::StoredFilesController < Admin::BaseController
 
       @stored_file.save
 
-      redirect_to edit_admin_stored_file_path(@stored_file), notice: "更新しました。", status: :see_other
+      redirect_to edit_admin_stored_file_path(@stored_file), notice: t("app.messages.updated"), status: :see_other
     else
       # エラーがあるとき
 
@@ -82,7 +82,7 @@ class Admin::StoredFilesController < Admin::BaseController
   # 削除処理
   def destroy
     @stored_file.destroy
-    redirect_to admin_stored_files_path, notice: "ファイルを削除しました。", status: :see_other
+    redirect_to admin_stored_files_path, notice: t("app.messages.destroyed"), status: :see_other
   end
 
   # カレントデータの取得
