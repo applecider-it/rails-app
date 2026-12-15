@@ -10,4 +10,9 @@ class TweetsControllerTest < ActionDispatch::IntegrationTest
     get tweets_url
     assert_response :success
   end
+
+  test "should get list" do
+    get list_tweets_url
+    assert_response :success
+  end
 end

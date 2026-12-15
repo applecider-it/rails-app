@@ -13,5 +13,7 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
   test "should show post" do
     get post_url(@post)
     assert_response :success
+    assert_select "h2", text: @post.title
+    assert_match @post.body, response.body
   end
 end
