@@ -11,14 +11,12 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const { isOpen, onCancel } = props.fileModal.modal;
 </script>
 
 <template>
-  <Modal
-    :isOpen="fileModal.modal.isOpen.value"
-    :onClose="fileModal.modal.onCancel"
-    zIndexClass="z-80"
-  >
+  <Modal :isOpen="isOpen" :onClose="onCancel" zIndexClass="z-80">
     <h2 class="text-xl font-bold mb-2">ファイル</h2>
 
     <div class="border-y py-2">
@@ -31,11 +29,7 @@ const props = defineProps<Props>();
       <UploadArea :fileModal="fileModal" />
     </div>
 
-    <button
-      @click="fileModal.modal.onCancel"
-      class="app-btn-secondary mt-4"
-      type="button"
-    >
+    <button @click="onCancel" class="app-btn-secondary mt-4" type="button">
       キャンセル
     </button>
   </Modal>

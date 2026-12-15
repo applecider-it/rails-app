@@ -15,15 +15,7 @@ export function useChat(room: string) {
   });
 
   return {
-    send: {
-      message: send.message,
-      onKeydown: send.onKeydown,
-      sendMessage: send.sendMessage,
-      reversedMessages: send.reversedMessages,
-      inputRef: send.inputRef,
-    },
-    users: {
-      userList: users.userList,
-    },
+    send,
+    users,
   };
 }
