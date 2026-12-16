@@ -3,6 +3,9 @@ class Admin::StoredFilesController < Admin::BaseController
   before_action :set_stored_file, only: %i[ edit update destroy ]
 
   # 一覧画面
+  # 
+  # ・管理画面のファイル一覧
+  # ・ファイルモーダルからの一覧取得API
   def index
     list_service = AdminServices::StoredFileServices::ListService.new
     json_service = AdminServices::StoredFileServices::JsonService.new
@@ -11,7 +14,7 @@ class Admin::StoredFilesController < Admin::BaseController
     @images_only = params[:images_only]
     @keyword = params[:keyword]
 
-    @stored_files = list_service.get_list(page, @images_only == "1", @keyword)
+    @stored_files = list_service.get_list(page, @images_only == "1", @keyword, request.format.symbol)
 
     respond_to do |format|
       format.html { render }
@@ -38,6 +41,9 @@ class Admin::StoredFilesController < Admin::BaseController
   end
 
   # 新規作成処理
+  # 
+  # ・管理画面のファイル新規作成
+  # ・ファイルモーダルからの新規作成API
   def create
     edit_service = AdminServices::StoredFileServices::EditService.new
 

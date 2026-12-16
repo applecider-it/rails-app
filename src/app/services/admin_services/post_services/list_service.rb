@@ -8,7 +8,7 @@ class AdminServices::PostServices::ListService
       .order(id: :desc)
       .search_by_keyword(keyword)
 
-    if format != "csv"
+    if format != :csv
       posts = posts.page(page)
         .per(3)
     end

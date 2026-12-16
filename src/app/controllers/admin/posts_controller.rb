@@ -10,7 +10,7 @@ class Admin::PostsController < Admin::BaseController
     page = params[:page]
     @keyword = params[:keyword]
 
-    @posts = list_service.get_list(page, @keyword, params[:format])
+    @posts = list_service.get_list(page, @keyword, request.format.symbol)
 
     respond_to do |format|
       format.html { render }
