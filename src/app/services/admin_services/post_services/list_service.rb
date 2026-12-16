@@ -12,7 +12,7 @@ class AdminServices::PostServices::ListService
       posts = posts.page(page)
         .per(3)
     end
-    
+
     posts
   end
 end

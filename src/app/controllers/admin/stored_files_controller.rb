@@ -3,7 +3,7 @@ class Admin::StoredFilesController < Admin::BaseController
   before_action :set_stored_file, only: %i[ edit update destroy ]
 
   # 一覧画面
-  # 
+  #
   # ・管理画面のファイル一覧
   # ・ファイルモーダルからの一覧取得API
   def index
@@ -41,7 +41,7 @@ class Admin::StoredFilesController < Admin::BaseController
   end
 
   # 新規作成処理
-  # 
+  #
   # ・管理画面のファイル新規作成
   # ・ファイルモーダルからの新規作成API
   def create
