@@ -101,6 +101,7 @@ ja:
       stored_file:
         title: "タイトル"
         file: "ファイル"
+        description: "メモ・説明"
       admin_user:
         name: "管理者名"
         email: "管理者メールアドレス"

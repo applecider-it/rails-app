@@ -1,7 +1,7 @@
 <% breadcrumb :admin_stored_files %>
 
 <div class="app-admin-container-normal">
-  <h2 class="app-admin-h2">ファイル管理</h2>
+  <h2 class="app-admin-h2"><%= t("app.messages.index_any", name: StoredFile.model_name.human) %></h2>
 
   <div class="mb-10">
     <%= link_to t("app.messages.new"), new_admin_stored_file_path, class: "app-btn-primary" %>

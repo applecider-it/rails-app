@@ -2,10 +2,10 @@
   <table class="app-table-normal">
     <thead>
       <tr>
-        <th>ID</th>
+        <th><%= Post.human_attribute_name(:id) %></th>
         <th><%= Post.human_attribute_name(:title) %></th>
         <th><%= Post.human_attribute_name(:body) %></th>
-        <th>作成日時</th>
+        <th><%= Post.human_attribute_name(:created_at) %></th>
         <th class="text-right">操作</th>
       </tr>
     </thead>

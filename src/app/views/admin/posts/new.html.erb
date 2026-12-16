@@ -1,7 +1,7 @@
 <% breadcrumb :new_admin_post %>
 
 <div class="app-admin-container-normal">
-  <h2 class="app-admin-h2">新規ブログ</h2>
+  <h2 class="app-admin-h2"><%= t("app.messages.new_any", name: Post.model_name.human) %></h2>
 
   <script type="module">
       window.App.funcs.checkFormChanges(document.getElementById('edit-form'));

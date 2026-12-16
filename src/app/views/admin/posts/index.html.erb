@@ -1,7 +1,7 @@
 <% breadcrumb :admin_posts %>
 
 <div class="app-admin-container-normal">
-  <h2 class="app-admin-h2">ブログ一覧</h2>
+  <h2 class="app-admin-h2"><%= t("app.messages.index_any", name: Post.model_name.human) %></h2>
 
   <div class="my-10">
     <%= link_to t("app.messages.new"), new_admin_post_path, class: "app-btn-primary" %>
