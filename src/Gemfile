@@ -109,3 +109,5 @@ end
 group :development do
   gem "sidekiq"
 end
+
+gem "csv"

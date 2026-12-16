@@ -5,11 +5,24 @@ class Admin::PostsController < Admin::BaseController
   # 一覧画面
   def index
     list_service = AdminServices::PostServices::ListService.new
+    csv_service = AdminServices::PostServices::CsvService.new
 
     page = params[:page]
     @keyword = params[:keyword]
 
-    @posts = list_service.get_list(page, @keyword)
+    @posts = list_service.get_list(page, @keyword, params[:format])
+
+    respond_to do |format|
+      format.html { render }
+      format.csv {
+        ret = csv_service.generate_csv(@posts)
+        send_data(
+          ret[:csv],
+          filename: ret[:filename],
+          type: ret[:type]
+        )
+      }
+    end
   end
 
   # 新規作成画面

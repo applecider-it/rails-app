@@ -14,6 +14,12 @@
   <%= render "list" %>
 
   <div class="mt-5">
+    <%= link_to "CSVダウンロード",
+      admin_posts_path(request.query_parameters.except("page").merge(format: :csv)),
+      class: "app-link-normal" %>
+  </div>
+
+  <div class="mt-5">
     <%= paginate @posts %>
   </div>
 </div>
