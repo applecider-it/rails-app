@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import AlignRight from '@/services/ui/vue/icon/AlignRight.vue';
-import AlignLeft from '@/services/ui/vue/icon/AlignLeft.vue';
-import AlignCenter from '@/services/ui/vue/icon/AlignCenter.vue';
+import AlignRightIcon from '@/services/ui/vue/icon/AlignRightIcon.vue';
+import AlignLeftIcon from '@/services/ui/vue/icon/AlignLeftIcon.vue';
+import AlignCenterIcon from '@/services/ui/vue/icon/AlignCenterIcon.vue';
 
 import { useRichtextEditor } from '../../../vue-hook/useRichtextEditor';
 import { toolbarCommon } from '../../../richtext-editor/toolbar';
@@ -28,7 +28,7 @@ const editor = props.richtextEditor.editor;
       type="button"
       title="左揃え"
     >
-      <AlignLeft class="size-4" />
+      <AlignLeftIcon class="size-4" />
     </button>
     <button
       @click="editor?.chain().focus().setTextAlign('center').run()"
@@ -41,7 +41,7 @@ const editor = props.richtextEditor.editor;
       type="button"
       title="中央揃え"
     >
-      <AlignCenter class="size-4" />
+      <AlignCenterIcon class="size-4" />
     </button>
     <button
       @click="editor?.chain().focus().setTextAlign('right').run()"
@@ -54,7 +54,7 @@ const editor = props.richtextEditor.editor;
       type="button"
       title="右揃え"
     >
-      <AlignRight class="size-4" />
+      <AlignRightIcon class="size-4" />
     </button>
   </div>
 </template>
