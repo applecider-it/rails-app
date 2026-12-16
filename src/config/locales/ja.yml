@@ -5,9 +5,12 @@ ja:
     admin:
       name: "RailsAppAdmin"
     messages:
+      index_any: "%{name}一覧"
       search: "検索"
       new: "新規作成"
+      new_any: "新規%{name}"
       update: "更新"
+      update_any: "%{name}更新"
       commit: "確定"
       destroy: "削除"
       confirm_destroy: "本当に削除しますか？"

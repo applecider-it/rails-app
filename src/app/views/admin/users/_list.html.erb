@@ -5,8 +5,8 @@
         <th>ID</th>
         <th><%= User.human_attribute_name(:name) %></th>
         <th><%= User.human_attribute_name(:email) %></th>
-        <th>作成日時</th>
-        <th>削除日時</th>
+        <th><%= User.human_attribute_name(:created_at) %></th>
+        <th><%= User.human_attribute_name(:discarded_at) %></th>
         <th class="text-right">操作</th>
       </tr>
     </thead>
