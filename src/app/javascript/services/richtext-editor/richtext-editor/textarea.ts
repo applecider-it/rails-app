@@ -127,7 +127,6 @@ export function setContentWithSelection(
   // マーカーが見つからなかったときは、そのままにする
   if (startPos === -1 || endPos === -1) {
     editor.commands.setContent(html);
-    editor.commands.focus();
     return;
   }
 
