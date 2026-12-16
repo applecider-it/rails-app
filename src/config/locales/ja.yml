@@ -5,10 +5,15 @@ ja:
     admin:
       name: "RailsAppAdmin"
     messages:
+      new: "新規作成"
+      commit: "確定"
+      destroy: "削除"
+      confirm_destroy: "本当に削除しますか？"
       created: "作成しました。"
       updated: "更新しました。"
       destroyed: "削除しました。"
       restored: "復元しました。"
+      csv_download: "CSVダウンロード"
     data:
       prefectures:
         1: "北海道"

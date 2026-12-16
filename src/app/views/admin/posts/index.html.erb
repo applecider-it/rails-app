@@ -4,7 +4,7 @@
   <h2 class="app-admin-h2">ブログ一覧</h2>
 
   <div class="my-10">
-    <%= link_to "新規作成", new_admin_post_path, class: "app-btn-primary" %>
+    <%= link_to t("app.messages.new"), new_admin_post_path, class: "app-btn-primary" %>
   </div>
 
   <div class="my-3">
@@ -14,7 +14,7 @@
   <%= render "list" %>
 
   <div class="mt-5">
-    <%= link_to "CSVダウンロード",
+    <%= link_to t("app.messages.csv_download"),
       admin_posts_path(request.query_parameters.except("page").merge(format: :csv)),
       class: "app-link-normal" %>
   </div>

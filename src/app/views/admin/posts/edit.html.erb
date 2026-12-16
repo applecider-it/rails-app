@@ -10,7 +10,7 @@
     <%= render "form", form: form, post: @post %>
 
     <div class="my-7">
-      <%= form.submit "確定", class: "app-btn-primary w-40" %>
+      <%= form.submit t("app.messages.commit"), class: "app-btn-primary w-40" %>
     </div>
   <% end %>
 
@@ -18,11 +18,11 @@
       window.App.funcs.checkFormChanges(document.getElementById('delete-form'), {'clearOnly': true});
   </script>
   <div class="mt-20">
-    <%= button_to "削除", admin_post_path(@post), method: :delete,
+    <%= button_to t("app.messages.destroy"), admin_post_path(@post), method: :delete,
       class: "app-btn-danger",
       form: {
         id: "delete-form",
-        onsubmit: "return confirm('本当に削除しますか？');"
+        onsubmit: "return confirm('#{t("app.messages.confirm_destroy")}');"
       } %>
   </div>
 </div>
