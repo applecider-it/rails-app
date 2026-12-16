@@ -13,12 +13,18 @@ export const addFileToEditor = async (editor: ReturnType<typeof useEditor>) => {
   const chain = editor.value.chain().focus();
 
   if (fileModalValue.attached.isImage) {
+    // 画像の場合
+
+    // 画像を追加
     chain
       .setImage({ src: fileModalValue.attached.fileUrl, title: fileModalValue.title })
       .run();
     return;
   }
 
+  // 画像以外の場合
+
+  // ダウンロードリンクを追加
   chain
     .insertContent([
       {
