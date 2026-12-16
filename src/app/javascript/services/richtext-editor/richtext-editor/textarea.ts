@@ -124,9 +124,10 @@ export function setContentWithSelection(
     if (e !== -1) endPos = pos + e;
   });
 
-  // マーカーが見つからなかったとき（属性の中に入った等）は、そのままにする
+  // マーカーが見つからなかったときは、そのままにする
   if (startPos === -1 || endPos === -1) {
     editor.commands.setContent(html);
+    editor.commands.focus();
     return;
   }
 
@@ -142,4 +143,7 @@ export function setContentWithSelection(
   tr.scrollIntoView(); // 選択位置が見える位置までスクロール
 
   editor.view.dispatch(tr);
+
+  // これがないとスクロールが反映されない
+  editor.commands.focus();
 }

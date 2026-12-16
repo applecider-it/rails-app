@@ -44,7 +44,6 @@ export function useMain(initialValue: string, onChange: (val: string) => void) {
       await nextTick();
 
       setContentWithSelection(editor.value, textareaContent.value, start, end);
-      editor.value.commands.focus();
     } else {
       // エディタ → textarea
 
