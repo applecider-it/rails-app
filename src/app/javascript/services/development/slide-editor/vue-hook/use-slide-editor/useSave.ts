@@ -1,10 +1,9 @@
-import { onMounted, Ref, nextTick } from 'vue';
+import { onMounted, nextTick } from 'vue';
 
 import { cloneJson } from '@/services/data/json';
 import { showToast, setIsLoading } from '@/services/ui/message';
 import { setIsDirty } from '@/services/form/check-form-changes';
 
-import { SlideElement } from '../../types';
 import { saveSlideData, loadSlideData } from '../../slide-editor/save';
 import { NormalizeSaveData } from '../../slide-editor/elements';
 

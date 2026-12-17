@@ -12,7 +12,7 @@ export function useSlideEditor() {
 
   const elements = useElements(main);
 
-  const interaction = useInteraction(main);
+  const interaction = useInteraction(main, (id) => elements.selectElement(id));
 
   const save = useSave(main);
 

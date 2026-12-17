@@ -14,6 +14,11 @@ export function useElements(main: ReturnType<typeof useMain>) {
     selectedId.value = null;
   };
 
+  /** 指定したIDの要素を選択状態にする */
+  const selectElement = (id: string) => {
+    selectedId.value = id;
+  };
+
   /** 新しい要素（テキストまたは図形）をスライドに追加する */
   const addElement = (type: ElementType) => {
     const newEl: SlideElement = createSlideElement(type);
@@ -59,5 +64,6 @@ export function useElements(main: ReturnType<typeof useMain>) {
     addElement,
     moveElement,
     deselect,
+    selectElement,
   };
 }

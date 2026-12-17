@@ -1,21 +1,19 @@
-import { reactive, Ref, ComputedRef } from 'vue';
+import { reactive } from 'vue';
 
 import { SlideElement, InteractionType } from '../../types';
 
-import { GRID_SIZE, snap } from '../../slide-editor/grid';
+import { snap } from '../../slide-editor/grid';
 
 import { useMain } from './useMain';
 
 /**
  * インタラクション管理用Hook
  */
-export function useInteraction(main: ReturnType<typeof useMain>) {
-  const { useGrid, selectedId, selectedElement } = main;
-
-  /** 指定したIDの要素を選択状態にする */
-  const selectElement = (id: string) => {
-    selectedId.value = id;
-  };
+export function useInteraction(
+  main: ReturnType<typeof useMain>,
+  selectElement: (id: string) => void,
+) {
+  const { useGrid, selectedElement } = main;
 
   /** ドラッグおよびリサイズのインタラクション状態を管理するオブジェクト */
   const interactionState = reactive({
@@ -95,5 +93,5 @@ export function useInteraction(main: ReturnType<typeof useMain>) {
     window.removeEventListener('pointerup', stopInteraction);
   };
 
-  return { startInteraction, gridSize: GRID_SIZE };
+  return { startInteraction };
 }
