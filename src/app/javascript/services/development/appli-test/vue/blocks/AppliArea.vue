@@ -29,6 +29,14 @@ const { isActive } = useAppli((flg) => {
         >
       </div>
       <div>
+        <a
+          href="https://www.google.com/"
+          class="app-link-normal"
+          target="_blank"
+          >外部サイトリンク(target付き)</a
+        >
+      </div>
+      <div>
         <a href="javascript:console.log(123)" class="app-link-normal"
           >javascriptリンク</a
         >
