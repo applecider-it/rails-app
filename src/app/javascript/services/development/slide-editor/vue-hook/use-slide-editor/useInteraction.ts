@@ -2,12 +2,7 @@ import { reactive, Ref, ComputedRef } from 'vue';
 
 import { SlideElement, InteractionType } from '../../types';
 
-/** グリッドの1マスのサイズ(px) */
-const GRID_SIZE = 10;
-
-/** 値をグリッドに吸着させる */
-const snap = (value: number, grid: number = GRID_SIZE) =>
-  Math.round(value / grid) * grid;
+import { GRID_SIZE, snap } from '../../slide-editor/grid';
 
 /**
  * インタラクション管理用Hook

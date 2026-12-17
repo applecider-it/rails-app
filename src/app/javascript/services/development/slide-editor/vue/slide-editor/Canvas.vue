@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useSlideEditor } from '../../vue-hook/useSlideEditor';
+import { GRID_SIZE } from '../../slide-editor/grid';
 
 interface Props {
   slideEditor: ReturnType<typeof useSlideEditor>;
@@ -10,7 +11,7 @@ const props = defineProps<Props>();
 const { deselect, elements, selectedId } = props.slideEditor.elements;
 const { startInteraction } = props.slideEditor.interaction;
 
-const gridSize = 10;
+const gridSize = GRID_SIZE;
 const showGrid = true;
 </script>
 
