@@ -2,6 +2,13 @@ import { reactive, Ref, ComputedRef } from 'vue';
 
 import { SlideElement, InteractionType } from '../../types';
 
+/** グリッドの1マスのサイズ(px) */
+const GRID_SIZE = 10;
+
+/** 値をグリッドに吸着させる */
+const snap = (value: number, grid: number = GRID_SIZE) =>
+  Math.round(value / grid) * grid;
+
 /**
  * インタラクション管理用Hook
  */
@@ -66,21 +73,25 @@ export function useInteraction(
     const deltaX = e.clientX - interactionState.startX;
     const deltaY = e.clientY - interactionState.startY;
 
+    // Altキーを押している間はスナップを無効化（自由配置）
+    const useSnap = !e.altKey;
+    const fit = (v: number) => (useSnap ? snap(v) : v);
+
     if (interactionState.isDragging) {
       // ドラッグの時
 
-      selectedElement.value.x = interactionState.initialElemX + deltaX;
-      selectedElement.value.y = interactionState.initialElemY + deltaY;
+      selectedElement.value.x = fit(interactionState.initialElemX + deltaX);
+      selectedElement.value.y = fit(interactionState.initialElemY + deltaY);
     } else if (interactionState.isResizing) {
       // リサイズの時
 
       selectedElement.value.width = Math.max(
         40,
-        interactionState.initialWidth + deltaX,
+        fit(interactionState.initialWidth + deltaX),
       );
       selectedElement.value.height = Math.max(
         20,
-        interactionState.initialHeight + deltaY,
+        fit(interactionState.initialHeight + deltaY),
       );
     }
   };
@@ -94,5 +105,5 @@ export function useInteraction(
     window.removeEventListener('pointerup', stopInteraction);
   };
 
-  return { startInteraction };
+  return { startInteraction, gridSize: GRID_SIZE };
 }

@@ -4,9 +4,16 @@ import { SlideElement, InteractionType } from '../../types';
 interface Props {
   elements: SlideElement[];
   selectedId: string | null;
+  /** グリッドの1マスのサイズ(px) */
+  gridSize?: number;
+  /** グリッド線を表示するか */
+  showGrid?: boolean;
 }
 
-defineProps<Props>();
+withDefaults(defineProps<Props>(), {
+  gridSize: 10,
+  showGrid: true,
+});
 
 const emit = defineEmits<{
   deselect: [];
@@ -20,6 +27,19 @@ const emit = defineEmits<{
       class="relative w-200 h-112.5 bg-white shadow-xl rounded-sm overflow-hidden m-auto shrink-0"
       @pointerdown="emit('deselect')"
     >
+      <!-- グリッド線（要素より背面、クリックは透過、1マス分の小さな画像を作って、それをタイル状に敷き詰めている） -->
+      <div
+        v-if="showGrid"
+        class="absolute inset-0 pointer-events-none"
+        :style="{
+          backgroundImage: `
+            linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px)
+          `,
+          backgroundSize: `${gridSize}px ${gridSize}px`,
+        }"
+      ></div>
+
       <!-- スライド要素リスト（配列の後の要素ほど手前に表示されます） -->
       <div
         v-for="(el, index) in elements"
