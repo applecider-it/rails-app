@@ -8,16 +8,20 @@ import { SlideElement } from '../../types';
 import { saveSlideData, loadSlideData } from '../../slide-editor/save';
 import { NormalizeSaveData } from '../../slide-editor/elements';
 
+import { useMain } from './useMain';
+
 /**
  * 保存管理用Hook
  */
-export function useSave(getElements: () => Ref<SlideElement[]>) {
+export function useSave(main: ReturnType<typeof useMain>) {
+  const { elements } = main;
+
   /** 保存する */
   const save = async () => {
     if (!confirm('保存しますが、よろしいですか？')) return;
 
     // JSONに変換
-    const json = cloneJson(getElements().value);
+    const json = cloneJson(elements.value);
     console.log(json);
 
     setIsLoading(true);
@@ -54,7 +58,7 @@ export function useSave(getElements: () => Ref<SlideElement[]>) {
 
     if (needConfirm) showToast('読み込みしました。');
 
-    getElements().value = normalizedSaveData;
+    elements.value = normalizedSaveData;
 
     // elements.valueの時に、watchで、setIsDirty(true);が実行されるため１ティック待つ
     await nextTick();

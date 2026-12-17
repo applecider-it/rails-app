@@ -7,8 +7,8 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const { selectedElement, moveElement, deleteSelectedElement } =
-  props.slideEditor.elements;
+const { selectedElement } = props.slideEditor.main;
+const { moveElement, deleteSelectedElement } = props.slideEditor.elements;
 
 /** CSSクラス用定数 */
 const cssClass = {

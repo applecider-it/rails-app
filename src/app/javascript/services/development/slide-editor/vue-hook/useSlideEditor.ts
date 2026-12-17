@@ -1,5 +1,4 @@
-import { ref } from 'vue';
-
+import { useMain } from './use-slide-editor/useMain';
 import { useInteraction } from './use-slide-editor/useInteraction';
 import { useElements } from './use-slide-editor/useElements';
 import { useEvent } from './use-slide-editor/useEvent';
@@ -9,26 +8,20 @@ import { useSave } from './use-slide-editor/useSave';
  * スライドエディター管理用Hook
  */
 export function useSlideEditor() {
-  const useGrid = ref(true);
-  const elements = useElements();
+  const main = useMain();
 
-  const interaction = useInteraction(
-    () => useGrid,
-    () => elements.selectedId,
-    () => elements.selectedElement,
-  );
+  const elements = useElements(main);
 
-  const save = useSave(() => elements.elements);
+  const interaction = useInteraction(main);
 
-  useEvent(
-    () => elements.selectedId,
-    () => elements.deleteSelectedElement(),
-  );
+  const save = useSave(main);
+
+  useEvent(main, () => elements.deleteSelectedElement());
 
   return {
     elements,
     interaction,
     save,
-    useGrid,
+    main,
   };
 }

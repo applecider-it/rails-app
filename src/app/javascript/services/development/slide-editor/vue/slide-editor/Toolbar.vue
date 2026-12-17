@@ -7,9 +7,9 @@ interface Props {
 
 const props = defineProps<Props>();
 
+const { useGrid } = props.slideEditor.main;
 const { addElement } = props.slideEditor.elements;
 const { save, load } = props.slideEditor.save;
-const { useGrid } = props.slideEditor;
 
 /** CSSクラス用定数 */
 const cssClass = {

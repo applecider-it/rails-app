@@ -8,9 +8,9 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const { deselect, elements, selectedId } = props.slideEditor.elements;
+const { useGrid, elements, selectedId } = props.slideEditor.main;
+const { deselect } = props.slideEditor.elements;
 const { startInteraction } = props.slideEditor.interaction;
-const { useGrid } = props.slideEditor;
 </script>
 
 <template>

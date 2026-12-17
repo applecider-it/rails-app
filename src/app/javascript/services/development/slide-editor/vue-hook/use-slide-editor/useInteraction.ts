@@ -4,17 +4,17 @@ import { SlideElement, InteractionType } from '../../types';
 
 import { GRID_SIZE, snap } from '../../slide-editor/grid';
 
+import { useMain } from './useMain';
+
 /**
  * インタラクション管理用Hook
  */
-export function useInteraction(
-  getUseGrid: () => Ref<boolean>,
-  getSelectedId: () => Ref<string | null>,
-  getSelectedElement: () => ComputedRef<SlideElement | null>,
-) {
+export function useInteraction(main: ReturnType<typeof useMain>) {
+  const { useGrid } = main;
+
   /** 指定したIDの要素を選択状態にする */
   const selectElement = (id: string) => {
-    getSelectedId().value = id;
+    main.selectedId.value = id;
   };
 
   /** ドラッグおよびリサイズのインタラクション状態を管理するオブジェクト */
@@ -64,13 +64,13 @@ export function useInteraction(
 
   /** ポインター移動時に要素の位置やサイズを更新する */
   const onPointerMove = (e: PointerEvent) => {
-    const el = getSelectedElement().value;
+    const el = main.selectedElement.value;
     if (!el) return;
 
     const deltaX = e.clientX - interactionState.startX;
     const deltaY = e.clientY - interactionState.startY;
 
-    const useSnap = getUseGrid().value;
+    const useSnap = useGrid.value;
     const fit = (v: number) => (useSnap ? snap(v) : v);
 
     if (interactionState.isDragging) {
