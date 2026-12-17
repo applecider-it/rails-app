@@ -8,7 +8,7 @@ import { SlideElement } from '../../types';
 /**
  * メイン
  *
- * 変数をまとめる
+ * 主要な変数をまとめる
  */
 export function useMain() {
   /** 変更監視用タイマー */

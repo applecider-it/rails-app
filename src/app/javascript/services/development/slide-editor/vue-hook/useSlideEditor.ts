@@ -6,6 +6,8 @@ import { useSave } from './use-slide-editor/useSave';
 
 /**
  * スライドエディター管理用Hook
+ * 
+ * useMainに主要な変数をまとめる
  */
 export function useSlideEditor() {
   const main = useMain();
