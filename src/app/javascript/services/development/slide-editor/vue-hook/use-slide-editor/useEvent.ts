@@ -9,6 +9,8 @@ export function useEvent(
   main: ReturnType<typeof useMain>,
   deleteSelectedElement: () => void,
 ) {
+  const { selectedId } = main;
+
   /** キーダウンイベント */
   const handleKeyDown = (e: KeyboardEvent) => {
     // 入力関連の場合は無視
@@ -17,7 +19,7 @@ export function useEvent(
     }
 
     // Deleteキー押下時に要素を削除
-    if (e.key === 'Delete' && main.selectedId.value) {
+    if (e.key === 'Delete' && selectedId.value) {
       deleteSelectedElement();
     }
   };

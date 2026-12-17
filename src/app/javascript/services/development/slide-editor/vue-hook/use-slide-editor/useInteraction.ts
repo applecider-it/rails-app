@@ -10,11 +10,11 @@ import { useMain } from './useMain';
  * インタラクション管理用Hook
  */
 export function useInteraction(main: ReturnType<typeof useMain>) {
-  const { useGrid } = main;
+  const { useGrid, selectedId, selectedElement } = main;
 
   /** 指定したIDの要素を選択状態にする */
   const selectElement = (id: string) => {
-    main.selectedId.value = id;
+    selectedId.value = id;
   };
 
   /** ドラッグおよびリサイズのインタラクション状態を管理するオブジェクト */
@@ -64,7 +64,7 @@ export function useInteraction(main: ReturnType<typeof useMain>) {
 
   /** ポインター移動時に要素の位置やサイズを更新する */
   const onPointerMove = (e: PointerEvent) => {
-    const el = main.selectedElement.value;
+    const el = selectedElement.value;
     if (!el) return;
 
     const deltaX = e.clientX - interactionState.startX;
