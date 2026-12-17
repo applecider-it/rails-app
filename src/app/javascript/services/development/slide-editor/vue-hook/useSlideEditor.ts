@@ -10,13 +10,13 @@ import { useSave } from './use-slide-editor/useSave';
 export function useSlideEditor() {
   const main = useMain();
 
-  const elements = useElements(main);
-
   const interaction = useInteraction(main, (id) => elements.selectElement(id));
 
   const save = useSave(main);
 
   useEvent(main, () => elements.deleteSelectedElement());
+
+  const elements = useElements(main);
 
   return {
     elements,
