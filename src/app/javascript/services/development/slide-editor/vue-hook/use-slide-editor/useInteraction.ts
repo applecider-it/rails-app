@@ -8,12 +8,12 @@ import { GRID_SIZE, snap } from '../../slide-editor/grid';
  * インタラクション管理用Hook
  */
 export function useInteraction(
-  selectedId: Ref<string | null>,
-  selectedElement: ComputedRef<SlideElement | null>,
+  getSelectedId: () => Ref<string | null>,
+  getSelectedElement: () => ComputedRef<SlideElement | null>,
 ) {
   /** 指定したIDの要素を選択状態にする */
   const selectElement = (id: string) => {
-    selectedId.value = id;
+    getSelectedId().value = id;
   };
 
   /** ドラッグおよびリサイズのインタラクション状態を管理するオブジェクト */
@@ -63,7 +63,8 @@ export function useInteraction(
 
   /** ポインター移動時に要素の位置やサイズを更新する */
   const onPointerMove = (e: PointerEvent) => {
-    if (!selectedElement.value) return;
+    const el = getSelectedElement().value;
+    if (!el) return;
 
     const deltaX = e.clientX - interactionState.startX;
     const deltaY = e.clientY - interactionState.startY;
@@ -75,19 +76,13 @@ export function useInteraction(
     if (interactionState.isDragging) {
       // ドラッグの時
 
-      selectedElement.value.x = fit(interactionState.initialElemX + deltaX);
-      selectedElement.value.y = fit(interactionState.initialElemY + deltaY);
+      el.x = fit(interactionState.initialElemX + deltaX);
+      el.y = fit(interactionState.initialElemY + deltaY);
     } else if (interactionState.isResizing) {
       // リサイズの時
 
-      selectedElement.value.width = Math.max(
-        40,
-        fit(interactionState.initialWidth + deltaX),
-      );
-      selectedElement.value.height = Math.max(
-        20,
-        fit(interactionState.initialHeight + deltaY),
-      );
+      el.width = Math.max(40, fit(interactionState.initialWidth + deltaX));
+      el.height = Math.max(20, fit(interactionState.initialHeight + deltaY));
     }
   };
 

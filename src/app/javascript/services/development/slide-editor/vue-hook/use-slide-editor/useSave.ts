@@ -11,13 +11,13 @@ import { NormalizeSaveData } from '../../slide-editor/elements';
 /**
  * 保存管理用Hook
  */
-export function useSave(elements: Ref<SlideElement[]>) {
+export function useSave(getElements: () => Ref<SlideElement[]>) {
   /** 保存する */
   const save = async () => {
     if (!confirm('保存しますが、よろしいですか？')) return;
 
     // JSONに変換
-    const json = cloneJson(elements.value);
+    const json = cloneJson(getElements().value);
     console.log(json);
 
     setIsLoading(true);
@@ -54,7 +54,7 @@ export function useSave(elements: Ref<SlideElement[]>) {
 
     if (needConfirm) showToast('読み込みしました。');
 
-    elements.value = normalizedSaveData;
+    getElements().value = normalizedSaveData;
 
     // elements.valueの時に、watchで、setIsDirty(true);が実行されるため１ティック待つ
     await nextTick();

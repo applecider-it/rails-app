@@ -4,7 +4,7 @@ import { onMounted, onUnmounted, Ref } from 'vue';
  * イベント管理用Hook
  */
 export function useEvent(
-  selectedId: Ref<string | null>,
+  getSelectedId: () => Ref<string | null>,
   deleteSelectedElement: () => void,
 ) {
   /** キーダウンイベント */
@@ -15,7 +15,7 @@ export function useEvent(
     }
 
     // Deleteキー押下時に要素を削除
-    if (e.key === 'Delete' && selectedId.value) {
+    if (e.key === 'Delete' && getSelectedId().value) {
       deleteSelectedElement();
     }
   };
