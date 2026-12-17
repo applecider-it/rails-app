@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { ElementType } from '../../types';
+import { useSlideEditor } from '../../vue-hook/useSlideEditor';
 
-const emit = defineEmits<{
-  addElement: [type: ElementType];
-  save: [];
-  load: [needConfirm?: boolean];
-}>();
+interface Props {
+  slideEditor: ReturnType<typeof useSlideEditor>;
+}
+
+const props = defineProps<Props>();
+
+const { addElement } = props.slideEditor.elements;
+const { save, load } = props.slideEditor.save;
 
 /** CSSクラス用定数 */
 const cssClass = {
@@ -17,13 +20,13 @@ const cssClass = {
   <header
     class="h-14 bg-white border-b border-slate-200 px-4 flex items-center gap-3 shadow-sm z-10"
   >
-    <button @click="emit('addElement', 'text')" :class="cssClass.btn">
+    <button @click="addElement('text')" :class="cssClass.btn">
       <span>＋</span> テキスト追加
     </button>
-    <button @click="emit('addElement', 'shape')" :class="cssClass.btn">
+    <button @click="addElement('shape')" :class="cssClass.btn">
       <span>＋</span> 図形追加
     </button>
-    <button @click="emit('save')" :class="cssClass.btn">保存</button>
-    <button @click="emit('load')" :class="cssClass.btn">読み込み</button>
+    <button @click="save" :class="cssClass.btn">保存</button>
+    <button @click="load()" :class="cssClass.btn">読み込み</button>
   </header>
 </template>

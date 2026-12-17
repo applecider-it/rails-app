@@ -7,32 +7,20 @@ import { useSave } from './use-slide-editor/useSave';
  * スライドエディター管理用Hook
  */
 export function useSlideEditor() {
-  const {
-    selectedId,
-    selectedElement,
-    deleteSelectedElement,
-    addElement,
-    moveElement,
-    deselect,
-    elements,
-  } = useElements();
+  const elements = useElements();
 
-  const { startInteraction } = useInteraction(selectedId, selectedElement);
+  const interaction = useInteraction(
+    elements.selectedId,
+    elements.selectedElement,
+  );
 
-  const { save, load } = useSave(elements);
+  const save = useSave(elements.elements);
 
-  useEvent(selectedId, deleteSelectedElement);
+  useEvent(elements.selectedId, elements.deleteSelectedElement);
 
   return {
-    addElement,
-    deselect,
     elements,
-    selectedId,
-    startInteraction,
-    selectedElement,
-    moveElement,
-    deleteSelectedElement,
+    interaction,
     save,
-    load,
   };
 }

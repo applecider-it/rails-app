@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { SlideElement } from '../../types';
+import { useSlideEditor } from '../../vue-hook/useSlideEditor';
 
-const selectedElement = defineModel<SlideElement | null>('selectedElement');
+interface Props {
+  slideEditor: ReturnType<typeof useSlideEditor>;
+}
 
-const emit = defineEmits<{
-  moveElement: [position: 'front' | 'back'];
-  deleteSelectedElement: [];
-}>();
+const props = defineProps<Props>();
+
+const { selectedElement, moveElement, deleteSelectedElement } =
+  props.slideEditor.elements;
 
 /** CSSクラス用定数 */
 const cssClass = {
@@ -74,10 +76,10 @@ const cssClass = {
           >レイヤー順序</span
         >
         <div class="grid grid-cols-2 gap-2">
-          <button @click="emit('moveElement', 'front')" :class="cssClass.btn">
+          <button @click="moveElement('front')" :class="cssClass.btn">
             最前面へ
           </button>
-          <button @click="emit('moveElement', 'back')" :class="cssClass.btn">
+          <button @click="moveElement('back')" :class="cssClass.btn">
             最背面へ
           </button>
         </div>
@@ -85,7 +87,7 @@ const cssClass = {
 
       <div class="border-t border-slate-100 pt-3">
         <button
-          @click="emit('deleteSelectedElement')"
+          @click="deleteSelectedElement"
           class="w-full py-2 px-3 text-xs font-medium bg-red-50 hover:bg-red-100 text-red-600 rounded border border-red-200 transition-colors flex items-center justify-center gap-1"
         >
           この要素を削除
@@ -111,8 +113,7 @@ const cssClass = {
             {{ item.label }}:
             <span class="font-bold text-slate-800">{{
               Math.round(item.value)
-            }}</span
-            >px
+            }}</span>px
           </div>
         </div>
       </div>

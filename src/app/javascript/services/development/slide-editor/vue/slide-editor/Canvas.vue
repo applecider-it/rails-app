@@ -1,31 +1,24 @@
 <script setup lang="ts">
-import { SlideElement, InteractionType } from '../../types';
+import { useSlideEditor } from '../../vue-hook/useSlideEditor';
 
 interface Props {
-  elements: SlideElement[];
-  selectedId: string | null;
-  /** グリッドの1マスのサイズ(px) */
-  gridSize?: number;
-  /** グリッド線を表示するか */
-  showGrid?: boolean;
+  slideEditor: ReturnType<typeof useSlideEditor>;
 }
 
-withDefaults(defineProps<Props>(), {
-  gridSize: 10,
-  showGrid: true,
-});
+const props = defineProps<Props>();
 
-const emit = defineEmits<{
-  deselect: [];
-  startInteraction: [e: PointerEvent, type: InteractionType, el: SlideElement];
-}>();
+const { deselect, elements, selectedId } = props.slideEditor.elements;
+const { startInteraction } = props.slideEditor.interaction;
+
+const gridSize = 10;
+const showGrid = true;
 </script>
 
 <template>
   <main class="flex-1 p-6 overflow-auto flex bg-slate-200">
     <div
       class="relative w-200 h-112.5 bg-white shadow-xl rounded-sm overflow-hidden m-auto shrink-0"
-      @pointerdown="emit('deselect')"
+      @pointerdown="deselect"
     >
       <!-- グリッド線（要素より背面、クリックは透過、1マス分の小さな画像を作って、それをタイル状に敷き詰めている） -->
       <div
@@ -56,7 +49,7 @@ const emit = defineEmits<{
           backgroundColor: el.type === 'shape' ? el.color : 'transparent',
           color: el.type === 'text' ? el.color : '#ffffff',
         }"
-        @pointerdown="emit('startInteraction', $event, 'drag', el)"
+        @pointerdown="startInteraction($event, 'drag', el)"
       >
         <!-- テキスト・図形コンテンツ -->
         <div
@@ -70,7 +63,7 @@ const emit = defineEmits<{
         <div
           v-if="el.id === selectedId"
           class="absolute -right-1.5 -bottom-1.5 w-3.5 h-3.5 bg-blue-600 border-2 border-white rounded-full cursor-se-resize shadow-sm"
-          @pointerdown="emit('startInteraction', $event, 'resize', el)"
+          @pointerdown="startInteraction($event, 'resize', el)"
         ></div>
       </div>
     </div>
