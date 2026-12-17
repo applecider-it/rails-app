@@ -10,9 +10,7 @@ const props = defineProps<Props>();
 
 const { deselect, elements, selectedId } = props.slideEditor.elements;
 const { startInteraction } = props.slideEditor.interaction;
-
-const gridSize = GRID_SIZE;
-const showGrid = true;
+const { useGrid } = props.slideEditor;
 </script>
 
 <template>
@@ -23,14 +21,14 @@ const showGrid = true;
     >
       <!-- グリッド線（要素より背面、クリックは透過、1マス分の小さな画像を作って、それをタイル状に敷き詰めている） -->
       <div
-        v-if="showGrid"
+        v-if="useGrid"
         class="absolute inset-0 pointer-events-none"
         :style="{
           backgroundImage: `
             linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px)
           `,
-          backgroundSize: `${gridSize}px ${gridSize}px`,
+          backgroundSize: `${GRID_SIZE}px ${GRID_SIZE}px`,
         }"
       ></div>
 

@@ -8,6 +8,7 @@ import { GRID_SIZE, snap } from '../../slide-editor/grid';
  * インタラクション管理用Hook
  */
 export function useInteraction(
+  getUseGrid: () => Ref<boolean>,
   getSelectedId: () => Ref<string | null>,
   getSelectedElement: () => ComputedRef<SlideElement | null>,
 ) {
@@ -69,8 +70,7 @@ export function useInteraction(
     const deltaX = e.clientX - interactionState.startX;
     const deltaY = e.clientY - interactionState.startY;
 
-    // Altキーを押している間はスナップを無効化（自由配置）
-    const useSnap = !e.altKey;
+    const useSnap = getUseGrid().value;
     const fit = (v: number) => (useSnap ? snap(v) : v);
 
     if (interactionState.isDragging) {

@@ -9,6 +9,7 @@ const props = defineProps<Props>();
 
 const { addElement } = props.slideEditor.elements;
 const { save, load } = props.slideEditor.save;
+const { useGrid } = props.slideEditor;
 
 /** CSSクラス用定数 */
 const cssClass = {
@@ -28,5 +29,8 @@ const cssClass = {
     </button>
     <button @click="save" :class="cssClass.btn">保存</button>
     <button @click="load()" :class="cssClass.btn">読み込み</button>
+    <button @click="useGrid = !useGrid" :class="cssClass.btn">
+      グリッド {{ useGrid ? '有効' : '無効' }}
+    </button>
   </header>
 </template>
