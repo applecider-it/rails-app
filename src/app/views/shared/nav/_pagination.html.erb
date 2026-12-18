@@ -17,21 +17,22 @@ css_classes = {
     },
   },
 }
+meta = DataServices::PaginationService.pagination_meta(pagy)
 %>
-<% if pagy.pages > 1 %>
+<% if meta[:pages] > 1 %>
   <%# プライマリーページネーション %>
   <nav class="my-10 space-x-2 hidden md:flex justify-between items-center" role="navigation" aria-label="pager">
     <span>
       <span>
-        <% if pagy.previous %>
+        <% if meta[:previous] %>
           <%= link_to t('views.pagination.first').html_safe, app_page_path_with_query(1), class: css_classes[:primary][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.first').html_safe %></span>
         <% end %>
       </span>
       <span>
-        <% if pagy.previous %>
-          <%= link_to t('views.pagination.previous').html_safe, app_page_path_with_query(pagy.previous), rel: 'prev', class: css_classes[:primary][:link][:a]  %>
+        <% if meta[:previous] %>
+          <%= link_to t('views.pagination.previous').html_safe, app_page_path_with_query(meta[:previous]), rel: 'prev', class: css_classes[:primary][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.previous').html_safe %></span>
         <% end %>
@@ -39,7 +40,7 @@ css_classes = {
     </span>
 
     <span>
-      <% pagy.send(:series).each do |item| -%>
+      <% meta[:series].each do |item| -%>
         <% case item -%>
         <% when Integer -%>
           <%= link_to item, app_page_path_with_query(item), class: css_classes[:primary][:page_link][:a]  %>
@@ -53,15 +54,15 @@ css_classes = {
 
     <span>
       <span>
-        <% if pagy.next %>
-          <%= link_to t('views.pagination.next').html_safe, app_page_path_with_query(pagy.next), rel: 'next', class: css_classes[:primary][:link][:a]  %>
+        <% if meta[:next] %>
+          <%= link_to t('views.pagination.next').html_safe, app_page_path_with_query(meta[:next]), rel: 'next', class: css_classes[:primary][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.next').html_safe %></span>
         <% end %>
       </span>
       <span>
-        <% if pagy.next %>
-          <%= link_to t('views.pagination.last').html_safe, app_page_path_with_query(pagy.pages), class: css_classes[:primary][:link][:a]  %>
+        <% if meta[:next] %>
+          <%= link_to t('views.pagination.last').html_safe, app_page_path_with_query(meta[:pages]), class: css_classes[:primary][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.last').html_safe %></span>
         <% end %>
@@ -73,8 +74,8 @@ css_classes = {
   <nav class="my-10 justify-between md:hidden flex items-center" role="navigation" aria-label="pager">
     <span>
       <span>
-        <% if pagy.previous %>
-          <%= link_to t('views.pagination.previous').html_safe, app_page_path_with_query(pagy.previous), rel: 'prev', class: css_classes[:responsive][:link][:a]  %>
+        <% if meta[:previous] %>
+          <%= link_to t('views.pagination.previous').html_safe, app_page_path_with_query(meta[:previous]), rel: 'prev', class: css_classes[:responsive][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:responsive][:link][:span] %>"><%= t('views.pagination.previous').html_safe %></span>
         <% end %>
@@ -82,13 +83,13 @@ css_classes = {
     </span>
 
     <span class="text-sm text-slate-500">
-      <span class="font-semibold text-slate-900"><%= pagy.page %></span> / <%= pagy.pages %>
+      <span class="font-semibold text-slate-900"><%= meta[:page] %></span> / <%= meta[:pages] %>
     </span>
 
     <span>
       <span>
-        <% if pagy.next %>
-          <%= link_to t('views.pagination.next').html_safe, app_page_path_with_query(pagy.next), rel: 'next', class: css_classes[:responsive][:link][:a]  %>
+        <% if meta[:next] %>
+          <%= link_to t('views.pagination.next').html_safe, app_page_path_with_query(meta[:next]), rel: 'next', class: css_classes[:responsive][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:responsive][:link][:span] %>"><%= t('views.pagination.next').html_safe %></span>
         <% end %>
