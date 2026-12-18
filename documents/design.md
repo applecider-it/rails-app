@@ -42,7 +42,6 @@ app/
   views/
     admin_users/ <- devise関連
     custom_generators/ <- カスタムジェネレーター（使い方はmemo.txt参照）
-    kaminari/ <- paginationファイル
     users/ <- devise関連
     .
     .
@@ -51,7 +50,6 @@ app/
     initializers/
       cors.rb
       devise.rb
-      kaminari_config.rb <- pagination用
       mini_profiler.rb
       pusher.rb <- pusher用
       sanitize.rb <- サニタイズ設定
@@ -177,5 +175,3 @@ app-container-common: 共通のコンテナ
 ## その他
 
 - `/config/locales/ja.yml`の、`errors.format`を`"%{message}"`にすることで、エラーメッセージを自由に組み立てられるようにしています。
-
-- ページネーションは、デザインをあてやすくするため、１ファイルにまとめています。対象ファイル：`/app/views/kaminari/_paginator.html.erb`
