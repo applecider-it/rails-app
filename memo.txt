@@ -211,6 +211,12 @@ rm lib/templates
 
 rails generate scaffold Memo title:string body:text --force
 
+rails db:migrate
+
+http://localhost:3000/memos/
+
+rails db:rollback
+
 
 gemの場所
 
