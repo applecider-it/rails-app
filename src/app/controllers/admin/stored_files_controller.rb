@@ -10,7 +10,6 @@ class Admin::StoredFilesController < Admin::BaseController
     list_service = AdminServices::StoredFileServices::ListService.new
     json_service = AdminServices::StoredFileServices::JsonService.new
 
-    page = params[:page]
     @images_only = params[:images_only]
     @keyword = params[:keyword]
 
