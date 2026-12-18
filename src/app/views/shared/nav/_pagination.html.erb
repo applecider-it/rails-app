@@ -18,6 +18,7 @@ css_classes = {
   },
 }
 meta = DataServices::PaginationService.pagination_meta(pagy)
+page_url = ->(p) { pagy.page_url(p) }
 %>
 <% if meta[:pages] > 1 %>
   <%# プライマリーページネーション %>
@@ -25,14 +26,14 @@ meta = DataServices::PaginationService.pagination_meta(pagy)
     <span>
       <span>
         <% if meta[:previous] %>
-          <%= link_to t('views.pagination.first').html_safe, app_page_path_with_query(1), class: css_classes[:primary][:link][:a]  %>
+          <%= link_to t('views.pagination.first').html_safe, page_url.(1), class: css_classes[:primary][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.first').html_safe %></span>
         <% end %>
       </span>
       <span>
         <% if meta[:previous] %>
-          <%= link_to t('views.pagination.previous').html_safe, app_page_path_with_query(meta[:previous]), rel: 'prev', class: css_classes[:primary][:link][:a]  %>
+          <%= link_to t('views.pagination.previous').html_safe, page_url.(meta[:previous]), rel: 'prev', class: css_classes[:primary][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.previous').html_safe %></span>
         <% end %>
@@ -43,7 +44,7 @@ meta = DataServices::PaginationService.pagination_meta(pagy)
       <% meta[:series].each do |item| -%>
         <% case item[:type] -%>
         <% when :page -%>
-          <%= link_to item[:page], app_page_path_with_query(item[:page]), class: css_classes[:primary][:page_link][:a]  %>
+          <%= link_to item[:page], page_url.(item[:page]), class: css_classes[:primary][:page_link][:a]  %>
         <% when :current -%>
           <span class="<%= css_classes[:primary][:page_link][:span] %>"><%= item[:page] %></span>
         <% when :gap -%>
@@ -55,14 +56,14 @@ meta = DataServices::PaginationService.pagination_meta(pagy)
     <span>
       <span>
         <% if meta[:next] %>
-          <%= link_to t('views.pagination.next').html_safe, app_page_path_with_query(meta[:next]), rel: 'next', class: css_classes[:primary][:link][:a]  %>
+          <%= link_to t('views.pagination.next').html_safe, page_url.(meta[:next]), rel: 'next', class: css_classes[:primary][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.next').html_safe %></span>
         <% end %>
       </span>
       <span>
         <% if meta[:next] %>
-          <%= link_to t('views.pagination.last').html_safe, app_page_path_with_query(meta[:pages]), class: css_classes[:primary][:link][:a]  %>
+          <%= link_to t('views.pagination.last').html_safe, page_url.(meta[:pages]), class: css_classes[:primary][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.last').html_safe %></span>
         <% end %>
@@ -75,7 +76,7 @@ meta = DataServices::PaginationService.pagination_meta(pagy)
     <span>
       <span>
         <% if meta[:previous] %>
-          <%= link_to t('views.pagination.previous').html_safe, app_page_path_with_query(meta[:previous]), rel: 'prev', class: css_classes[:responsive][:link][:a]  %>
+          <%= link_to t('views.pagination.previous').html_safe, page_url.(meta[:previous]), rel: 'prev', class: css_classes[:responsive][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:responsive][:link][:span] %>"><%= t('views.pagination.previous').html_safe %></span>
         <% end %>
@@ -89,7 +90,7 @@ meta = DataServices::PaginationService.pagination_meta(pagy)
     <span>
       <span>
         <% if meta[:next] %>
-          <%= link_to t('views.pagination.next').html_safe, app_page_path_with_query(meta[:next]), rel: 'next', class: css_classes[:responsive][:link][:a]  %>
+          <%= link_to t('views.pagination.next').html_safe, page_url.(meta[:next]), rel: 'next', class: css_classes[:responsive][:link][:a]  %>
         <% else %>
           <span class="<%= css_classes[:responsive][:link][:span] %>"><%= t('views.pagination.next').html_safe %></span>
         <% end %>
