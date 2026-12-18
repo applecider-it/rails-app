@@ -28,6 +28,6 @@
   <% end %>
 
   <div class="mt-12">
-    <%= paginate @posts %>
+    <%= render "shared/nav/pagination", pagy: @pagy %>
   </div>
 </div>

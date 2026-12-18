@@ -3,7 +3,7 @@
 # ツイートの一覧関連管理
 class TweetServices::ListService
   # 一覧用のオブジェクト
-  def get_list(page, keyword)
+  def get_list(keyword)
     UserTweet
       .kept
       # .discarded
@@ -11,7 +11,5 @@ class TweetServices::ListService
       .includes(:user)
       .order(id: :desc)
       .search_by_keyword(keyword)
-      .page(page)
-      .per(5)
   end
 end

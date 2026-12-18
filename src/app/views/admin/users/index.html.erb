@@ -12,6 +12,6 @@
   <%= render "list" %>
 
   <div class="mt-5">
-    <%= paginate @users %>
+    <%= render "shared/nav/pagination", pagy: @pagy %>
   </div>
 </div>

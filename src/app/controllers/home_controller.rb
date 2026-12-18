@@ -13,7 +13,8 @@ class HomeController < ApplicationController
 
     page = params[:page]
 
-    @infos = info_service.get_infos(page)
+    infos = info_service.get_infos(page)
+    @pagy, @infos = pagy(:offset, infos, limit: 2)
   end
 
   # Pusherの認証

@@ -1,0 +1,98 @@
+<%
+css_classes = {
+  primary: {
+    link: {
+      a: "rounded-full bg-indigo-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 cursor-pointer",
+      span: "rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50",
+    },
+    page_link: {
+      a: "rounded-full bg-indigo-600 px-2 py-1 text-sm font-medium text-white transition hover:bg-indigo-500 cursor-pointer",
+      span: "rounded-full border border-slate-300 bg-white px-2 py-1 text-sm font-medium text-slate-700 transition hover:bg-slate-50",
+    }
+  },
+  responsive: {
+    link: {
+      a: "rounded-full bg-indigo-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-indigo-500 cursor-pointer",
+      span: "rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50",
+    },
+  },
+}
+%>
+<% if pagy.pages > 1 %>
+  <%# プライマリーページネーション %>
+  <nav class="my-10 space-x-2 hidden md:flex justify-between items-center" role="navigation" aria-label="pager">
+    <span>
+      <span>
+        <% if pagy.previous %>
+          <%= link_to t('views.pagination.first').html_safe, app_page_path_with_query(1), class: css_classes[:primary][:link][:a]  %>
+        <% else %>
+          <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.first').html_safe %></span>
+        <% end %>
+      </span>
+      <span>
+        <% if pagy.previous %>
+          <%= link_to t('views.pagination.previous').html_safe, app_page_path_with_query(pagy.previous), rel: 'prev', class: css_classes[:primary][:link][:a]  %>
+        <% else %>
+          <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.previous').html_safe %></span>
+        <% end %>
+      </span>
+    </span>
+
+    <span>
+      <% pagy.send(:series).each do |item| -%>
+        <% case item -%>
+        <% when Integer -%>
+          <%= link_to item, app_page_path_with_query(item), class: css_classes[:primary][:page_link][:a]  %>
+        <% when String -%>
+          <span class="<%= css_classes[:primary][:page_link][:span] %>"><%= item %></span>
+        <% when :gap -%>
+          <span class="px-2"><%= t('views.pagination.truncate').html_safe %></span>
+        <% end -%>
+      <% end -%>
+    </span>
+
+    <span>
+      <span>
+        <% if pagy.next %>
+          <%= link_to t('views.pagination.next').html_safe, app_page_path_with_query(pagy.next), rel: 'next', class: css_classes[:primary][:link][:a]  %>
+        <% else %>
+          <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.next').html_safe %></span>
+        <% end %>
+      </span>
+      <span>
+        <% if pagy.next %>
+          <%= link_to t('views.pagination.last').html_safe, app_page_path_with_query(pagy.pages), class: css_classes[:primary][:link][:a]  %>
+        <% else %>
+          <span class="<%= css_classes[:primary][:link][:span] %>"><%= t('views.pagination.last').html_safe %></span>
+        <% end %>
+      </span>
+    </span>
+  </nav>
+
+  <%# レスポンシブページネーション %>
+  <nav class="my-10 justify-between md:hidden flex items-center" role="navigation" aria-label="pager">
+    <span>
+      <span>
+        <% if pagy.previous %>
+          <%= link_to t('views.pagination.previous').html_safe, app_page_path_with_query(pagy.previous), rel: 'prev', class: css_classes[:responsive][:link][:a]  %>
+        <% else %>
+          <span class="<%= css_classes[:responsive][:link][:span] %>"><%= t('views.pagination.previous').html_safe %></span>
+        <% end %>
+      </span>
+    </span>
+
+    <span class="text-sm text-slate-500">
+      <span class="font-semibold text-slate-900"><%= pagy.page %></span> / <%= pagy.pages %>
+    </span>
+
+    <span>
+      <span>
+        <% if pagy.next %>
+          <%= link_to t('views.pagination.next').html_safe, app_page_path_with_query(pagy.next), rel: 'next', class: css_classes[:responsive][:link][:a]  %>
+        <% else %>
+          <span class="<%= css_classes[:responsive][:link][:span] %>"><%= t('views.pagination.next').html_safe %></span>
+        <% end %>
+      </span>
+    </span>
+  </nav>
+<% end %>

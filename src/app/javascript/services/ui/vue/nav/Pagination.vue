@@ -58,12 +58,7 @@ const btnClassResponsiveBtn = computed(() => [
   stateClass.value,
 ]);
 
-// Kaminariの paginator.render に合わせて、2ページ以上のときだけ表示
-const isVisible = computed(
-  () =>
-    props.paginationMeta.total_pages > 1 &&
-    !props.paginationMeta.is_out_of_range,
-);
+const isVisible = computed(() => props.paginationMeta.pages > 1);
 </script>
 
 <template>
@@ -77,84 +72,68 @@ const isVisible = computed(
     >
       <span class="space-x-1">
         <span>
-          <span
-            v-if="paginationMeta.is_first_page"
-            :class="cssClasses.primary.btn.span"
+          <button
+            v-if="paginationMeta.previous"
+            :class="btnClassPrimaryBtn"
+            @click="changePage(1)"
           >
             最初
-          </span>
-          <button v-else :class="btnClassPrimaryBtn" @click="changePage(1)">
-            最初
           </button>
+          <span v-else :class="cssClasses.primary.btn.span"> 最初 </span>
         </span>
         <span>
-          <span
-            v-if="paginationMeta.is_first_page"
-            :class="cssClasses.primary.btn.span"
-          >
-            前へ
-          </span>
           <button
-            v-else
+            v-if="paginationMeta.previous"
             :class="btnClassPrimaryBtn"
-            @click="changePage(paginationMeta.prev_page)"
+            @click="changePage(paginationMeta.previous)"
           >
             前へ
           </button>
+          <span v-else :class="cssClasses.primary.btn.span"> 前へ </span>
         </span>
       </span>
 
       <span class="space-x-1">
-        <template
-          v-for="(item, index) in paginationMeta.pages"
-          :key="item.type === 'page' ? `page-${item.page}` : `gap-${index}`"
-        >
-          <span v-if="item.type === 'page'">
-            <span v-if="item.current" :class="cssClasses.primary.pageBtn.span">
-              {{ item.page }}
+        <template v-for="(item, index) in paginationMeta.series" :key="index">
+          <span v-if="item === 'gap'" class="px-2">&hellip;</span>
+          <span v-else>
+            <span
+              v-if="typeof item === 'string'"
+              :class="cssClasses.primary.pageBtn.span"
+            >
+              {{ item }}
             </span>
             <button
               v-else
               :class="btnClassPrimaryPageBtn"
-              @click="changePage(item.page)"
+              @click="changePage(item)"
             >
-              {{ item.page }}
+              {{ item }}
             </button>
           </span>
-          <span v-else class="px-2">&hellip;</span>
         </template>
       </span>
 
       <span class="space-x-1">
         <span>
-          <span
-            v-if="paginationMeta.is_last_page"
-            :class="cssClasses.primary.btn.span"
-          >
-            次へ
-          </span>
           <button
-            v-else
+            v-if="paginationMeta.next"
             :class="btnClassPrimaryBtn"
-            @click="changePage(paginationMeta.next_page)"
+            @click="changePage(paginationMeta.next)"
           >
             次へ
           </button>
+          <span v-else :class="cssClasses.primary.btn.span"> 次へ </span>
         </span>
         <span>
-          <span
-            v-if="paginationMeta.is_last_page"
-            :class="cssClasses.primary.btn.span"
-          >
-            最後
-          </span>
           <button
-            v-else
+            v-if="paginationMeta.next"
             :class="btnClassPrimaryBtn"
-            @click="changePage(paginationMeta.total_pages)"
+            @click="changePage(paginationMeta.pages)"
           >
             最後
           </button>
+          <span v-else :class="cssClasses.primary.btn.span"> 最後 </span>
         </span>
       </span>
     </nav>
@@ -167,42 +146,32 @@ const isVisible = computed(
       aria-label="pager"
     >
       <span>
-        <span
-          v-if="paginationMeta.is_first_page"
-          :class="cssClasses.responsive.btn.span"
-        >
-          前のページ
-        </span>
         <button
-          v-else
+          v-if="paginationMeta.previous"
           :class="btnClassResponsiveBtn"
-          @click="changePage(paginationMeta.prev_page)"
+          @click="changePage(paginationMeta.previous)"
         >
           前のページ
         </button>
+        <span v-else :class="cssClasses.responsive.btn.span"> 前のページ </span>
       </span>
 
       <span class="text-sm text-slate-500">
         <span class="font-semibold text-slate-900">
-          {{ paginationMeta.current_page }}
+          {{ paginationMeta.page }}
         </span>
-        / {{ paginationMeta.total_pages }}
+        / {{ paginationMeta.pages }}
       </span>
 
       <span>
-        <span
-          v-if="paginationMeta.is_last_page"
-          :class="cssClasses.responsive.btn.span"
-        >
-          次のページ
-        </span>
         <button
-          v-else
+          v-if="paginationMeta.next"
           :class="btnClassResponsiveBtn"
-          @click="changePage(paginationMeta.next_page)"
+          @click="changePage(paginationMeta.next)"
         >
           次のページ
         </button>
+        <span v-else :class="cssClasses.responsive.btn.span"> 次のページ </span>
       </span>
     </nav>
   </template>

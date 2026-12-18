@@ -6,9 +6,9 @@ class PostsController < ApplicationController
   def index
     list_service = PostServices::ListService.new
 
-    page = params[:page]
+    posts = list_service.get_list
 
-    @posts = list_service.get_list(page)
+    @pagy, @posts = pagy(:offset, posts, limit: 3)
   end
 
   # 詳細画面

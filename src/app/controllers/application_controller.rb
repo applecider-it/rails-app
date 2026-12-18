@@ -1,5 +1,7 @@
 # アプリケーション共通のコントローラー
 class ApplicationController < ActionController::Base
+  include Pagy::Method
+
   # WebP画像、Webプッシュ、バッジ、インポートマップ、CSSネスティング、およびCSS `:has` に対応した、モダンブラウザのみを許可する。
   allow_browser versions: :modern
 

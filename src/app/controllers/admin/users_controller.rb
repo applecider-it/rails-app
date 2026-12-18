@@ -6,10 +6,10 @@ class Admin::UsersController < Admin::BaseController
   def index
     list_service = AdminServices::UserServices::ListService.new
 
-    page = params[:page]
     @keyword = params[:keyword]
 
-    @users = list_service.get_list(page, @keyword)
+    users = list_service.get_list(@keyword)
+    @pagy, @users = pagy(:offset, users, limit: 3)
   end
 
   # 新規作成画面

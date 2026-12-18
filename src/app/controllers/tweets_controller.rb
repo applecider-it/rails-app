@@ -14,16 +14,15 @@ class TweetsController < ApplicationController
     list_service = TweetServices::ListService.new
     json_service = TweetServices::JsonService.new
 
-    page = params[:page]
     keyword = params[:keyword]
-    @tweets = list_service.get_list page, keyword
+    tweets = list_service.get_list keyword
+    @pagy, @tweets = pagy(:offset, tweets, limit: 5)
 
     # sleep 1 # JS動作確認用
 
     render json: {
       tweets: json_service.to_list_json(@tweets),
-      pagination_meta: DataServices::PaginationService.pagination_meta(@tweets)
-      # pagination_meta: DataServices::PaginationService.pagination_meta_by_lib(@tweets, view_context),
+      pagination_meta: DataServices::PaginationService.pagination_meta(@pagy)
     }
   end
 

@@ -18,9 +18,7 @@ class InfoServices::InfoService
     .select { |info| info.fetch(:visible, false) }  # 表示可能なものだけ絞り込む(未指定は非表示扱い)
     .sort_by { |info| info[:date] }.reverse  # 日付でソート
 
-    Kaminari.paginate_array(infos)
-      .page(page)
-      .per(2)
+    infos
   end
 
   # 詳細を変換

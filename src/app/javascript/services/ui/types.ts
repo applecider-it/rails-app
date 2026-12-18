@@ -7,28 +7,15 @@ export type Toast = {
 
 export type Toasts = Toast[];
 
-/** ページネーションのメタ情報のページ情報 */
-type PaginationMetaPage =
-  | {
-      type: 'page';
-      page: number;
-      current: boolean;
-      rel: string;
-    }
-  | {
-      type: 'gap';
-    };
+/** ページネーションのメタ情報のページリンク用情報 */
+type PaginationMetaSeries = string | number;
 
 /** ページネーションのメタ情報 */
 export type PaginationMeta = {
-  current_page: number;
-  next_page: number;
-  prev_page: number;
-  total_pages: number;
-  total_count: number;
-  per_page: number;
-  is_out_of_range: boolean;
-  is_first_page: boolean;
-  is_last_page: boolean;
-  pages: PaginationMetaPage[];
+  page: number;
+  pages: number;
+  previous: number | null;
+  next: number | null;
+  count: number;
+  series: PaginationMetaSeries[];
 };

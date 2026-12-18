@@ -14,7 +14,8 @@ class Admin::StoredFilesController < Admin::BaseController
     @images_only = params[:images_only]
     @keyword = params[:keyword]
 
-    @stored_files = list_service.get_list(page, @images_only == "1", @keyword, request.format.symbol)
+    stored_files = list_service.get_list(@images_only == "1", @keyword)
+    @pagy, @stored_files = pagy(:offset, stored_files, limit: request.format.symbol == :json ? 3 : 5)
 
     respond_to do |format|
       format.html { render }
@@ -25,7 +26,7 @@ class Admin::StoredFilesController < Admin::BaseController
 
         render json: {
           stored_files: stored_files_json,
-          pagination_meta: DataServices::PaginationService.pagination_meta(@stored_files)
+          pagination_meta: DataServices::PaginationService.pagination_meta(@pagy)
         }
       }
     end

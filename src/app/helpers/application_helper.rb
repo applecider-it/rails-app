@@ -12,4 +12,9 @@ module ApplicationHelper
   def app_sanitize_richtext(val)
     DataServices::RichtextService.sanitize_richtext(val)
   end
+
+  # 検索条件などを残したページネーション用リンク
+  def app_page_path_with_query(page)
+    url_for(request.query_parameters.merge(page: page))
+  end
 end

@@ -19,7 +19,7 @@ const { paginationMeta, files, onSelectFile, changePage } =
 
   <div class="min-h-20">
     <div v-if="paginationMeta">
-      <div v-if="paginationMeta.total_count > 0">
+      <div v-if="paginationMeta.count > 0">
         <div class="flex flex-wrap gap-1 items-center my-2">
           <template v-for="(file, index) in files" :key="index">
             <img
