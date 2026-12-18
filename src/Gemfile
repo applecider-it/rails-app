@@ -110,4 +110,4 @@ end
 
 gem "csv"
 
-gem 'pagy'
+gem "pagy"

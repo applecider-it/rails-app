@@ -32,7 +32,7 @@ class DataServices::PaginationService
       previous: pagy.previous,
       next: pagy.next,
       count: pagy.count,
-      series: series,
+      series: series
     }
   end
 end
