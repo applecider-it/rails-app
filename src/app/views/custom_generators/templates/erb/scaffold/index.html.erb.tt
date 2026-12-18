@@ -42,6 +42,6 @@
   </div>
 
   <div class="mt-5">
-    <%%= paginate @<%= plural_table_name %> %>
+    <%%= render "shared/nav/pagination", pagy: @pagy %>
   </div>
 </div>

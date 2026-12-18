@@ -6,9 +6,8 @@ class Admin::Users::TweetsController < Admin::BaseController
   def index
     list_service = AdminServices::UserServices::TweetServices::ListService.new
 
-    page = params[:page]
-
-    @tweets = list_service.get_list(@user, page)
+    tweets = list_service.get_list(@user)
+    @pagy, @tweets = pagy(:offset, tweets, limit: 3)
   end
 
   # カレントデータの取得
