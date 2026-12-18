@@ -41,11 +41,11 @@ meta = DataServices::PaginationService.pagination_meta(pagy)
 
     <span>
       <% meta[:series].each do |item| -%>
-        <% case item -%>
-        <% when Integer -%>
-          <%= link_to item, app_page_path_with_query(item), class: css_classes[:primary][:page_link][:a]  %>
-        <% when String -%>
-          <span class="<%= css_classes[:primary][:page_link][:span] %>"><%= item %></span>
+        <% case item[:type] -%>
+        <% when :page -%>
+          <%= link_to item[:page], app_page_path_with_query(item[:page]), class: css_classes[:primary][:page_link][:a]  %>
+        <% when :current -%>
+          <span class="<%= css_classes[:primary][:page_link][:span] %>"><%= item[:page] %></span>
         <% when :gap -%>
           <span class="px-2"><%= t('views.pagination.truncate').html_safe %></span>
         <% end -%>

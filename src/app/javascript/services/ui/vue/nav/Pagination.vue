@@ -95,20 +95,20 @@ const isVisible = computed(() => props.paginationMeta.pages > 1);
 
       <span class="space-x-1">
         <template v-for="(item, index) in paginationMeta.series" :key="index">
-          <span v-if="item === 'gap'" class="px-2">&hellip;</span>
+          <span v-if="item.type === 'gap'" class="px-2">&hellip;</span>
           <span v-else>
             <span
-              v-if="typeof item === 'string'"
+              v-if="item.type === 'current'"
               :class="cssClasses.primary.pageBtn.span"
             >
-              {{ item }}
+              {{ item.page }}
             </span>
             <button
               v-else
               :class="btnClassPrimaryPageBtn"
-              @click="changePage(item)"
+              @click="changePage(item.page)"
             >
-              {{ item }}
+              {{ item.page }}
             </button>
           </span>
         </template>
