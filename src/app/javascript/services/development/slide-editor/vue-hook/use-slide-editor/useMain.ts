@@ -3,6 +3,8 @@ import { ref, computed, watch } from 'vue';
 import { cloneJson } from '@/services/data/json';
 import { setIsDirty } from '@/services/form/check-form-changes';
 
+import { initailUseGrid, saveUseGrid } from '../../slide-editor/grid';
+
 import { SlideElement } from '../../types';
 
 /**
@@ -21,7 +23,7 @@ export function useMain() {
   const selectedId = ref<string | null>(null);
 
   /** グリッドフラグ */
-  const useGrid = ref(true);
+  const useGrid = ref(initailUseGrid());
 
   /** 現在選択されている要素のオブジェクトを返す算出プロパティ */
   const selectedElement = computed(() => {
@@ -30,7 +32,7 @@ export function useMain() {
     return elements.value.find((el) => el.id === selectedId.value) || null;
   });
 
-  // 要素全体の変更を監視し、デバッグ用ログを出力するウォッチャー
+  // 要素全体の変更を監視
   watch(
     elements,
     (newVal) => {
@@ -47,9 +49,14 @@ export function useMain() {
     { deep: true },
   );
 
-  // 選択IDの変更を監視し、デバッグ用ログを出力するウォッチャー
+  // 選択IDの変更を監視
   watch(selectedId, (newId) => {
     console.log('【Selection Changed】 選択ID:', newId);
+  });
+
+  // グリッドフラグの変更を監視
+  watch(useGrid, (newVal) => {
+    saveUseGrid(newVal);
   });
 
   return {
