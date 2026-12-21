@@ -1,4 +1,23 @@
+<%
+menu_list = [
+  {
+    title: "Top",
+    url: root_path,
+    icon: "home",
+  },
+  {
+    title: "ツイート",
+    url: tweets_path,
+    icon: "tweet",
+  },
+  {
+    title: "チャット",
+    url: chat_index_path,
+    icon: "chat",
+  }
+]
+%>
 <header id="app-layout-header" class="z-30">
-<%= render 'layouts/shared/navbar/primary' %>
-<%= render 'layouts/shared/navbar/responsive' %>
+<%= render 'layouts/shared/navbar/primary', menu_list: menu_list %>
+<%= render 'layouts/shared/navbar/responsive', menu_list: menu_list %>
 </header>
