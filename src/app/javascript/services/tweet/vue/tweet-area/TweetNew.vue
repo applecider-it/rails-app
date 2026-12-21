@@ -4,10 +4,10 @@ import FieldError from '@/services/form/vue/FieldError.vue';
 import { useTweet } from '../../vue-hook/useTweet.js';
 
 const props = defineProps<{
-  tweet: ReturnType<typeof useTweet>;
+  tweetCtrl: ReturnType<typeof useTweet>;
 }>();
 
-const { onSubmit, content, errors, textareaRef } = props.tweet.newCtrl;
+const { onSubmit, content, errors, textareaRef } = props.tweetCtrl.newCtrl;
 </script>
 
 <template>

@@ -6,15 +6,15 @@ import { useTweet } from '../vue-hook/useTweet.js';
 
 const props = defineProps<{}>();
 
-const tweet = useTweet();
+const tweetCtrl = useTweet();
 </script>
 
 <template>
   <div>
     <h2 class="app-h2">ツイート</h2>
 
-    <TweetNew :tweet="tweet" />
+    <TweetNew :tweetCtrl="tweetCtrl" />
 
-    <TweetList :tweet="tweet" class="mt-10" />
+    <TweetList :tweetCtrl="tweetCtrl" class="mt-10" />
   </div>
 </template>

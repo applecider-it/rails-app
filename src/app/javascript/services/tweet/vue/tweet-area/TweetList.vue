@@ -7,7 +7,7 @@ import ListArea from './tweet-list/ListArea.vue';
 import { useTweet } from '../../vue-hook/useTweet.js';
 
 const props = defineProps<{
-  tweet: ReturnType<typeof useTweet>;
+  tweetCtrl: ReturnType<typeof useTweet>;
 }>();
 
 const {
@@ -20,7 +20,7 @@ const {
   changePage,
   isLoading,
   scrollTarget,
-} = props.tweet.list;
+} = props.tweetCtrl.list;
 </script>
 
 <template>
@@ -43,7 +43,7 @@ const {
         </button>
       </div>
 
-      <ListArea :tweet="tweet" :tweetContainers="tweetContainers" />
+      <ListArea :tweetCtrl="tweetCtrl" :tweetContainers="tweetContainers" />
 
       <Pagination
         v-if="paginationMeta"

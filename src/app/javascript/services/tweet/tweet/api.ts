@@ -20,3 +20,11 @@ export async function destroyTweet(id: number) {
   const response = await sendApi('DELETE', `/tweets/${id}`, {});
   traceLog('destroyTweet response.data', response.data);
 }
+
+/** ツイート更新 */
+export async function updateTweet(id: number, content: string) {
+  const data = { content };
+
+  const response = await sendApi('PUT', `/tweets/${id}`, data);
+  traceLog('updateTweet response.data', response.data);
+}
