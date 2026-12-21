@@ -11,9 +11,7 @@ class HomeController < ApplicationController
   def info
     info_service = InfoServices::InfoService.new
 
-    page = params[:page]
-
-    infos = info_service.get_infos(page)
+    infos = info_service.get_infos
     @pagy, @infos = pagy(:offset, infos, limit: 2)
   end
 

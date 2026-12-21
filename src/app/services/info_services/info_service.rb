@@ -7,7 +7,7 @@ class InfoServices::InfoService
   end
 
   # お知らせを返す
-  def get_infos(page)
+  def get_infos
     infos = @infos.map do |info|
       days = Rails.configuration.x.info_new_days
       info.merge(
