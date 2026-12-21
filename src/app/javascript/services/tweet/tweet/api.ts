@@ -14,3 +14,9 @@ export async function getList(page: number, keyword: string) {
 
   return response;
 }
+
+/** ツイート削除 */
+export async function destroyTweet(id: number) {
+  const response = await sendApi('DELETE', `/tweets/${id}`, {});
+  traceLog('destroyTweet response.data', response.data);
+}

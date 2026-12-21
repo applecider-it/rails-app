@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   post "chat/store"
 
   # ツイート (JS)
-  resources :tweets, only: [ :index, :create ] do
+  resources :tweets, only: [ :index, :create, :destroy, :update ] do
     get :list, on: :collection
   end
 

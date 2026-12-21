@@ -1,5 +1,6 @@
 import { useList } from './use-tweet/useList';
 import { useNew } from './use-tweet/useNew';
+import { useDestroy } from './use-tweet/useDestroy';
 
 import { RefreshListOptions } from './use-tweet/useList';
 
@@ -13,5 +14,9 @@ export function useTweet() {
     list.refreshList(options);
   });
 
-  return { list, newCtrl };
+  const destroy = useDestroy(async (options?: RefreshListOptions) => {
+    list.refreshList(options);
+  });
+
+  return { list, newCtrl, destroy };
 }

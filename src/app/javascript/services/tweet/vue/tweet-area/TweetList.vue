@@ -2,12 +2,16 @@
 import LoadingInline from '@/services/ui/vue/message/LoadingInline.vue';
 import Pagination from '@/services/ui/vue/nav/Pagination.vue';
 import { stripTimezone, dateFormat } from '@/services/data/date';
+import { getCurrentUser } from '@/services/application/application';
+import { User } from '@/services/application/types';
 
 import { useTweet } from '../../vue-hook/useTweet.js';
 
 const props = defineProps<{
   tweet: ReturnType<typeof useTweet>;
 }>();
+
+const currentUser = getCurrentUser() as User;
 
 const {
   isInit,
@@ -20,6 +24,8 @@ const {
   isLoading,
   scrollTarget,
 } = props.tweet.list;
+
+const { onDestroy } = props.tweet.destroy;
 </script>
 
 <template>
@@ -48,11 +54,11 @@ const {
           :key="tweetContainer.tweet.id"
           class="border rounded-2xl p-6 border-emerald-200 shadow-lg"
         >
-          <p class="text-gray-800 whitespace-pre-line">
+          <div class="text-gray-800 whitespace-pre-line">
             {{ tweetContainer.tweet.content }}
-          </p>
+          </div>
 
-          <p class="text-gray-500 text-sm mt-4 text-right">
+          <div class="text-gray-500 text-sm mt-4 text-right">
             by {{ tweetContainer.tweet.user.name }} -
             {{
               dateFormat(
@@ -60,7 +66,16 @@ const {
                 'full',
               )
             }}
-          </p>
+          </div>
+
+          <div v-if="currentUser.id === tweetContainer.tweet.user.id" class="mt-4 text-right">
+            <button
+              class="app-btn-danger"
+              @click="onDestroy(tweetContainer.tweet.id)"
+            >
+              削除
+            </button>
+          </div>
         </div>
       </div>
 

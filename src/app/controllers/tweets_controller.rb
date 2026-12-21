@@ -4,6 +4,7 @@
 # /documents/features/tweet.md
 class TweetsController < ApplicationController
   before_action :authenticate_user!
+  before_action :set_tweet, only: %i[ update destroy ]
   wrap_parameters false
 
   def index
@@ -36,7 +37,7 @@ class TweetsController < ApplicationController
     if @tweet.valid?
       # エラーがないとき
 
-      @tweet.save
+      @tweet.save!
 
       render json: { status: true }
     else
@@ -44,6 +45,35 @@ class TweetsController < ApplicationController
 
       render json: { errors: @tweet.errors }, status: :unprocessable_entity
     end
+  end
+
+  # 更新処理
+  def update
+    @tweet.assign_attributes(tweet_params)
+
+    if @tweet.valid?
+      # エラーがないとき
+
+      @tweet.save!
+
+      render json: { status: true }
+    else
+      # エラーがあるとき
+
+      render json: { errors: @tweet.errors }, status: :unprocessable_entity
+    end
+  end
+
+  # 削除処理
+  def destroy
+    @tweet.discard!
+
+    render json: { status: true }
+  end
+
+  # カレントデータの取得
+  private def set_tweet
+    @tweet = current_user.user_tweets.kept.find(params.expect(:id))
   end
 
   # 変更可能な項目だけを絞り込む

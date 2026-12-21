@@ -47,6 +47,12 @@ bin/rails runner 'AdminUser.find(1).unlock_access!'
 
 -----------------------------------
 
+よく使うコマンド
+
+rails routes | grep user
+
+-----------------------------------
+
 セットアップ
 
 ----
