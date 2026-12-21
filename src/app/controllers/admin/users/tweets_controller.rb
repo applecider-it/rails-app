@@ -8,6 +8,7 @@ class Admin::Users::TweetsController < Admin::BaseController
 
     tweets = list_service.get_list(@user)
     @pagy, @tweets = pagy(:offset, tweets, limit: 3)
+    # @pagy, @tweets = pagy(:offset, tweets, limit: 3, compact: true, slots: 3, page_key: "tweets_page") # pagy動作確認
   end
 
   # カレントデータの取得
