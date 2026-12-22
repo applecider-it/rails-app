@@ -1,3 +1,32 @@
+<%
+menu_list = [
+  {
+    title: "管理画面トップ",
+    url: admin_path,
+    label: "Top",
+  },
+  {
+    title: "ユーザー管理",
+    url: admin_users_path,
+    label: "User",
+  },
+  {
+    title: "ファイル管理",
+    url: admin_stored_files_path,
+    label: "File",
+  },
+  {
+    title: "ブログ管理",
+    url: admin_posts_path,
+    label: "Blog",
+  },
+  {
+    title: "管理者管理",
+    url: admin_admin_users_path,
+    label: "Admin",
+  }
+]
+%>
 <header id="app-layout-header" class="z-30">
-<%= render 'admin/layouts/shared/navbar/primary' %>
+<%= render 'admin/layouts/shared/navbar/primary', menu_list: menu_list %>
 </header>

@@ -1,0 +1,28 @@
+<div class="app-table-container">
+  <table class="app-table-normal">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th><%= AdminUser.human_attribute_name(:name) %></th>
+        <th><%= AdminUser.human_attribute_name(:email) %></th>
+        <th><%= AdminUser.human_attribute_name(:created_at) %></th>
+        <th><%= AdminUser.human_attribute_name(:discarded_at) %></th>
+        <th class="text-right">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @admin_users.each do |admin_user| %>
+        <tr class="<% if admin_user.discarded? %>bg-gray-300<% end %>">
+          <td><%= admin_user.id %></td>
+          <td><%= admin_user.name %></td>
+          <td><%= admin_user.email %></td>
+          <td><%= l(admin_user.created_at, format: :long) %></td>
+          <td><%= admin_user.discarded_at ? l(admin_user.discarded_at, format: :long) : '' %></td>
+          <td class="text-right">
+            <%= link_to "編集", edit_admin_admin_user_path(admin_user), class: "app-link-normal" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

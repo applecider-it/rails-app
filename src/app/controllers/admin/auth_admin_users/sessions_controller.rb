@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Admin::AdminUsers::SessionsController < Devise::SessionsController
+class Admin::AuthAdminUsers::SessionsController < Devise::SessionsController
   layout "admin/layouts/application"
 
   # before_action :configure_sign_in_params, only: [:create]

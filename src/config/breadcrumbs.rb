@@ -82,3 +82,20 @@ crumb :edit_admin_post do |post|
   link post.title, edit_admin_post_path(post)
   parent :admin_posts
 end
+
+# 管理者一覧
+crumb :admin_admin_users do
+  link "管理者", admin_admin_users_path
+end
+
+# 管理者新規作成
+crumb :new_admin_admin_user do
+  link "新規作成", new_admin_admin_user_path
+  parent :admin_admin_users
+end
+
+# 管理者編集
+crumb :edit_admin_admin_user do |admin_user|
+  link admin_user.name, edit_admin_admin_user_path(admin_user)
+  parent :admin_admin_users
+end

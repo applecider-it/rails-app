@@ -80,7 +80,7 @@ Rails.application.routes.draw do
   # 管理画面
   scope "/admin_secret" do
     devise_for :admin_users, path: "account", skip: [ :unlocks ], controllers: {
-      sessions: "admin/admin_users/sessions"
+      sessions: "admin/auth_admin_users/sessions"
     }
 
     scope as: "admin", module: "admin" do
@@ -102,6 +102,13 @@ Rails.application.routes.draw do
 
       # ブログ管理
       resources :posts, except: [ :show ]
+
+      # 管理者管理
+      resources :admin_users, except: [ :show ] do
+        member do
+          patch :restore
+        end
+      end
 
       get "development/index"
       match "development/richtext_editor_test", via: [ :get, :post ]

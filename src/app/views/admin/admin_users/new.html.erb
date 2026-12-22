@@ -1,0 +1,16 @@
+<% breadcrumb :new_admin_admin_user %>
+
+<div class="app-admin-container-normal">
+  <h2 class="app-admin-h2"><%= t("app.messages.new_any", name: AdminUser.model_name.human) %></h2>
+
+  <script type="module">
+      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+  </script>
+  <%= form_with(model: @admin_user, url: admin_admin_users_path, scope: :admin_user, id: "edit-form") do |form| %>
+    <%= render "form", form: form, admin_user: @admin_user %>
+
+    <div class="my-7">
+      <%= form.submit t("app.messages.commit"), class: "app-btn-primary w-40" %>
+    </div>
+  <% end %>
+</div>

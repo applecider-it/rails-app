@@ -396,4 +396,12 @@ npm i -D unplugin-auto-import
 bin/rails generate job Sample
 
 
+-----------------------------------
 
+
+
+rails generate migration AddDiscardedAtToAdminUsers discarded_at:datetime:index
+
+rails db:migrate
+
+rails g migration AddNameToAdminUsers name:string
