@@ -41,6 +41,13 @@ class AdminUser < ApplicationRecord
     discarded? ? :deleted_account : super
   end
 
+  # メーラーを設定
+  #
+  # Devise が内部で使ってるメソッド
+  def devise_mailer
+    AdminUserDeviseMailer
+  end
+
   # 失敗できるログイン回数
   #
   # Devise が内部で使ってるメソッド
