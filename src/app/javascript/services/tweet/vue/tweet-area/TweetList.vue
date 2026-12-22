@@ -19,13 +19,13 @@ const {
   paginationMeta,
   changePage,
   isLoading,
-  scrollTarget,
+  scrollTargetRef,
 } = props.tweetCtrl.list;
 </script>
 
 <template>
   <div>
-    <h3 class="app-h3 scroll-mt-2" ref="scrollTarget">ツイート一覧</h3>
+    <h3 class="app-h3 scroll-mt-2" ref="scrollTargetRef">ツイート一覧</h3>
 
     <div v-if="isInit">
       <div>

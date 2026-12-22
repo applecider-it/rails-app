@@ -19,7 +19,7 @@ export function useUpdate(
   const errors = ref<Errors>({});
   const textareaRef = ref<HTMLTextAreaElement | null>(null);
 
-  /** 送信 */
+  /** 更新処理 */
   const onSubmit = async () => {
     setIsLoading(true);
 
@@ -30,8 +30,7 @@ export function useUpdate(
 
       showToast('更新しました。');
 
-      content.value = '';
-      selectedId.value = 0;
+      cancelUpdate();
 
       refreshList();
     } catch (error: any) {
@@ -43,6 +42,7 @@ export function useUpdate(
     }
   };
 
+  /** 更新対象を設定 */
   const setUpdate = async (tweet: Tweet) => {
     selectedId.value = tweet.id;
     content.value = tweet.content;
@@ -52,7 +52,9 @@ export function useUpdate(
     textareaRef.value?.focus();
   };
 
+  /** 更新をキャンセル */
   const cancelUpdate = async () => {
+    content.value = '';
     selectedId.value = 0;
   };
 

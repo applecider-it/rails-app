@@ -20,7 +20,7 @@ export function useList() {
   const page = ref(1);
   const keyword = ref('');
   const paginationMeta = ref<PaginationMeta | null>(null);
-  const scrollTarget = ref<HTMLElement | null>(null);
+  const scrollTargetRef = ref<HTMLElement | null>(null);
 
   /** 一覧を最新にする */
   const refreshList = async (
@@ -49,7 +49,7 @@ export function useList() {
 
     if (options.scroll) {
       await nextTick();
-      scrollTarget.value?.scrollIntoView({
+      scrollTargetRef.value?.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
       });
@@ -82,6 +82,6 @@ export function useList() {
     paginationMeta,
     changePage,
     isLoading,
-    scrollTarget,
+    scrollTargetRef,
   };
 }
