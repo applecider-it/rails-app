@@ -52,7 +52,11 @@ class Admin::AdminUsersController < Admin::BaseController
 
     @admin_user.assign_attributes(work_params)
 
-    if @admin_user.valid?
+    @admin_user.valid?
+
+    edit_service.additional_validation(current_admin_user, @admin_user)
+
+    if @admin_user.errors.empty?
       # エラーがないとき
 
       @admin_user.save!

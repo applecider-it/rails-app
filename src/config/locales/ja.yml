@@ -134,6 +134,7 @@ ja:
           attributes:
             superuser:
               last_superuser: "%{attribute}は最後の1人のため外せません"
+              loginuser_deactivation: "ログイン中のユーザーは、%{attribute}の無効化はできません"
             base:
               last_superuser_deactivation: "最後のスーパーユーザーは無効化できません"
   activemodel:

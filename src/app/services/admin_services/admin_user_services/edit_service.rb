@@ -14,4 +14,15 @@ class AdminServices::AdminUserServices::EditService
       params.delete(:password_confirmation)
     end
   end
+
+  # バリデーションを追加
+  #
+  # valid? が実行時に errors をいったん全部消すので後に追加する必要がある
+  def additional_validation(current_admin_user, admin_user)
+    if current_admin_user.id == admin_user.id &&
+      if admin_user.will_save_change_to_superuser?(from: true, to: false)
+        admin_user.errors.add(:superuser, :loginuser_deactivation)
+      end
+    end
+  end
 end
