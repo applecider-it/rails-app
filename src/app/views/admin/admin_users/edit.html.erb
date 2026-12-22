@@ -21,7 +21,8 @@
   <div class="mt-10 flex gap-3">
     <%= button_to "再設定メール送信", send_password_reset_admin_admin_user_path(@admin_user),
       class: "app-btn-secondary",
-      form: { onsubmit: "return confirm('#{j @admin_user.email} に送信しますか？');" } %>
+      form: { onsubmit: "return confirm(this.dataset.email + ' に送信しますか？');",
+        data: {email: @admin_user.email} } %>
 
     <% if @admin_user.access_locked? %>
       <%= button_to "ロック解除", unlock_access_admin_admin_user_path(@admin_user),
