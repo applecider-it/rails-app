@@ -405,3 +405,6 @@ rails generate migration AddDiscardedAtToAdminUsers discarded_at:datetime:index
 rails db:migrate
 
 rails g migration AddNameToAdminUsers name:string
+
+bin/rails g migration AddSuperuserToAdminUsers superuser:boolean
+

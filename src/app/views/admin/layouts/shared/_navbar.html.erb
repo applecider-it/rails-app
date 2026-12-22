@@ -19,13 +19,17 @@ menu_list = [
     title: "ブログ管理",
     url: admin_posts_path,
     label: "Blog",
-  },
-  {
-    title: "管理者管理",
-    url: admin_admin_users_path,
-    label: "Admin",
   }
 ]
+if current_admin_user.superuser?
+  menu_list.push(
+    {
+      title: "管理者管理",
+      url: admin_admin_users_path,
+      label: "Admin",
+    }
+  )
+end
 %>
 <header id="app-layout-header" class="z-30">
 <%= render 'admin/layouts/shared/navbar/primary', menu_list: menu_list %>

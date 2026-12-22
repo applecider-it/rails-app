@@ -173,8 +173,13 @@ DB
 
 (set -a; source .env; set +a; RAILS_ENV=production bin/rails console)
 
-AdminUser.create!(email: 'prod@example.com', password: 'prodprod', password_confirmation: 'prodprod')
-
+AdminUser.create!(
+  name: 'prod',
+  email: 'prod@example.com',
+  superuser: true,
+  password: 'prodprod',
+  password_confirmation: 'prodprod'
+)
 
 ビルド
 

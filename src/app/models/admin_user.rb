@@ -12,6 +12,9 @@ class AdminUser < ApplicationRecord
          :timeoutable, :lockable, :trackable
 
   validates :name, presence: true
+  validate :keep_last_superuser, on: :update
+
+  before_discard :before_discard_proccess
 
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
@@ -19,7 +22,7 @@ class AdminUser < ApplicationRecord
 
     pattern = "%#{sanitize_sql_like(keyword)}%"
 
-    where("users.email LIKE :q OR users.name LIKE :q", q: pattern)
+    where("admin_users.email LIKE :q OR admin_users.name LIKE :q", q: pattern)
   }
 
   # ログイン可能かチェック
@@ -61,6 +64,31 @@ class AdminUser < ApplicationRecord
   #
   # Devise が内部で使ってるメソッド
   def self.unlock_strategy
+    # 完全に無効化して、管理画面からしか復旧できないようにする
     :none
+  end
+
+  # 最後のスーパーユーザーの権限は外せない
+  private def keep_last_superuser
+    # superuserがtrueからfalseに変わろうとしている場合以外は、ここで処理を終える
+    return unless will_save_change_to_superuser?(from: true, to: false)
+
+    return unless last_superuser?
+
+    errors.add(:superuser, "%{attribute}は最後の1人のため外せません")
+  end
+
+  # 最後のスーパーユーザーは無効化・削除できない
+  private def before_discard_proccess
+    return unless last_superuser?
+
+    errors.add(:base, "最後のスーパーユーザーは無効化できません")
+    throw :abort
+  end
+
+  # 有効な唯一のスーパーユーザーか
+  private def last_superuser?
+    superuser_in_database && kept? && # DBの状態が有効なスーパーユーザー
+      !AdminUser.kept.where(superuser: true).where.not(id: id).exists?  # 他にスーパーユーザーがいない
   end
 end

@@ -1,5 +1,6 @@
 # 管理者管理コントローラー
 class Admin::AdminUsersController < Admin::BaseController
+  before_action :app_require_adminuser_superuser!
   before_action :set_admin_user, only: %i[ edit update destroy restore send_password_reset ]
 
   # 一覧画面
@@ -63,9 +64,11 @@ class Admin::AdminUsersController < Admin::BaseController
 
   # 削除処理
   def destroy
-    @admin_user.discard!
-
-    redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.destroyed"), status: :see_other
+    if @admin_user.discard
+      redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.destroyed"), status: :see_other
+    else
+      redirect_to edit_admin_admin_user_path(@admin_user), alert: @admin_user.errors.full_messages.to_sentence, status: :see_other
+    end
   end
 
   # 復元処理
@@ -89,6 +92,6 @@ class Admin::AdminUsersController < Admin::BaseController
 
   # 変更可能な項目だけを絞り込む
   private def admin_user_params
-    params.expect(admin_user: [ :name, :email, :password, :password_confirmation ])
+    params.expect(admin_user: [ :name, :email, :password, :password_confirmation, :superuser ])
   end
 end
