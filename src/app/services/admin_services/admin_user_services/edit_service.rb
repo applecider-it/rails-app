@@ -4,7 +4,7 @@
 class AdminServices::AdminUserServices::EditService
   # 更新処理を上書き
   #
-  # パスワードがなくても更新できるようしている
+  # パスワードがなくても更新できるようにしている
   def update_params(params)
     if params[:password].blank? && params[:password_confirmation].blank?
       # パスワードが完全に空の時
@@ -15,14 +15,21 @@ class AdminServices::AdminUserServices::EditService
     end
   end
 
-  # バリデーションを追加
+  # 更新時のバリデーションを追加
   #
   # valid? が実行時に errors をいったん全部消すので後に追加する必要がある
-  def additional_validation(current_admin_user, admin_user)
+  def additional_update_validation(current_admin_user, admin_user)
     if current_admin_user.id == admin_user.id &&
       if admin_user.will_save_change_to_superuser?(from: true, to: false)
         admin_user.errors.add(:superuser, :loginuser_deactivation)
       end
     end
+  end
+
+  # 削除バリデーション
+  def destroy_validation(current_admin_user, admin_user)
+    return I18n.t("app.messages.cannot_delete_current_admin_user") if admin_user == current_admin_user
+
+    nil
   end
 end

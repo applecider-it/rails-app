@@ -54,7 +54,7 @@ class Admin::AdminUsersController < Admin::BaseController
 
     @admin_user.valid?
 
-    edit_service.additional_validation(current_admin_user, @admin_user)
+    edit_service.additional_update_validation(current_admin_user, @admin_user)
 
     if @admin_user.errors.empty?
       # エラーがないとき
@@ -71,8 +71,12 @@ class Admin::AdminUsersController < Admin::BaseController
 
   # 削除処理
   def destroy
-    if @admin_user == current_admin_user
-      redirect_to edit_admin_admin_user_path(@admin_user), alert: t("app.messages.cannot_delete_current_admin_user"), status: :see_other
+    edit_service = AdminServices::AdminUserServices::EditService.new
+
+    ret = edit_service.destroy_validation(current_admin_user, @admin_user)
+
+    if ret
+      redirect_to edit_admin_admin_user_path(@admin_user), alert: ret, status: :see_other
     elsif @admin_user.discard
       redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.destroyed"), status: :see_other
     else

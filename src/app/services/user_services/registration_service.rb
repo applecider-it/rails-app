@@ -4,7 +4,7 @@
 class UserServices::RegistrationService
   # 更新処理を上書き
   #
-  # パスワードがなくても更新できるようしている
+  # パスワードがなくても更新できるようにしている
   def update_resource(resource, params)
     if params[:password].blank? && params[:password_confirmation].blank?
       # パスワードが完全に空の時
