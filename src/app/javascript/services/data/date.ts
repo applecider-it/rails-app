@@ -32,8 +32,14 @@ export function dateFormat(obj: Date, type: DateFormatType) {
 
   const w = days[obj.getDay()];
 
+  // getTimezoneOffset() は JST で -540 を返すので、符号を反転する
+  const offset = -obj.getTimezoneOffset();
+  const sign = offset >= 0 ? '+' : '-';
+  const abs = Math.abs(offset);
+  const z = `${sign}${pad(Math.floor(abs / 60))}${pad(abs % 60)}`;
+
   if (type === 'time-default') {
-    return `${yyyy}年${mmPad}月${ddPad}日(${w}) ${hhPad}時${miPad}分${ssPad}秒`;
+    return `${yyyy}年${mmPad}月${ddPad}日(${w}) ${hhPad}時${miPad}分${ssPad}秒 ${z}`;
   } else if (type === 'time-long') {
     return `${yyyy}/${mmPad}/${ddPad} ${hhPad}:${miPad}`;
   } else if (type === 'date-long') {
