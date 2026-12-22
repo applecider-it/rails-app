@@ -1,6 +1,6 @@
 # 管理者管理コントローラー
 class Admin::AdminUsersController < Admin::BaseController
-  before_action :set_admin_user, only: %i[ edit update destroy restore ]
+  before_action :set_admin_user, only: %i[ edit update destroy restore send_password_reset ]
 
   # 一覧画面
   def index
@@ -73,6 +73,13 @@ class Admin::AdminUsersController < Admin::BaseController
     @admin_user.undiscard!
 
     redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.restored"), status: :see_other
+  end
+
+  # パスワード再設定メール送信
+  def send_password_reset
+    @admin_user.send_reset_password_instructions
+
+    redirect_to edit_admin_admin_user_path(@admin_user), notice: "送信しました。", status: :see_other
   end
 
   # カレントデータの取得

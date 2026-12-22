@@ -22,6 +22,12 @@
       window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
   </script>
 
+  <div class="mt-10">
+    <%= button_to "再設定メール送信", send_password_reset_admin_admin_user_path(@admin_user),
+      class: "app-btn-secondary",
+      form: { onsubmit: "return confirm('#{j @admin_user.email} に送信しますか？');" } %>
+  </div>
+
   <div class="mt-20">
     <% if @admin_user.discarded? %>
       <%= button_to t("app.messages.restore"), restore_admin_admin_user_path(@admin_user), method: :patch,

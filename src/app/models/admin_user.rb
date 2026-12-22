@@ -8,7 +8,7 @@ class AdminUser < ApplicationRecord
   include Discard::Model
 
   devise :database_authenticatable,
-         :validatable,
+         :recoverable, :validatable,
          :timeoutable, :lockable, :trackable
 
   validates :name, presence: true

@@ -80,7 +80,8 @@ Rails.application.routes.draw do
   # 管理画面
   scope "/admin_secret" do
     devise_for :admin_users, path: "account", skip: [ :unlocks ], controllers: {
-      sessions: "admin/auth_admin_users/sessions"
+      sessions: "admin/auth_admin_users/sessions",
+      passwords: "admin/auth_admin_users/passwords"
     }
 
     scope as: "admin", module: "admin" do
@@ -107,6 +108,7 @@ Rails.application.routes.draw do
       resources :admin_users, except: [ :show ] do
         member do
           patch :restore
+          post :send_password_reset
         end
       end
 
