@@ -71,7 +71,9 @@ class Admin::AdminUsersController < Admin::BaseController
 
   # 削除処理
   def destroy
-    if @admin_user.discard
+    if @admin_user == current_admin_user
+      redirect_to edit_admin_admin_user_path(@admin_user), alert: t("app.messages.cannot_delete_current_admin_user"), status: :see_other
+    elsif @admin_user.discard
       redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.destroyed"), status: :see_other
     else
       redirect_to edit_admin_admin_user_path(@admin_user), alert: @admin_user.errors.full_messages.to_sentence, status: :see_other

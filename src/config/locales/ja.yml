@@ -25,6 +25,7 @@ ja:
       upload: "アップロード"
       download: "ダウンロード"
       csv_download: "CSVダウンロード"
+      cannot_delete_current_admin_user: ログイン中の管理者は削除できません
     data:
       prefectures:
         1: "北海道"
