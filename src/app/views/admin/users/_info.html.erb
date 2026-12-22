@@ -1,39 +1,29 @@
 <%
-  block_class = "border px-3 py-2"
+  items = {
+    created_at: user.created_at,
+    discarded_at: user.discarded_at,
+    sign_in_count: user.sign_in_count,
+    current_sign_in_at: user.current_sign_in_at,
+    last_sign_in_at: user.last_sign_in_at,
+    current_sign_in_ip: user.current_sign_in_ip,
+    last_sign_in_ip: user.last_sign_in_ip,
+    failed_attempts: user.failed_attempts,
+    locked_at: user.locked_at
+  }
 %>
-<div class="flex flex-wrap gap-3">
-  <div class="<%= block_class %>">
-    <%= form.label :created_at, class: "app-form-label" %>
-    <%= user.created_at.strftime("%Y-%m-%d %H:%M") %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :discarded_at, class: "app-form-label" %>
-    <%= user.discarded_at ? user.discarded_at.strftime("%Y-%m-%d %H:%M") : 'none' %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :sign_in_count, class: "app-form-label" %>
-    <%= user.sign_in_count %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :current_sign_in_at, class: "app-form-label" %>
-    <%= user.current_sign_in_at %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :last_sign_in_at, class: "app-form-label" %>
-    <%= user.last_sign_in_at %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :current_sign_in_ip, class: "app-form-label" %>
-    <%= user.current_sign_in_ip %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :last_sign_in_ip, class: "app-form-label" %>
-    <%= user.last_sign_in_ip %>
-  </div>
-</div>
+<dl class="flex flex-wrap gap-3">
+  <% items.each do |attribute, value| %>
+    <div class="border px-3 py-2">
+      <dt class="app-form-label"><%= User.human_attribute_name(attribute) %></dt>
+      <dd>
+        <% if value.nil? %>
+          none
+        <% elsif value.acts_like?(:time) %>
+          <%= l(value, format: :long) %>
+        <% else %>
+          <%= value %>
+        <% end %>
+      </dd>
+    </div>
+  <% end %>
+</dl>

@@ -1,39 +1,29 @@
 <%
-  block_class = "border px-3 py-2"
+  items = {
+    created_at: admin_user.created_at,
+    discarded_at: admin_user.discarded_at,
+    sign_in_count: admin_user.sign_in_count,
+    current_sign_in_at: admin_user.current_sign_in_at,
+    last_sign_in_at: admin_user.last_sign_in_at,
+    current_sign_in_ip: admin_user.current_sign_in_ip,
+    last_sign_in_ip: admin_user.last_sign_in_ip,
+    failed_attempts: admin_user.failed_attempts,
+    locked_at: admin_user.locked_at
+  }
 %>
-<div class="flex flex-wrap gap-3">
-  <div class="<%= block_class %>">
-    <%= form.label :created_at, class: "app-form-label" %>
-    <%= admin_user.created_at.strftime("%Y-%m-%d %H:%M") %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :discarded_at, class: "app-form-label" %>
-    <%= admin_user.discarded_at ? admin_user.discarded_at.strftime("%Y-%m-%d %H:%M") : 'none' %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :sign_in_count, class: "app-form-label" %>
-    <%= admin_user.sign_in_count %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :current_sign_in_at, class: "app-form-label" %>
-    <%= admin_user.current_sign_in_at %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :last_sign_in_at, class: "app-form-label" %>
-    <%= admin_user.last_sign_in_at %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :current_sign_in_ip, class: "app-form-label" %>
-    <%= admin_user.current_sign_in_ip %>
-  </div>
-
-  <div class="<%= block_class %>">
-    <%= form.label :last_sign_in_ip, class: "app-form-label" %>
-    <%= admin_user.last_sign_in_ip %>
-  </div>
-</div>
+<dl class="flex flex-wrap gap-3">
+  <% items.each do |attribute, value| %>
+    <div class="border px-3 py-2">
+      <dt class="app-form-label"><%= AdminUser.human_attribute_name(attribute) %></dt>
+      <dd>
+        <% if value.nil? %>
+          none
+        <% elsif value.acts_like?(:time) %>
+          <%= l(value, format: :long) %>
+        <% else %>
+          <%= value %>
+        <% end %>
+      </dd>
+    </div>
+  <% end %>
+</dl>
