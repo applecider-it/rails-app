@@ -1,13 +1,13 @@
-export type DateFormatType = 'all' | 'full' | 'date';
+export type DateFormatType = 'time-default' | 'time-long' | 'date-long';
 
 /**
  * 日付のフォーマット
  *
  * ```
  * type:
- * all: YYYY/MM/DD (W) HH:MM:SS
- * full: YYYY/MM/DD HH:MM:SS
- * date: YYYY/MM/DD
+ * time-default: YYYY年MM月DD日(W) HH時MM分SS秒
+ * time-long: YYYY/MM/DD HH:MM
+ * date-long: YYYY/MM/DD(W)
  * ```
  */
 export function dateFormat(obj: Date, type: DateFormatType) {
@@ -32,12 +32,12 @@ export function dateFormat(obj: Date, type: DateFormatType) {
 
   const w = days[obj.getDay()];
 
-  if (type === 'all') {
-    return `${yyyy}/${mmPad}/${ddPad} (${w}) ${hhPad}:${miPad}:${ssPad}`;
-  } else if (type === 'full') {
-    return `${yyyy}/${mmPad}/${ddPad} ${hhPad}:${miPad}:${ssPad}`;
-  } else if (type === 'date') {
-    return `${yyyy}/${mmPad}/${ddPad}`;
+  if (type === 'time-default') {
+    return `${yyyy}年${mmPad}月${ddPad}日(${w}) ${hhPad}時${miPad}分${ssPad}秒`;
+  } else if (type === 'time-long') {
+    return `${yyyy}/${mmPad}/${ddPad} ${hhPad}:${miPad}`;
+  } else if (type === 'date-long') {
+    return `${yyyy}/${mmPad}/${ddPad}(${w})`;
   }
 
   throw Error(`dateFormat() error. Invalid Type: ${type}`);

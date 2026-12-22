@@ -147,6 +147,21 @@ npm audit
 
 -----------------------------------
 
+ユニットテスト
+
+cd ~/workspace/github/rails-app/src
+
+railsは起動しないでも動く
+
+bin/rails db:test:prepare test test:system
+
+
+JS
+
+npx vitest run app/javascript/tests/
+
+-----------------------------------
+
 ローカルで、本番環境の動作確認
 
 
@@ -232,21 +247,6 @@ rails db:rollback
 gemの場所
 
 /gems/railties-8.1.4.1/lib/rails/generators
-
------------------------------------
-
-ユニットテスト
-
-cd ~/workspace/github/rails-app/src
-
-railsは起動しないでも動く
-
-bin/rails db:test:prepare test test:system
-
-
-JS
-
-npx vitest run app/javascript/tests/
 
 -----------------------------------
 

@@ -4,7 +4,7 @@
 import { dateFormat } from '@/services/data/date';
 
 const display = (obj: Date) => {
-  return dateFormat(obj, 'all');
+  return dateFormat(obj, 'time-default');
 };
 
 //「そのまま表示される」の部分が、そのまま表示される理由は、

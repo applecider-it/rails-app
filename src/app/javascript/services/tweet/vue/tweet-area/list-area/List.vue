@@ -34,7 +34,7 @@ const { onDestroy } = props.tweetCtrl.destroy;
         {{
           dateFormat(
             new Date(stripTimezone(tweetContainer.tweet.created_at)),
-            'full',
+            'time-long',
           )
         }}
       </div>
