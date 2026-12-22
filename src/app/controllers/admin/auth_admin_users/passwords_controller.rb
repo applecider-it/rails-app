@@ -5,11 +5,13 @@ class Admin::AuthAdminUsers::PasswordsController < Devise::PasswordsController
 
   # GET /resource/password/new
   def new
+    # メソッドを無効化
     head :not_found
   end
 
   # POST /resource/password
   def create
+    # メソッドを無効化
     head :not_found
   end
 
