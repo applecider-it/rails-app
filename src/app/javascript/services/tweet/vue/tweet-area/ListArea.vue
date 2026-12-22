@@ -2,7 +2,7 @@
 import LoadingInline from '@/services/ui/vue/message/LoadingInline.vue';
 import Pagination from '@/services/ui/vue/nav/Pagination.vue';
 
-import ListArea from './tweet-list/ListArea.vue';
+import List from './list-area/List.vue';
 
 import { useTweet } from '../../vue-hook/useTweet.js';
 
@@ -43,7 +43,7 @@ const {
         </button>
       </div>
 
-      <ListArea :tweetCtrl="tweetCtrl" :tweetContainers="tweetContainers" />
+      <List :tweetCtrl="tweetCtrl" :tweetContainers="tweetContainers" />
 
       <Pagination
         v-if="paginationMeta"

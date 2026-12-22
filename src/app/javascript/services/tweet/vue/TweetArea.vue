@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import TweetNew from './tweet-area/TweetNew.vue';
-import TweetList from './tweet-area/TweetList.vue';
+import NewArea from './tweet-area/NewArea.vue';
+import ListArea from './tweet-area/ListArea.vue';
 
 import { useTweet } from '../vue-hook/useTweet.js';
 
@@ -13,8 +13,8 @@ const tweetCtrl = useTweet();
   <div>
     <h2 class="app-h2">ツイート</h2>
 
-    <TweetNew :tweetCtrl="tweetCtrl" />
+    <NewArea :tweetCtrl="tweetCtrl" />
 
-    <TweetList :tweetCtrl="tweetCtrl" class="mt-10" />
+    <ListArea :tweetCtrl="tweetCtrl" class="mt-10" />
   </div>
 </template>

@@ -3,7 +3,7 @@ import { stripTimezone, dateFormat } from '@/services/data/date';
 import { getCurrentUser } from '@/services/application/application';
 import { User } from '@/services/application/types';
 
-import ContentArea from './list-area/ContentArea.vue';
+import Content from './list/Content.vue';
 
 import { useTweet } from '../../../vue-hook/useTweet.js';
 import { TweetContainer } from '../../../types.js';
@@ -26,7 +26,7 @@ const { onDestroy } = props.tweetCtrl.destroy;
       class="border rounded-2xl p-6 border-emerald-200 shadow-lg"
     >
       <div class="text-gray-800 whitespace-pre-line">
-        <ContentArea :tweetCtrl="tweetCtrl" :tweet="tweetContainer.tweet" />
+        <Content :tweetCtrl="tweetCtrl" :tweet="tweetContainer.tweet" />
       </div>
 
       <div class="text-gray-500 text-sm mt-4 text-right">
