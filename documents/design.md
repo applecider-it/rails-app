@@ -124,6 +124,36 @@ app-btn-primary
 app_field_error
 ```
 
+## 独自のコントローラー共通メソッド
+
+`app_`がプレフィックス
+
+`app_admin_`が管理画面専用のプレフィックス
+
+例：
+
+```
+app_admin_require_superuser!
+```
+
+## システムで利用するmetaタグ
+
+`app-`がプレフィックス
+
+app-user: ログイン中のユーザー情報
+
+app-info: アプリケーション情報（管理画面でも利用する部分もある）
+
+app-admin-user: ログイン中の管理者情報
+
+## システムで利用するHTML ID
+
+`app-`がプレフィックス
+
+app-layout-header: アプリケーション用ヘッダー
+
+app-container-common: 共通のコンテナ
+
 ## ViewとViteの橋渡し
 
 ### ページごとのViteを読み込む
@@ -153,24 +183,6 @@ window.App.funcs <- Viewから直接利用したい関数を登録する
 トースト: 90
 
 ローディング: 100
-
-## システムで利用するmetaタグ
-
-`app-`がプレフィックス
-
-app-user: ログイン中のユーザー情報
-
-app-info: アプリケーション情報（管理画面でも利用する部分もある）
-
-app-admin-user: ログイン中の管理者情報
-
-## システムで利用するHTML ID
-
-`app-`がプレフィックス
-
-app-layout-header: アプリケーション用ヘッダー
-
-app-container-common: 共通のコンテナ
 
 ## その他
 

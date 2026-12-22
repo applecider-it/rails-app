@@ -1,6 +1,6 @@
 # 管理者管理コントローラー
 class Admin::AdminUsersController < Admin::BaseController
-  before_action :app_require_adminuser_superuser!
+  before_action :app_admin_require_superuser!
   before_action :set_admin_user, only: %i[
     edit update destroy
     restore send_password_reset unlock_access
