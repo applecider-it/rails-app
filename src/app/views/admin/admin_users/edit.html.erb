@@ -22,10 +22,16 @@
       window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
   </script>
 
-  <div class="mt-10">
+  <div class="mt-10 flex gap-3">
     <%= button_to "再設定メール送信", send_password_reset_admin_admin_user_path(@admin_user),
       class: "app-btn-secondary",
       form: { onsubmit: "return confirm('#{j @admin_user.email} に送信しますか？');" } %>
+
+    <% if @admin_user.access_locked? %>
+      <%= button_to "ロック解除", unlock_access_admin_admin_user_path(@admin_user),
+        class: "app-btn-secondary",
+        form: { onsubmit: "return confirm('ロック解除しますか？');" } %>
+    <% end %>
   </div>
 
   <div class="mt-20">

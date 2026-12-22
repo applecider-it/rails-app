@@ -21,7 +21,7 @@ menu_list = [
     label: "Blog",
   }
 ]
-if current_admin_user.superuser?
+if admin_user_signed_in? && current_admin_user.superuser?
   menu_list.push(
     {
       title: "管理者管理",

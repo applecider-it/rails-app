@@ -109,6 +109,7 @@ Rails.application.routes.draw do
         member do
           patch :restore
           post :send_password_reset
+          post :unlock_access
         end
       end
 
