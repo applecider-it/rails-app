@@ -30,7 +30,7 @@
 <div class="my-3">
   <label class="flex items-center gap-2">
     <%= form.check_box :superuser %>
-    <span>スーパーユーザー</span>
+    <span><%= AdminUser.human_attribute_name(:superuser) %></span>
   </label>
   <%= app_field_error(form, :superuser) %>
 </div>

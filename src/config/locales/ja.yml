@@ -96,6 +96,8 @@ ja:
         last_sign_in_at: "前回のログイン日時"
         current_sign_in_ip: "今回のIPアドレス"
         last_sign_in_ip: "前回のIPアドレス"
+        failed_attempts: "ログイン失敗回数"
+        locked_at: "ロック日時"
       user_tweet:
         content: "投稿内容"
       stored_file:
@@ -108,6 +110,14 @@ ja:
         current_password: "現在のパスワード"
         password: "管理者パスワード"
         password_confirmation: "パスワードの確認"
+        sign_in_count: "ログイン回数"
+        current_sign_in_at: "今回のログイン日時"
+        last_sign_in_at: "前回のログイン日時"
+        current_sign_in_ip: "今回のIPアドレス"
+        last_sign_in_ip: "前回のIPアドレス"
+        failed_attempts: "ログイン失敗回数"
+        locked_at: "ロック日時"
+        superuser: "スーパーユーザー"
       post:
         title: "タイトル"
         body: "内容"
