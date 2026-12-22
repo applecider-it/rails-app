@@ -1,5 +1,11 @@
 import axios from 'axios';
 
+/** sendApi()用オプション */
+type SendApiOptions = {
+  /** trueの場合は、マルチパート指定 */
+  multipart?: boolean;
+};
+
 /**
  * APIのhttp関連
  */
@@ -28,17 +34,12 @@ function jsonRequestHeaders() {
 
 /**
  * API送信
- *
- * ```
- * options:
- * multipart: trueの場合は、マルチパート指定
- * ```
  */
 export async function sendApi(
   method: string,
   url: string,
   data: any = {},
-  options: any = {},
+  options: SendApiOptions = {},
 ) {
   const headers = jsonRequestHeaders();
 

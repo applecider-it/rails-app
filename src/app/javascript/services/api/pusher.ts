@@ -9,6 +9,7 @@ traceLog('pusherConf', pusherConf);
 
 // Pusher(soketi) 接続
 export const pusher = new Pusher(pusherConf.key, {
+  // soketiの場合は、詳細の指定が必要
   ...(!pusherConf.is_pusher && {
     wsHost: pusherConf.host,
     wsPort: pusherConf.port,
