@@ -5,9 +5,9 @@ export type DateFormatType = 'time-default' | 'time-long' | 'date-long';
  *
  * ```
  * type:
- * time-default: YYYY年MM月DD日(W) HH時MM分SS秒
+ * time-default: YYYY年MM月DD日(W) HH時MM分SS秒 TZ
  * time-long: YYYY/MM/DD HH:MM
- * date-long: YYYY/MM/DD(W)
+ * date-long: YYYY/MM/DD
  * ```
  */
 export function dateFormat(obj: Date, type: DateFormatType) {
@@ -43,7 +43,7 @@ export function dateFormat(obj: Date, type: DateFormatType) {
   } else if (type === 'time-long') {
     return `${yyyy}/${mmPad}/${ddPad} ${hhPad}:${miPad}`;
   } else if (type === 'date-long') {
-    return `${yyyy}/${mmPad}/${ddPad}(${w})`;
+    return `${yyyy}/${mmPad}/${ddPad}`;
   }
 
   throw Error(`dateFormat() error. Invalid Type: ${type}`);
