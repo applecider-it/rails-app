@@ -173,8 +173,8 @@ ja:
     - 金曜日
     - 土曜日
     formats:
-      default: "%Y/%m/%d"
-      long: "%Y年%m月%d日(%a)"
+      default: "%Y年%m月%d日(%a)"
+      long: "%Y/%m/%d"
       short: "%m/%d"
     month_names:
     - 

@@ -13,8 +13,8 @@
             <% end %>
           </h3>
 
-          <time class="shrink-0 text-sm text-gray-500 tabular-nums" datetime="<%= info[:date].strftime("%Y-%m-%d") %>">
-            <%= info[:date].strftime("%Y/%m/%d") %>
+          <time class="shrink-0 text-sm text-gray-500 tabular-nums">
+            <%= l(info[:date], format: :long) %>
           </time>
         </header>
 

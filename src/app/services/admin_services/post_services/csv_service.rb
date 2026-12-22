@@ -9,7 +9,7 @@ class AdminServices::PostServices::CsvService
     csv = CSV.generate(headers: true) do |csv|
       csv << %w[ID タイトル 内容 作成日時]
       posts.each do |post|
-        csv << [ post.id, post.title, post.body, post.created_at.strftime("%Y-%m-%d %H:%M:%S") ]
+        csv << [ post.id, post.title, post.body, I18n.l(post.created_at, format: :long) ]
       end
     end
 
