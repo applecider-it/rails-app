@@ -20,6 +20,8 @@ ja:
       updated: "更新しました。"
       destroyed: "削除しました。"
       restored: "復元しました。"
+      sent: "送信しました。"
+      unlocked: "解除しました。"
       upload: "アップロード"
       download: "ダウンロード"
       csv_download: "CSVダウンロード"
@@ -127,6 +129,13 @@ ja:
         restrict_dependent_destroy:
           has_one: "%{record}が存在しているので削除できません"
           has_many: "%{record}が存在しているので削除できません"
+      models:
+        admin_user:
+          attributes:
+            superuser:
+              last_superuser: "%{attribute}は最後の1人のため外せません"
+            base:
+              last_superuser_deactivation: "最後のスーパーユーザーは無効化できません"
   activemodel:
     attributes:
       chat_form:

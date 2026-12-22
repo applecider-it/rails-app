@@ -85,14 +85,14 @@ class Admin::AdminUsersController < Admin::BaseController
   def send_password_reset
     @admin_user.send_reset_password_instructions
 
-    redirect_to edit_admin_admin_user_path(@admin_user), notice: "送信しました。", status: :see_other
+    redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.sent"), status: :see_other
   end
 
   # ロック解除
   def unlock_access
     @admin_user.unlock_access!
 
-    redirect_to edit_admin_admin_user_path(@admin_user), notice: "解除しました。", status: :see_other
+    redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.unlocked"), status: :see_other
   end
 
   # カレントデータの取得

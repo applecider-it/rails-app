@@ -75,14 +75,14 @@ class AdminUser < ApplicationRecord
 
     return unless last_superuser?
 
-    errors.add(:superuser, "%{attribute}は最後の1人のため外せません")
+    errors.add(:superuser, :last_superuser)
   end
 
   # 最後のスーパーユーザーは無効化・削除できない
   private def before_discard_proccess
     return unless last_superuser?
 
-    errors.add(:base, "最後のスーパーユーザーは無効化できません")
+    errors.add(:base, :last_superuser_deactivation)
     throw :abort
   end
 
