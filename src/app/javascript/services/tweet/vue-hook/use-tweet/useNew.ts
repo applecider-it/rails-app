@@ -5,6 +5,9 @@ import { setIsLoading, showToast } from '@/services/ui/message';
 import { sendTweet } from '../../tweet/api';
 import type { useList } from './useList';
 
+/**
+ * 新規作成管理
+ */
 export function useNew(refreshList: ReturnType<typeof useList>['refreshList']) {
   type Errors = {
     content?: string[];

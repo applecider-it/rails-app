@@ -3,6 +3,9 @@ import { setIsLoading, showToast } from '@/services/ui/message';
 import { destroyTweet } from '../../tweet/api';
 import type { useList } from './useList';
 
+/**
+ * 削除管理
+ */
 export function useDestroy(
   refreshList: ReturnType<typeof useList>['refreshList'],
 ) {

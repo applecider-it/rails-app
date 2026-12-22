@@ -5,8 +5,11 @@ import { PaginationMeta } from '@/services/ui/types';
 import { TweetContainer, Tweet } from '../../types';
 import { getList } from '../../tweet/api';
 
+/** 一覧を最新にする処理用オプション */
 export type RefreshListOptions = {
+  /** trueの場合は、一覧の上にスクロール */
   scroll?: boolean;
+  /** trueの場合は、pageを1にする */
   resetPage?: boolean;
 };
 
@@ -56,6 +59,7 @@ export function useList() {
     }
   };
 
+  /** ページ変更 */
   const changePage = async (p: number) => {
     traceLog('changePage', p);
 

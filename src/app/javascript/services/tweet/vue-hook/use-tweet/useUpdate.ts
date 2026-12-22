@@ -7,6 +7,9 @@ import type { useList } from './useList';
 
 import { Tweet } from '../../types';
 
+/**
+ * 更新管理
+ */
 export function useUpdate(
   refreshList: ReturnType<typeof useList>['refreshList'],
 ) {
