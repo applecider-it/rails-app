@@ -50,15 +50,24 @@ export function dateFormat(obj: Date, type: DateFormatType) {
 }
 
 /**
+ * 文字列から日付のフォーマット
+ *
+ * 詳細は`dateFormat()`参照。
+ */
+export function dateFormatByStr(str: string, type: DateFormatType) {
+  return dateFormat(new Date(stripTimezone(str)), type);
+}
+
+/**
  * タイムゾーン部分（Z, +09:00, +0900, +09）だけを取り除く
  *
  * これを通すと、サーバーから送られてきた情報が、Date()を通しても、そのまま表示される。
- * 
+ *
  * こうすると、そのまま表示される理由は、
- * 
+ *
  * 1. new Date()でタイムゾーン付きのオブジェクトに変換される。
  * 2. 出力時に、タイムゾーンにあわせた出力になる。
- * 
+ *
  * つまり、内部的なデータは、ブラウザ上のタイムゾーンにあわせた、タイムゾーン付きのデータに変換されている。
  * そのため、この関数を通したオブジェクトは使いまわさないほうが無難。
  */

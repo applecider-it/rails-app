@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { stripTimezone, dateFormat } from '@/services/data/date';
+import { dateFormatByStr } from '@/services/data/date';
 import { getCurrentUser } from '@/services/application/application';
 import { User } from '@/services/application/types';
 
@@ -31,12 +31,7 @@ const { onDestroy } = props.tweetCtrl.destroy;
 
       <div class="text-gray-500 text-sm mt-4 text-right">
         by {{ tweetContainer.tweet.user.name }} -
-        {{
-          dateFormat(
-            new Date(stripTimezone(tweetContainer.tweet.created_at)),
-            'time-long',
-          )
-        }}
+        {{ dateFormatByStr(tweetContainer.tweet.created_at, 'time-long') }}
       </div>
 
       <div
