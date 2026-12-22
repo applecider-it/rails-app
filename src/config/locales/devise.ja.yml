@@ -22,6 +22,7 @@ ja:
         subject: "メールアドレス確認のご案内"
       reset_password_instructions:
         subject: "パスワード再設定のご案内"
+        admin_user_subject: "管理者パスワード再設定"
       unlock_instructions:
         subject: "アカウントロック解除のご案内"
       email_changed:

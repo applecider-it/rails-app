@@ -59,6 +59,20 @@ class User < ApplicationRecord
     5
   end
 
+  # メールアドレス変更時にメールを送信
+  #
+  # Devise が内部で使ってるメソッド
+  def self.send_email_changed_notification
+    true
+  end
+
+  # パスワード変更時にメールを送信
+  #
+  # Devise が内部で使ってるメソッド
+  def self.send_password_change_notification
+    true
+  end
+
   # 関連テーブル全てを高速に削除
   private def quick_destory_all_relations
     # ツイートは論理削除
