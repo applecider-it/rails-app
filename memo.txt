@@ -51,6 +51,8 @@ bin/rails runner 'AdminUser.find(1).unlock_access!'
 
 rails routes | grep user
 
+bin/rails -T
+
 -----------------------------------
 
 セットアップ
@@ -267,6 +269,12 @@ admin / secret
 asyncで動くためbin/jobsは必要ない
 
 bin/jobsはDBキューを動かすものなので、開発環境、テスト環境ではエラーになる
+
+-----------------------------------
+
+独自コマンド
+
+bin/rails myapp:sample:sample_task
 
 -----------------------------------
 
