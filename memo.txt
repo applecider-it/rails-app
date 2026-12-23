@@ -43,7 +43,7 @@ bin/rails db:seed
 
 bin/rails runner 'AdminUser.find(1).unlock_access!'
 
-セキュリティ上、管理者のアンロックの仕組みはWEB上にはない
+セキュリティ上、管理者のメールでのアンロックはできないようにしている
 
 -----------------------------------
 
