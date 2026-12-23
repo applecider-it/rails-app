@@ -76,6 +76,7 @@ Rails.application.routes.draw do
   post "development/job_test_start"
   post "development/job_test_check"
   post "development/job_test_delete"
+  get "development/dev_info"
 
   # 管理画面
   scope "/admin_secret" do

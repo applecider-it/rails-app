@@ -198,4 +198,8 @@ class DevelopmentController < ApplicationController
   # アプリテスト
   def appli_test
   end
+
+  # 開発者向け情報
+  def dev_info
+  end
 end
