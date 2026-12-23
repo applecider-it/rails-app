@@ -114,5 +114,4 @@ gem "pagy"
 
 gem "cloudinary"
 
-gem 'puma_worker_killer'
-
+gem "puma_worker_killer"

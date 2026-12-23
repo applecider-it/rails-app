@@ -24,11 +24,11 @@ class DevelopmentServices::DatabaseService
   def create_admin
     unless AdminUser.exists?(email: "admin@example.com")
       AdminUser.create!(
-        name: 'admin',
-        email: 'admin@example.com',
+        name: "admin",
+        email: "admin@example.com",
         superuser: true,
-        password: 'adminadmin',
-        password_confirmation: 'adminadmin'
+        password: "adminadmin",
+        password_confirmation: "adminadmin"
       )
     end
   end
@@ -69,7 +69,7 @@ class DevelopmentServices::DatabaseService
 
   def masker
     @masker ||= ActiveSupport::ParameterFilter.new(
-      Rails.application.config.filter_parameters + [:uid]
+      Rails.application.config.filter_parameters + [ :uid ]
     )
   end
 end
