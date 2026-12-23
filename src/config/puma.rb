@@ -39,3 +39,32 @@ plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.
 pidfile ENV["PIDFILE"] if ENV["PIDFILE"]
+
+######################################################################
+# puma_worker_killerの設定 BEGIN
+
+workers ENV.fetch("WEB_CONCURRENCY", 2).to_i
+
+# ワーカーを fork する前に、マスタープロセスでアプリを読み込んでおく
+preload_app!
+
+before_fork do
+  require "puma_worker_killer"
+
+  PumaWorkerKiller.config do |config|
+    config.ram           = ENV.fetch("PUMA_RAM_MB", 1024).to_i  # Puma全体の上限(MB)
+    # config.ram           = ENV.fetch("PUMA_RAM_MB", 512).to_i  # 動作確認用
+    
+    config.percent_usage = 0.90 # ramの90%を超えたらワーカーを停止
+
+    config.frequency     = 30  # 監視間隔 (秒)
+    # config.frequency     = 10  # 動作確認用
+    
+    config.rolling_restart_frequency = false  # 定期再起動 (秒)。無効にするなら false
+  end
+
+  PumaWorkerKiller.start
+end
+
+# puma_worker_killerの設定 END
+######################################################################

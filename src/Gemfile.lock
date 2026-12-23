@@ -149,9 +149,14 @@ GEM
       multipart-post (~> 2.0)
     faraday-net_http (3.5.0)
       net-http (~> 0.5)
+    ffi (1.17.4-arm64-darwin)
+    ffi (1.17.4-x86_64-linux-gnu)
     fugit (1.14.0)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
+    get_process_mem (1.0.0)
+      bigdecimal (>= 2.0)
+      ffi (~> 1.0)
     globalid (1.4.0)
       activesupport (>= 6.1)
     gretel (5.1.0)
@@ -296,6 +301,10 @@ GEM
     public_suffix (6.0.2)
     puma (8.2.0)
       nio4r (~> 2.0)
+    puma_worker_killer (1.0.0)
+      bigdecimal (>= 2.0)
+      get_process_mem (>= 0.2)
+      puma (>= 2.7)
     pusher (2.0.3)
       httpclient (~> 2.8)
       multi_json (~> 1.15)
@@ -518,6 +527,7 @@ DEPENDENCIES
   pg
   propshaft
   puma (>= 5.0)
+  puma_worker_killer
   pusher
   rack-cors
   rack-mini-profiler

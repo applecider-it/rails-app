@@ -113,3 +113,6 @@ gem "csv"
 gem "pagy"
 
 gem "cloudinary"
+
+gem 'puma_worker_killer'
+
