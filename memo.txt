@@ -329,3 +329,20 @@ Kamalが成否判定に使うヘルスチェック
 
 curl -i http://localhost:3000/up
 
+
+-----------------------------------
+
+cloudinary動作確認
+
+
+/config/environments/development.rb
+
+config.active_storage.service = :cloudinary
+
+-----------------------------------
+
+render動作確認
+
+.envの内容をrender環境変数に登録
+
+renderで作ったdatabase名は無視しても動く
