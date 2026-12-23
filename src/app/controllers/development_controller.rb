@@ -201,5 +201,12 @@ class DevelopmentController < ApplicationController
 
   # 開発者向け情報
   def dev_info
+    @databases = DevelopmentServices::DatabaseService.new.databases
+  end
+
+  # 管理者生成
+  def create_admin
+    DevelopmentServices::DatabaseService.new.create_admin
+    render :complate
   end
 end
