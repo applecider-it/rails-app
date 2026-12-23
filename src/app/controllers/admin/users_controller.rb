@@ -1,6 +1,6 @@
 # ユーザー管理コントローラー
 class Admin::UsersController < Admin::BaseController
-  before_action :set_user, only: %i[ edit update destroy restore ]
+  before_action :set_user, only: %i[ edit update destroy restore confirm ]
 
   # 一覧画面
   def index
@@ -73,6 +73,15 @@ class Admin::UsersController < Admin::BaseController
     @user.undiscard!
 
     redirect_to edit_admin_user_path(@user), notice: t("app.messages.restored"), status: :see_other
+  end
+
+  # メール確認済み処理
+  def confirm
+    unless @user.confirmed?
+      @user.confirm
+    end
+
+    redirect_to edit_admin_user_path(@user), notice: t("app.messages.updated"), status: :see_other
   end
 
   # カレントデータの取得

@@ -52,6 +52,8 @@ Rails.application.routes.draw do
   get "content/:slug", to: "home#content", as: :content
 
   # 開発者向けページ
+  #
+  # 運用時には、消さないとまずい機能もあるので注意
   get "development/index"
   get "development/ruby_test"
   get "development/view_test"
@@ -93,6 +95,7 @@ Rails.application.routes.draw do
       resources :users, except: [ :show ] do
         member do
           patch :restore
+          post :confirm
         end
       end
 
@@ -115,6 +118,7 @@ Rails.application.routes.draw do
         end
       end
 
+      # 開発者向けページ
       get "development/index"
       match "development/richtext_editor_test", via: [ :get, :post ]
       get "development/javascript_test"

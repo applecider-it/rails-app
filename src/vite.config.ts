@@ -10,9 +10,17 @@ export default defineConfig({
   plugins: [
     RubyPlugin(),
     vue(),
-    FullReload(['config/routes.rb', 'app/views/**/*', 'data/info/*.yml'], {
-      delay: 200,
-    }),
+    FullReload(
+      [
+        'config/routes.rb',
+        'app/views/**/*',
+        'data/info/*.yml',
+        'config/locales/*.yml',
+      ],
+      {
+        delay: 200,
+      },
+    ),
     AutoImport({
       imports: [{ '@/services/system/debug': ['traceLog'] }],
       // 型定義を自動生成

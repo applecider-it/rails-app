@@ -101,6 +101,7 @@ ja:
         last_sign_in_ip: "前回のIPアドレス"
         failed_attempts: "ログイン失敗回数"
         locked_at: "ロック日時"
+        confirmed_at: "メール確認日時"
       user_tweet:
         content: "投稿内容"
       stored_file:
