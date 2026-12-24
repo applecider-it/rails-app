@@ -8,7 +8,7 @@ class TweetsTest < ApplicationSystemTestCase
 
   test "visiting the index" do
     visit tweets_url
-    assert_selector "h2", text: "ツイート"    
+    assert_selector "h2", text: "ツイート"
 
     # 一覧の表示を待つ（JSの準備完了の目印）
     assert_text "MyText"
