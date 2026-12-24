@@ -84,7 +84,7 @@ Rails.application.routes.draw do
   scope "/admin_secret", as: "admin", module: "admins" do
     get "", to: "home#index"
 
-    namespace :account do
+    scope :account, module: :accounts, as: :account do
       # 認証
       resource :session, only: [ :new, :create, :destroy ]
       resources :passwords, only: [ :edit, :update ], param: :token
