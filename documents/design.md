@@ -26,8 +26,6 @@ Javascriptを使わないでTypeScriptだけ利用している。
 app/
   controllers/
     admin/ <- 管理画面
-      admin_users/ <- devise関連
-    users/ <- devise関連
   javascript/
     entrypoints/ <- vite_railsのエントリーポイント
       フォルダを分けて管理ができなさそうなので、「___」を区切りに使っている。
@@ -40,16 +38,13 @@ app/
     .
     .
   views/
-    admin_users/ <- devise関連
     custom_generators/ <- カスタムジェネレーター（使い方はmemo.txt参照）
-    users/ <- devise関連
     .
     .
     .
   config/
     initializers/
       cors.rb
-      devise.rb
       mini_profiler.rb
       pusher.rb <- pusher用
       sanitize.rb <- サニタイズ設定
@@ -98,7 +93,7 @@ Railsのオートロードは、危なっかしいので、事故を減らすた
 
 - activeadminは、ブラックボックスのため難しくなってくるので利用していない。
 
-- deviseも、ブラックボックス化しやすいデザインパターンだけど、ある程度は、何とかならなくはない程度で、さらに、デファクトスタンダードになっているため、利用できるエンジニアが多いため採用している。
+- deviseは、ブラックボックス化しやすいデザインパターンのため、Rails標準の認証の仕組みを利用している。
 
 - JSバリデーション、HTMLバリデーションは、サーバーのバリデーションを忘れることがあるため利用していない。
 

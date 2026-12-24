@@ -21,7 +21,6 @@
 
 ## 追加した要素
 
-- devise
 - vite
 - tailwind
 - vue
