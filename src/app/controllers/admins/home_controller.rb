@@ -1,5 +1,5 @@
 # 管理画面ホームコントローラー
-class Admin::HomeController < Admin::BaseController
+class Admins::HomeController < Admins::BaseController
   before_action :authenticate_admin_user!
 
   def index

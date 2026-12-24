@@ -1,5 +1,5 @@
 # ファイル管理コントローラー
-class Admin::StoredFilesController < Admin::BaseController
+class Admins::StoredFilesController < Admins::BaseController
   before_action :authenticate_admin_user!
   before_action :set_stored_file, only: %i[ edit update destroy ]
 

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <%= render 'admin/layouts/shared/head' %>
+    <%= render 'admins/layouts/shared/head' %>
   </head>
 
   <body class="min-h-screen flex flex-col">
     <%= render 'shared/application/container' %>
-    <%= render 'admin/layouts/shared/navbar' %>
+    <%= render 'admins/layouts/shared/navbar' %>
 
     <main class="flex-1 mb-10">
       <%= render 'shared/message/message' %>
@@ -15,6 +15,6 @@
       <%= yield %>
     </main>
 
-    <%= render 'admin/layouts/shared/footer' %>
+    <%= render 'admins/layouts/shared/footer' %>
   </body>
 </html>

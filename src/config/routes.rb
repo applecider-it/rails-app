@@ -81,48 +81,46 @@ Rails.application.routes.draw do
   get "development/create_admin"
 
   # 管理画面
-  scope "/admin_secret" do
-    scope as: "admin", module: "admin" do
-      get "", to: "home#index"
+  scope "/admin_secret", as: "admin", module: "admins" do
+    get "", to: "home#index"
 
-      namespace :account do
-        # 認証
-        resource :session, only: [ :new, :create, :destroy ]
-        resources :passwords, only: [ :edit, :update ], param: :token
-      end
-
-      # ユーザー管理
-      resources :users, except: [ :show ] do
-        member do
-          patch :restore
-          post :confirm
-        end
-      end
-
-      # ファイル管理
-      resources :stored_files, except: [ :show ]
-
-      scope module: :users, path: "users/:user_id", as: :users do
-        resources :tweets, only: [ :index ]
-      end
-
-      # ブログ管理
-      resources :posts, except: [ :show ]
-
-      # 管理者管理
-      resources :admin_users, except: [ :show ] do
-        member do
-          patch :restore
-          post :send_password_reset
-          post :unlock_access
-        end
-      end
-
-      # 開発者向けページ
-      get "development/index"
-      match "development/richtext_editor_test", via: [ :get, :post ]
-      get "development/javascript_test"
+    namespace :account do
+      # 認証
+      resource :session, only: [ :new, :create, :destroy ]
+      resources :passwords, only: [ :edit, :update ], param: :token
     end
+
+    # ユーザー管理
+    resources :users, except: [ :show ] do
+      member do
+        patch :restore
+        post :confirm
+      end
+    end
+
+    # ファイル管理
+    resources :stored_files, except: [ :show ]
+
+    scope module: :users, path: "users/:user_id", as: :users do
+      resources :tweets, only: [ :index ]
+    end
+
+    # ブログ管理
+    resources :posts, except: [ :show ]
+
+    # 管理者管理
+    resources :admin_users, except: [ :show ] do
+      member do
+        patch :restore
+        post :send_password_reset
+        post :unlock_access
+      end
+    end
+
+    # 開発者向けページ
+    get "development/index"
+    match "development/richtext_editor_test", via: [ :get, :post ]
+    get "development/javascript_test"
   end
 
   # ジョブ管理

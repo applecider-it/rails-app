@@ -1,10 +1,11 @@
-class Admin::BaseController < ActionController::Base
+# 管理画面用ベースコントローラー
+class Admins::BaseController < ActionController::Base
   include Pagy::Method
 
   # WebP画像、Webプッシュ、バッジ、インポートマップ、CSSネスティング、およびCSS `:has` に対応した、モダンブラウザのみを許可する。
   allow_browser versions: :modern
 
-  layout "admin/layouts/application"
+  layout "admins/layouts/application"
 
   before_action :app_initialize
   helper_method :current_admin_user

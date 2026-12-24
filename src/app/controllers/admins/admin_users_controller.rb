@@ -1,5 +1,5 @@
 # 管理者管理コントローラー
-class Admin::AdminUsersController < Admin::BaseController
+class Admins::AdminUsersController < Admins::BaseController
   before_action :authenticate_admin_user!
   before_action :app_admin_require_superuser!
   before_action :set_admin_user, only: %i[
