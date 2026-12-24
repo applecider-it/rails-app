@@ -13,6 +13,6 @@ class TweetsTest < ApplicationSystemTestCase
     # 一覧の表示を待つ（JSの準備完了の目印）
     assert_text "MyText"
 
-    take_screenshot
+    # take_screenshot
   end
 end

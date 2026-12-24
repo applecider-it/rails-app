@@ -68,3 +68,6 @@ end
 
 # puma_worker_killerの設定 END
 ######################################################################
+
+# テストではCapybaraがシングルモードで起動するので、警告を出さない
+silence_fork_callback_warning if ENV["RAILS_ENV"] == "test"
