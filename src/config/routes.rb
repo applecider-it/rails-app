@@ -7,8 +7,8 @@ Rails.application.routes.draw do
     get "/" => "home#index", as: :home
 
     # 認証
-    resource :session
-    resources :passwords, param: :token
+    resource :session, only: [ :new, :create, :destroy ]
+    resources :passwords, only: [ :new, :create, :edit, :update ], param: :token
 
     # ユーザー情報
     resource :user, only: [ :edit, :update, :destroy ]
