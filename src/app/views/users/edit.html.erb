@@ -1,0 +1,32 @@
+<% breadcrumb :edit_user %>
+
+<div class="app-container-normal">
+  <h2 class="app-h2"><%= t("app.messages.update_any", name: User.model_name.human) %></h2>
+
+  <script type="module">
+      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+  </script>
+  <%= form_with(model: current_user, url: user_path, scope: :user, id: "edit-form") do |form| %>
+    <%= render "form", form: form, user: current_user %>
+
+    <div class="my-7">
+      <%= form.submit t("app.messages.commit"), class: "app-btn-primary w-40" %>
+    </div>
+
+    <div class="my-4">
+      <%= render "info", form: form, user: current_user %>
+    </div>
+  <% end %>
+
+  <script type="module">
+    window.App.funcs.checkFormChanges(document.getElementById('delete-form'), {'clearOnly': true});
+  </script>
+  <div class="mt-20">
+    <%= button_to t("app.messages.destroy"), user_path, method: :delete,
+      class: "app-btn-danger",
+      form: {
+        id: "delete-form",
+        onsubmit: "return confirm('#{t("app.messages.confirm_destroy")}');"
+      } %>
+  </div>
+</div>

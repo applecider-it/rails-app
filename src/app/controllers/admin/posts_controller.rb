@@ -1,5 +1,6 @@
 # Post管理コントローラー
 class Admin::PostsController < Admin::BaseController
+  before_action :authenticate_admin_user!
   before_action :set_post, only: %i[ edit update destroy ]
 
   # 一覧画面

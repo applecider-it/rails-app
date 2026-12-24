@@ -6,8 +6,8 @@ crumb :users_home_index do
 end
 
 # ユーザー情報更新
-crumb :edit_user_registration do
-  link "ユーザー情報更新", edit_user_registration_path
+crumb :edit_user do
+  link "ユーザー情報更新", edit_user_path
   parent :users_home_index
 end
 

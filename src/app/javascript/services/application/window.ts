@@ -5,6 +5,7 @@
 import { setupFileDragAndDrop } from '@/services/form/drag-and-drop';
 import { setupPostalCodeSearch } from '@/services/postal-code/postal-code';
 import { writeClipboard } from '@/services/system/edit';
+import { checkFormChanges } from '@/services/form/check-form-changes';
 
 export const App = {
   /** ERBから使える関数 */
@@ -12,5 +13,6 @@ export const App = {
     setupFileDragAndDrop,
     setupPostalCodeSearch,
     writeClipboard,
+    checkFormChanges,
   },
 };

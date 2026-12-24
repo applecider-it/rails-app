@@ -1,5 +1,7 @@
 # 開発者向けページ
 class Admin::DevelopmentController < Admin::BaseController
+  before_action :authenticate_admin_user!
+
   def index
   end
 

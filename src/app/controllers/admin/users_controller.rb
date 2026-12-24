@@ -1,5 +1,6 @@
 # ユーザー管理コントローラー
 class Admin::UsersController < Admin::BaseController
+  before_action :authenticate_admin_user!
   before_action :set_user, only: %i[ edit update destroy restore ]
 
   # 一覧画面

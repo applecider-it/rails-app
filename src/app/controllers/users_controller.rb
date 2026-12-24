@@ -1,0 +1,43 @@
+# ユーザーコントローラー
+class UsersController < ApplicationController
+  before_action :authenticate_user!
+
+  # 更新画面
+  def edit
+  end
+
+  # 更新処理
+  def update
+    edit_service = UserServices::EditService.new
+
+    work_params = user_params
+
+    edit_service.update_params(work_params)
+
+    current_user.assign_attributes(work_params)
+
+    if current_user.valid?
+      # エラーがないとき
+
+      current_user.save!
+
+      redirect_to edit_user_path, notice: t("app.messages.updated"), status: :see_other
+    else
+      # エラーがあるとき
+
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  # 削除処理
+  def destroy
+    current_user.discard!
+
+    redirect_to root_path, notice: t("app.messages.destroyed"), status: :see_other
+  end
+
+  # 変更可能な項目だけを絞り込む
+  private def user_params
+    params.expect(user: [ :name, :email_address, :password, :password_confirmation ])
+  end
+end

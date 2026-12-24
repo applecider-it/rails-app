@@ -8,6 +8,9 @@ Rails.application.routes.draw do
   get "auth/google_oauth2/callback", to: "omniauth_sessions#create"
   get "auth/failure", to: "omniauth_sessions#failure"
 
+  # ユーザー情報
+  resource :user, only: [ :edit, :update, :destroy ]
+
   # チャット (Pusher)
   get "chat/index"
   post "chat/store"
