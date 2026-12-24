@@ -125,7 +125,7 @@ app-btn-primary
 app_field_error
 ```
 
-## 独自のコントローラー共通メソッド
+## 独自のコントローラー共通メソッドやインスタンス変数
 
 `app_`がプレフィックス
 
@@ -135,6 +135,18 @@ app_field_error
 
 ```
 app_admin_require_superuser!
+
+@app_admin_auth
+```
+
+### devise互換
+
+認証関連はdevise互換のメソッドにしてあるので、プレフィックスはない。
+
+例：
+
+```
+authenticate_user!
 ```
 
 ## システムで利用するmetaタグ
