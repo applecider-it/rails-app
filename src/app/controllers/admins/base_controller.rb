@@ -28,6 +28,12 @@ class Admins::BaseController < ActionController::Base
     redirect_to ret if ret
   end
 
+  # 管理者非ログイン必須にする
+  def unauthenticate_admin_user!
+    ret = @app_admin_auth.check_unauth
+    redirect_to ret if ret
+  end
+
   # ログイン中の管理者
   def current_admin_user
     @app_admin_auth.current_user

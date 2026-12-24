@@ -1,5 +1,6 @@
 # パスワード再設定コントローラー
 class Admins::Account::PasswordsController < Admins::BaseController
+  before_action :unauthenticate_admin_user!
   before_action :set_admin_user_by_token, only: %i[ edit update ]
 
   # パスワード再設定画面

@@ -1,5 +1,8 @@
 # ログインコントローラー
 class Admins::Account::SessionsController < Admins::BaseController
+  before_action :authenticate_admin_user!, only: %i[ destroy ]
+  before_action :unauthenticate_admin_user!, only: %i[ new create ]
+
   # 回数制限
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_admin_account_session_path, alert: "Try again later." }
 
