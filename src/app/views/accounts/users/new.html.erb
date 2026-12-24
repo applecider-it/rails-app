@@ -1,0 +1,14 @@
+<div class="app-container-normal">
+  <h2 class="app-h2"><%= t("app.messages.new_any", name: User.model_name.human) %></h2>
+
+  <script type="module">
+      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+  </script>
+  <%= form_with(model: @user, url: account_user_path, scope: :user, id: "edit-form") do |form| %>
+    <%= render "form", form: form, user: @user %>
+
+    <div class="my-7">
+      <%= form.submit t("app.messages.commit"), class: "app-btn-primary w-40" %>
+    </div>
+  <% end %>
+</div>

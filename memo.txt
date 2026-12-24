@@ -49,6 +49,8 @@ bin/rails runner 'AdminUser.find(1).unlock_access!'
 
 よく使うコマンド
 
+cd ~/workspace/github/rails-app/src
+
 rails routes | grep user
 
 bin/rails -T

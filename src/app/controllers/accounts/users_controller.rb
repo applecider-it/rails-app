@@ -1,10 +1,33 @@
 # ユーザーコントローラー
 class Accounts::UsersController < ApplicationController
-  before_action :authenticate_user!
+  before_action :authenticate_user!, only: %i[ edit update destroy ]
+  before_action :unauthenticate_user!, only: %i[ new create ]
   before_action :set_user, only: %i[ edit update destroy ]
+
+  # 新規作成画面
+  def new
+    @user = User.new
+  end
 
   # 更新画面
   def edit
+  end
+
+  # 新規作成処理
+  def create
+    @user = User.new(user_params)
+
+    if @user.valid?
+      # エラーがないとき
+
+      @user.save!
+
+      redirect_to new_account_session_path, notice: t("app.messages.created")
+    else
+      # エラーがあるとき
+
+      render :new, status: :unprocessable_entity
+    end
   end
 
   # 更新処理

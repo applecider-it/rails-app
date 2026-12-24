@@ -11,7 +11,7 @@ Rails.application.routes.draw do
     resources :passwords, only: [ :new, :create, :edit, :update ], param: :token
 
     # ユーザー情報
-    resource :user, only: [ :edit, :update, :destroy ]
+    resource :user, only: [ :new, :create, :edit, :update, :destroy ]
   end
   get "auth/google_oauth2/callback", to: "accounts/omniauth_sessions#google_oauth2"
   get "auth/failure", to: "accounts/omniauth_sessions#failure"
