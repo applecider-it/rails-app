@@ -1,6 +1,7 @@
 # ユーザーコントローラー
 class Accounts::UsersController < ApplicationController
   before_action :authenticate_user!
+  before_action :set_user, only: %i[ edit update destroy ]
 
   # 更新画面
   def edit
@@ -14,12 +15,12 @@ class Accounts::UsersController < ApplicationController
 
     edit_service.update_params(work_params)
 
-    current_user.assign_attributes(work_params)
+    @user.assign_attributes(work_params)
 
-    if current_user.valid?
+    if @user.valid?
       # エラーがないとき
 
-      current_user.save!
+      @user.save!
 
       redirect_to edit_account_user_path, notice: t("app.messages.updated"), status: :see_other
     else
@@ -31,9 +32,14 @@ class Accounts::UsersController < ApplicationController
 
   # 削除処理
   def destroy
-    current_user.discard!
+    @user.discard!
 
     redirect_to root_path, notice: t("app.messages.destroyed"), status: :see_other
+  end
+
+  # カレントデータの取得
+  private def set_user
+    @user = User.find(current_user.id)
   end
 
   # 変更可能な項目だけを絞り込む
