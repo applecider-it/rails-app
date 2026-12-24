@@ -4,8 +4,8 @@ class AuthServices::AuthService
   def initialize(
     model,
     session,
-    request_url, 
-    fallback_url, 
+    request_url,
+    fallback_url,
     login_path,
     session_key_prefix
   )
@@ -43,7 +43,7 @@ class AuthServices::AuthService
   end
 
   # ログイン後のURLを返して、保存されている値を消す
-  # 
+  #
   # 値がない場合は、フォールバックURLを返す
   def after_login_url
     @controller_session.delete(@session_key_after_login_url) || @fallback_url
