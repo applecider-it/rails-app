@@ -216,6 +216,8 @@ credentialsの中身確認
 
 EDITOR="vi" bin/rails credentials:edit
 
+mission_controlの部分
+
 http://localhost:3000/admin_secret_jobs
 
 -----------------------------------
@@ -285,6 +287,13 @@ http://localhost:3000/rails/mailers/sample_mailer
 対応ファイル
 /test/mailers/previews/sample_mailer_preview.rb
 
+-----------------------------------
+
+credentials編集
+
+cd ~/workspace/github/rails-app/src
+
+EDITOR=vim bin/rails credentials:edit
 
 -----------------------------------
 
