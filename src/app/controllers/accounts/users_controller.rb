@@ -1,5 +1,5 @@
 # ユーザーコントローラー
-class Account::UsersController < ApplicationController
+class Accounts::UsersController < ApplicationController
   before_action :authenticate_user!
 
   # 更新画面

@@ -1,5 +1,5 @@
 # マイページホームコントローラー
-class Account::HomeController < ApplicationController
+class Accounts::HomeController < ApplicationController
   before_action :authenticate_user!
 
   # マイページホーム

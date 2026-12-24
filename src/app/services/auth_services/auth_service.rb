@@ -34,6 +34,14 @@ class AuthServices::AuthService
     nil
   end
 
+  # ログイン確認をして、ログイン時には、リダイレクトパスを返す
+  def check_unauth
+    if @user
+      return @fallback_url
+    end
+    nil
+  end
+
   # ログイン後のURLを返して、保存されている値を消す
   def after_login_url
     @controller_session.delete(@session_key_after_login_url) || @fallback_url

@@ -1,5 +1,5 @@
 # 外部認証管理
-class Account::OmniauthSessionsController < ApplicationController
+class Accounts::OmniauthSessionsController < ApplicationController
   # googleからのコールバック
   def google_oauth2
     omniauth_service = UserServices::OmniauthService.new

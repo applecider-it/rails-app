@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "home#index"
 
-  namespace :account do
+  scope :account, module: :accounts, as: :account do
     # マイページTOP
     get "/" => "home#index", as: :home
 

@@ -26,6 +26,12 @@ class ApplicationController < ActionController::Base
     redirect_to ret if ret
   end
 
+  # ユーザー非ログイン必須にする
+  def unauthenticate_user!
+    ret = @app_auth.check_unauth
+    redirect_to ret if ret
+  end
+
   # ログイン中のユーザー
   def current_user
     @app_auth.current_user
