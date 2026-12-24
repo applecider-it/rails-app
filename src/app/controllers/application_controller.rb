@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
   before_action :app_initialize
   helper_method :current_user
 
+  # 共通の初期化処理
   def app_initialize
     @app_auth = AuthServices::AuthService.new(
       User,
@@ -19,11 +20,13 @@ class ApplicationController < ActionController::Base
     )
   end
 
+  # ユーザーログイン必須にする
   def authenticate_user!
     ret = @app_auth.check_auth
     redirect_to ret if ret
   end
 
+  # ログイン中のユーザー
   def current_user
     @app_auth.current_user
   end

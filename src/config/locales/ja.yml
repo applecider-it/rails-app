@@ -22,6 +22,7 @@ ja:
       restored: "復元しました。"
       sent: "送信しました。"
       unlocked: "解除しました。"
+      logged_in: "ログインしました。"
       upload: "アップロード"
       download: "ダウンロード"
       csv_download: "CSVダウンロード"

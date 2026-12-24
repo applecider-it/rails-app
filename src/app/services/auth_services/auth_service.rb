@@ -1,4 +1,6 @@
+# 認証管理
 class AuthServices::AuthService
+  # コンストラクタ
   def initialize(
     model,
     session,
@@ -18,10 +20,12 @@ class AuthServices::AuthService
     @user = find_user
   end
 
+  # ログイン中のユーザー
   def current_user
     @user
   end
 
+  # ログイン確認をして、非ログイン時には、ログインパスを返す
   def check_auth
     unless @user
       @controller_session[@session_key_after_login_url] = @request_url
@@ -30,19 +34,23 @@ class AuthServices::AuthService
     nil
   end
 
+  # ログイン後のURLを返して、保存されている値を消す
   def after_login_url
     @controller_session.delete(@session_key_after_login_url) || @fallback_url
   end
 
+  # ログイン
   def login(user)
     @controller_session[@session_key_user_id] = user.id
   end
 
+  # ログアウト
   def logout
     @controller_session.delete(@session_key_user_id)
   end
 
+  # セッションに保存されているIDからユーザー検索
   private def find_user
-    @model.find_by(id: @controller_session[@session_key_user_id]) if @controller_session[@session_key_user_id]
+    @model.kept.find_by(id: @controller_session[@session_key_user_id]) if @controller_session[@session_key_user_id]
   end
 end

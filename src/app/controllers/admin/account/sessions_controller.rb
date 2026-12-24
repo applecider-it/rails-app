@@ -12,7 +12,7 @@ class Admin::Account::SessionsController < Admin::BaseController
   def create
     if admin_user = AdminUser.authenticate_by(params.permit(:email_address, :password))
       @app_admin_auth.login admin_user
-      redirect_to @app_admin_auth.after_login_url
+      redirect_to @app_admin_auth.after_login_url, notice: t("app.messages.logged_in")
     else
       @alert = t("app.messages.login_error")
       render :new

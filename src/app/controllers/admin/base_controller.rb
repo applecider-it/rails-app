@@ -9,6 +9,7 @@ class Admin::BaseController < ActionController::Base
   before_action :app_initialize
   helper_method :current_admin_user
 
+  # 共通の初期化処理
   def app_initialize
     @app_admin_auth = AuthServices::AuthService.new(
       AdminUser,
@@ -20,11 +21,13 @@ class Admin::BaseController < ActionController::Base
     )
   end
 
+  # 管理者ログイン必須にする
   def authenticate_admin_user!
     ret = @app_admin_auth.check_auth
     redirect_to ret if ret
   end
 
+  # ログイン中の管理者
   def current_admin_user
     @app_admin_auth.current_user
   end
