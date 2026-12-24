@@ -408,3 +408,13 @@ rails g migration AddNameToAdminUsers name:string
 
 bin/rails g migration AddSuperuserToAdminUsers superuser:boolean
 
+
+-----------------------------------
+
+
+
+bundle update --conservative action_text-trix bootsnap crass kamal omniauth rack-mini-profiler rdoc rubyzip
+bundle exec bundler-audit check
+git diff Gemfile.lock
+
+
