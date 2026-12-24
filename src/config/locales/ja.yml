@@ -26,6 +26,9 @@ ja:
       download: "ダウンロード"
       csv_download: "CSVダウンロード"
       cannot_delete_current_admin_user: ログイン中の管理者は削除できません
+      login_error: "ログインできません。"
+      password_confirmation_error: "パスワードが一致しません。"
+      password_reset_token_error: "パスワードリセット用リンクが無効であるか、期限が切れています。"
     data:
       prefectures:
         1: "北海道"

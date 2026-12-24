@@ -1,8 +1,14 @@
-<h1>Forgot your password?</h1>
+<div class="app-container-normal">
+  <h2 class="app-h2">パスワード変更メール送信</h2>
 
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+  <%= form_with url: account_passwords_path do |form| %>
+    <div>
+      <%= form.label :email_address, User.human_attribute_name(:email_address), class: "app-form-label" %>
+      <%= form.text_field :email_address, autofocus: true, autocomplete: "email_address", class: "app-form-input" %>
+    </div>
 
-<%= form_with url: account_passwords_path do |form| %>
-  <%= form.email_field :email_address, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.submit "Email reset instructions" %>
-<% end %>
+    <div class="my-7">
+      <%= form.submit t("app.messages.commit"), class: "app-btn-primary w-40" %>
+    </div>
+  <% end %>
+</div>

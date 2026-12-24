@@ -1,14 +1,14 @@
 # サイト側
 
 # アカウント設定
-crumb :users_home_index do
-  link "アカウント設定", mypage_home_path
+crumb :account_home_index do
+  link "アカウント設定", account_home_path
 end
 
 # ユーザー情報更新
-crumb :edit_user do
-  link "ユーザー情報更新", edit_user_path
-  parent :users_home_index
+crumb :edit_account_user do
+  link "ユーザー情報更新", edit_account_user_path
+  parent :account_home_index
 end
 
 # ブログ一覧

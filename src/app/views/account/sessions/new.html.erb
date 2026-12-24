@@ -1,11 +1,32 @@
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+<div class="app-container-normal">
+  <h2 class="app-h2">ログイン</h2>
 
-<%= form_with url: account_session_path do |form| %>
-  <%= form.text_field :email_address, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.password_field :password, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
-<% end %>
-<br>
-<%= button_to "Googleでログイン", "/auth/google_oauth2" %>
-<%= link_to "Forgot password?", new_account_password_path %>
+  <%= form_with url: account_session_path do |form| %>
+    <div>
+      <%= form.label :email_address, User.human_attribute_name(:email_address), class: "app-form-label" %>
+      <%= form.text_field :email_address, autofocus: true, autocomplete: "email_address", class: "app-form-input" %>
+    </div>
+
+    <div class="my-3">
+      <%= form.label :password, User.human_attribute_name(:password), class: "app-form-label" %>
+      <%= form.password_field :password, class: "app-form-input" %>
+    </div>
+
+    <div class="my-7">
+      <%= form.submit t("app.messages.commit"), class: "app-btn-primary w-40" %>
+    </div>
+  <% end %>
+
+  <div class="my-10">
+    <%= button_to "/auth/google_oauth2",
+          data: { turbo: false },
+          form_class: "w-full",
+          class: "flex w-full cursor-pointer items-center justify-center gap-3 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" do %>
+      <span>Googleでログイン</span>
+    <% end %>
+  </div>
+
+  <div class="my-10">
+    <div><%= link_to "Forgot password?", new_account_password_path, class: "app-link-normal" %></div>
+  </div>
+</div>
