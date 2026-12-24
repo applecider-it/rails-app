@@ -6,6 +6,5 @@
 #
 one:
   name: テストユーザー
-  email: test1@example.com
-  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
-  confirmed_at: <%= Time.current %>
+  email_address: test1@example.com
+  password_digest: <%= BCrypt::Password.create("password") %>

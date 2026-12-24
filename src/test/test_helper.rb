@@ -15,6 +15,13 @@ module ActiveSupport
 end
 
 class ActionDispatch::IntegrationTest
-  # Devise 用のログイン・ログアウト用ヘルパーメソッドを使えるようにする
-  include Devise::Test::IntegrationHelpers
+  # ログイン処理を呼んで session[:app_user_id] をセットする
+  def sign_in_as(user, password: "password")
+    post account_session_url, params: { email_address: user.email_address, password: password }
+    assert_equal user.id, session[:app_user_id]
+  end
+
+  def sign_out
+    delete account_session_url
+  end
 end

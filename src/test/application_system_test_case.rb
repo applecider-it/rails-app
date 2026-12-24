@@ -22,6 +22,14 @@ Capybara::Selenium::Driver::ChromeDriver.prepend(ClearStorageWithoutWildcardOrig
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
 
-  # Devise 用のログイン・ログアウト用ヘルパーメソッドを使えるようにする
-  include Warden::Test::Helpers
+  # ログイン画面からログインする
+  def sign_in_as(user, password: "password")
+    visit new_account_session_url
+    fill_in "email_address", with: user.email_address
+    fill_in "password", with: password
+    click_button "確定"
+
+    # ログイン完了を待つ
+    assert_no_current_path new_account_session_path
+  end
 end

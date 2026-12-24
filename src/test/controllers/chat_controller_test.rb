@@ -4,7 +4,7 @@ class ChatControllerTest < ActionDispatch::IntegrationTest
   setup do
     @user = users(:one) # fixturesなどで用意されているユーザー
 
-    sign_in @user
+    sign_in_as @user
   end
 
   test "should get index" do

@@ -3,7 +3,7 @@ require "application_system_test_case"
 class TweetsTest < ApplicationSystemTestCase
   setup do
     @user = users(:one)
-    login_as(@user, scope: :user)
+    sign_in_as(@user)
   end
 
   test "visiting the index" do
