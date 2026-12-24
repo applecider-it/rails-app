@@ -5,24 +5,26 @@ class ApplicationController < ActionController::Base
   # WebP画像、Webプッシュ、バッジ、インポートマップ、CSSネスティング、およびCSS `:has` に対応した、モダンブラウザのみを許可する。
   allow_browser versions: :modern
 
-  # deviseのログイン後のパスを変更
-  def after_sign_in_path_for(resource)
-    # 直前に訪れたページか、指定のページを返す
-    stored_location_for(resource) || case resource
-                                     when AdminUser
-                                      admin_path
-                                     else
-                                      root_path
-                                     end
+  before_action :app_initialize
+  helper_method :current_user
+
+  def app_initialize
+    @app_auth = AuthServices::AuthService.new(
+      User,
+      session,
+      request.url,
+      root_url,
+      new_session_path,
+      :app_user
+    )
   end
 
-  # deviseのログアウト後のパスを変更
-  def after_sign_out_path_for(resource_or_scope)
-    case resource_or_scope
-    when :admin_user
-      new_admin_user_session_path
-    else
-      new_user_session_path
-    end
+  def authenticate_user!
+    ret = @app_auth.check_auth
+    redirect_to ret if ret
+  end
+
+  def current_user
+    @app_auth.current_user
   end
 end

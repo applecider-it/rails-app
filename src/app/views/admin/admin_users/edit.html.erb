@@ -28,21 +28,9 @@
         id: "reset-form",
         onsubmit: "return confirm(this.dataset.email + ' に送信しますか？');",
         data: {
-          email: @admin_user.email
+          email: @admin_user.email_address
         }
       } %>
-
-    <% if @admin_user.access_locked? %>
-      <script type="module">
-          window.App.funcs.checkFormChanges(document.getElementById('unlock-form'), {'clearOnly': true});
-      </script>
-      <%= button_to "ロック解除", unlock_access_admin_admin_user_path(@admin_user),
-        class: "app-btn-secondary",
-        form: {
-          id: "unlock-form",
-          onsubmit: "return confirm('ロック解除しますか？');"
-        } %>
-    <% end %>
   </div>
 
   <script type="module">

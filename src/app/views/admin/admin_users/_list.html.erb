@@ -4,7 +4,7 @@
       <tr>
         <th>ID</th>
         <th><%= AdminUser.human_attribute_name(:name) %></th>
-        <th><%= AdminUser.human_attribute_name(:email) %></th>
+        <th><%= AdminUser.human_attribute_name(:email_address) %></th>
         <th><%= AdminUser.human_attribute_name(:superuser) %></th>
         <th><%= AdminUser.human_attribute_name(:created_at) %></th>
         <th><%= AdminUser.human_attribute_name(:discarded_at) %></th>
@@ -16,7 +16,7 @@
         <tr class="<% if admin_user.discarded? %>bg-gray-300<% end %>">
           <td><%= admin_user.id %></td>
           <td><%= admin_user.name %></td>
-          <td><%= admin_user.email %></td>
+          <td><%= admin_user.email_address %></td>
           <td><%= admin_user.superuser? %></td>
           <td><%= l(admin_user.created_at, format: :long) %></td>
           <td><%= admin_user.discarded_at ? l(admin_user.discarded_at, format: :long) : '' %></td>

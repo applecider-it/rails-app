@@ -18,14 +18,14 @@ link_style = "hover:text-indigo-500 cursor-pointer"
         <%= link_to row[:label], row[:url], class: link_style, title: row[:title] %>
       <% end %>
 
-      <% if admin_user_signed_in? %>
+      <% if current_admin_user %>
         <%= button_to 'Logout',
-          destroy_admin_user_session_path,
+          admin_session_path,
           method: :delete,
           class: link_style,
           onclick: "return confirm('ログアウトしますか？');" %>
       <% else %>
-        <%= link_to 'Login', new_admin_user_session_path, class: link_style %>
+        <%= link_to 'Login', new_admin_session_path, class: link_style %>
       <% end %>
     </div>
   </div>

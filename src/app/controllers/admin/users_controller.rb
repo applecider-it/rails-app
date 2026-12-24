@@ -1,6 +1,6 @@
 # ユーザー管理コントローラー
 class Admin::UsersController < Admin::BaseController
-  before_action :set_user, only: %i[ edit update destroy restore confirm ]
+  before_action :set_user, only: %i[ edit update destroy restore ]
 
   # 一覧画面
   def index
@@ -75,15 +75,6 @@ class Admin::UsersController < Admin::BaseController
     redirect_to edit_admin_user_path(@user), notice: t("app.messages.restored"), status: :see_other
   end
 
-  # メール確認済み処理
-  def confirm
-    unless @user.confirmed?
-      @user.confirm
-    end
-
-    redirect_to edit_admin_user_path(@user), notice: t("app.messages.updated"), status: :see_other
-  end
-
   # カレントデータの取得
   private def set_user
     @user = User.find(params.expect(:id))
@@ -91,6 +82,6 @@ class Admin::UsersController < Admin::BaseController
 
   # 変更可能な項目だけを絞り込む
   private def user_params
-    params.expect(user: [ :name, :email, :password, :password_confirmation ])
+    params.expect(user: [ :name, :email_address, :password, :password_confirmation ])
   end
 end

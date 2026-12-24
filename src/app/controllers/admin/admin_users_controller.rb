@@ -3,7 +3,7 @@ class Admin::AdminUsersController < Admin::BaseController
   before_action :app_admin_require_superuser!
   before_action :set_admin_user, only: %i[
     edit update destroy
-    restore send_password_reset unlock_access
+    restore send_password_reset
   ]
 
   # 一覧画面
@@ -93,16 +93,9 @@ class Admin::AdminUsersController < Admin::BaseController
 
   # パスワード再設定メール送信
   def send_password_reset
-    @admin_user.send_reset_password_instructions
+    PasswordsMailer.reset(@admin_user).deliver_later
 
     redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.sent"), status: :see_other
-  end
-
-  # ロック解除
-  def unlock_access
-    @admin_user.unlock_access!
-
-    redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.unlocked"), status: :see_other
   end
 
   # カレントデータの取得
@@ -112,6 +105,6 @@ class Admin::AdminUsersController < Admin::BaseController
 
   # 変更可能な項目だけを絞り込む
   private def admin_user_params
-    params.expect(admin_user: [ :name, :email, :password, :password_confirmation, :superuser ])
+    params.expect(admin_user: [ :name, :email_address, :password, :password_confirmation, :superuser ])
   end
 end

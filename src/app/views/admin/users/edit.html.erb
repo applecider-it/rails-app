@@ -22,20 +22,6 @@
     </div>
   <% end %>
 
-  <div class="mt-10 flex gap-3">
-    <% unless @user.confirmed? %>
-      <script type="module">
-          window.App.funcs.checkFormChanges(document.getElementById('confirm-form'), {'clearOnly': true});
-      </script>
-      <%= button_to "メール確認済みにする", confirm_admin_user_path(@user),
-        class: "app-btn-secondary",
-        form: {
-          id: "confirm-form",
-          onsubmit: "return confirm('メール確認済みにしますか？');"
-        } %>
-    <% end %>
-  </div>
-
   <script type="module">
       window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
   </script>

@@ -4,9 +4,8 @@
       <tr>
         <th>ID</th>
         <th><%= User.human_attribute_name(:name) %></th>
-        <th><%= User.human_attribute_name(:email) %></th>
+        <th><%= User.human_attribute_name(:email_address) %></th>
         <th><%= User.human_attribute_name(:created_at) %></th>
-        <th><%= User.human_attribute_name(:confirmed_at) %></th>
         <th><%= User.human_attribute_name(:discarded_at) %></th>
         <th class="text-right">操作</th>
       </tr>
@@ -16,9 +15,8 @@
         <tr class="<% if user.discarded? %>bg-gray-300<% end %>">
           <td><%= user.id %></td>
           <td><%= user.name %></td>
-          <td><%= user.email %></td>
+          <td><%= user.email_address %></td>
           <td><%= l(user.created_at, format: :long) %></td>
-          <td><%= user.confirmed_at ? l(user.confirmed_at, format: :long) : '' %></td>
           <td><%= user.discarded_at ? l(user.discarded_at, format: :long) : '' %></td>
           <td class="text-right">
             <%= link_to "編集", edit_admin_user_path(user), class: "app-link-normal" %>

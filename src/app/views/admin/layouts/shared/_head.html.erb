@@ -16,7 +16,7 @@
 <%= vite_typescript_tag 'admin___application' %>
 <%= vite_stylesheet_tag 'admin' %>
 
-<% if admin_user_signed_in? %>
+<% if current_admin_user %>
   <meta name="app-admin-user" data-json="<%= AdminServices::ApplicationServices::InfoService.meta_admin_user(current_admin_user).to_json %>">
 <% end %>
 

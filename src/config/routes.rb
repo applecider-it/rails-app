@@ -2,6 +2,10 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "home#index"
 
+  # 認証
+  resource :session
+  resources :passwords, param: :token
+
   # チャット (Pusher)
   get "chat/index"
   post "chat/store"
@@ -13,16 +17,6 @@ Rails.application.routes.draw do
 
   # ブログ
   resources :posts, only: [ :index, :show ]
-
-  # ユーザー関連
-  devise_for :users, path: "account", controllers: {
-    sessions: "users/sessions",
-    registrations: "users/registrations",
-    passwords: "users/passwords",
-    confirmations: "users/confirmations",
-    unlocks: "users/unlocks",
-    omniauth_callbacks: "users/omniauth_callbacks"
-  }
 
   # マイページ
   namespace :mypage do
@@ -83,13 +77,12 @@ Rails.application.routes.draw do
 
   # 管理画面
   scope "/admin_secret" do
-    devise_for :admin_users, path: "account", skip: [ :unlocks ], controllers: {
-      sessions: "admin/auth_admin_users/sessions",
-      passwords: "admin/auth_admin_users/passwords"
-    }
-
     scope as: "admin", module: "admin" do
       get "", to: "home#index"
+
+      # 認証
+      resource :session
+      resources :passwords, param: :token
 
       # ユーザー管理
       resources :users, except: [ :show ] do

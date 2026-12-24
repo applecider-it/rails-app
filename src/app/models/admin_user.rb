@@ -5,13 +5,14 @@
 # ドキュメント
 # /documents/models/admin_user.md
 class AdminUser < ApplicationRecord
+  has_secure_password
   include Discard::Model
 
-  devise :database_authenticatable,
-         :recoverable, :validatable,
-         :timeoutable, :lockable, :trackable
-
   validates :name, presence: true
+  validates :email_address,
+    presence: true,
+    format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true },
+    uniqueness: true
   validate :keep_last_superuser, on: :update
 
   before_discard :before_discard_proccess
@@ -22,58 +23,8 @@ class AdminUser < ApplicationRecord
 
     pattern = "%#{sanitize_sql_like(keyword)}%"
 
-    where("admin_users.email LIKE :q OR admin_users.name LIKE :q", q: pattern)
+    where("admin_users.email_address LIKE :q OR admin_users.name LIKE :q", q: pattern)
   }
-
-  # ログイン可能かチェック
-  #
-  # Devise が内部で使ってるメソッド
-  def active_for_authentication?
-    super && !discarded?
-  end
-
-  # アカウントが無効な理由のメッセージに使われるキーを返す
-  #
-  # 言語ファイルの、devise.failure.{returnvalue}を表示
-  #
-  # Devise が内部で使ってるメソッド
-  def inactive_message
-    discarded? ? :deleted_account : super
-  end
-
-  # メーラーを設定
-  #
-  # Devise が内部で使ってるメソッド
-  def devise_mailer
-    AdminUserDeviseMailer
-  end
-
-  # 失敗できるログイン回数
-  #
-  # Devise が内部で使ってるメソッド
-  def self.maximum_attempts
-    3
-  end
-
-  # タイムアウトまでの時間
-  #
-  # Devise が内部で使ってるメソッド
-  def timeout_in
-    if Rails.env.development?
-      1.week
-      # 1.second  # 動作確認用
-    else
-      30.minutes
-    end
-  end
-
-  # アンロック方法
-  #
-  # Devise が内部で使ってるメソッド
-  def self.unlock_strategy
-    # 完全に無効化して、管理画面からしか復旧できないようにする
-    :none
-  end
 
   # 最後のスーパーユーザーの権限は外せない
   private def keep_last_superuser

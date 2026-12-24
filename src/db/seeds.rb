@@ -9,7 +9,7 @@
 #   end
 AdminUser.create!(
   name: 'admin',
-  email: 'admin@example.com',
+  email_address: 'admin@example.com',
   superuser: true,
   password: 'adminadmin',
   password_confirmation: 'adminadmin'
