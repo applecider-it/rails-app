@@ -14,7 +14,7 @@ class ApplicationController < ActionController::Base
       session,
       request.url,
       root_url,
-      new_session_path,
+      new_account_session_path,
       :app_user
     )
   end

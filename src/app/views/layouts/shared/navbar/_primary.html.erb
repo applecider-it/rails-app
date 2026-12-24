@@ -22,18 +22,18 @@ link_style = "hover:text-indigo-500 text-gray-400 cursor-pointer"
       <% end %>
       
       <% if current_user %>
-          <%= link_to mypage_home_path,
+          <%= link_to account_home_path,
           title: current_user.name,
           class: link_style + " size-6" do %>
             <%= render 'shared/icon/account' %>
           <% end %>
         <%= button_to 'Logout',
-          session_path,
+          account_session_path,
           method: :delete,
           class: link_style,
           onclick: "return confirm('ログアウトしますか？');" %>
       <% else %>
-        <%= link_to 'Login', new_session_path, class: link_style %>
+        <%= link_to 'Login', new_account_session_path, class: link_style %>
       <% end %>
     </nav>
   </div>

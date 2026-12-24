@@ -1,5 +1,5 @@
 # ユーザーコントローラー
-class UsersController < ApplicationController
+class Account::UsersController < ApplicationController
   before_action :authenticate_user!
 
   # 更新画面
@@ -21,7 +21,7 @@ class UsersController < ApplicationController
 
       current_user.save!
 
-      redirect_to edit_user_path, notice: t("app.messages.updated"), status: :see_other
+      redirect_to edit_account_user_path, notice: t("app.messages.updated"), status: :see_other
     else
       # エラーがあるとき
 

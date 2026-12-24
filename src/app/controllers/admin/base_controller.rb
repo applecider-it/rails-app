@@ -15,7 +15,7 @@ class Admin::BaseController < ActionController::Base
       session,
       request.url,
       admin_url,
-      new_admin_session_path,
+      new_admin_account_session_path,
       :app_admin_user
     )
   end

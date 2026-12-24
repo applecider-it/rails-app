@@ -6,7 +6,7 @@
   <script type="module">
       window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
   </script>
-  <%= form_with(model: current_user, url: user_path, scope: :user, id: "edit-form") do |form| %>
+  <%= form_with(model: current_user, url: account_user_path, scope: :user, id: "edit-form") do |form| %>
     <%= render "form", form: form, user: current_user %>
 
     <div class="my-7">
@@ -22,7 +22,7 @@
     window.App.funcs.checkFormChanges(document.getElementById('delete-form'), {'clearOnly': true});
   </script>
   <div class="mt-20">
-    <%= button_to t("app.messages.destroy"), user_path, method: :delete,
+    <%= button_to t("app.messages.destroy"), account_user_path, method: :delete,
       class: "app-btn-danger",
       form: {
         id: "delete-form",

@@ -20,12 +20,12 @@ link_style = "hover:text-indigo-500 cursor-pointer"
 
       <% if current_admin_user %>
         <%= button_to 'Logout',
-          admin_session_path,
+          admin_account_session_path,
           method: :delete,
           class: link_style,
           onclick: "return confirm('ログアウトしますか？');" %>
       <% else %>
-        <%= link_to 'Login', new_admin_session_path, class: link_style %>
+        <%= link_to 'Login', new_admin_account_session_path, class: link_style %>
       <% end %>
     </div>
   </div>

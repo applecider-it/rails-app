@@ -1,4 +1,4 @@
-class OmniauthSessionsController < ApplicationController
+class Account::OmniauthSessionsController < ApplicationController
   def create
     omniauth_service = UserServices::OmniauthService.new
 
@@ -6,11 +6,11 @@ class OmniauthSessionsController < ApplicationController
       @app_auth.login user
       redirect_to @app_auth.after_login_url
     else
-      redirect_to new_session_path, alert: "Googleログインに失敗しました"
+      redirect_to new_account_session_path, alert: "Googleログインに失敗しました"
     end
   end
 
   def failure
-    redirect_to new_session_path, alert: "Googleログインに失敗しました"
+    redirect_to new_account_session_path, alert: "Googleログインに失敗しました"
   end
 end

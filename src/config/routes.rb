@@ -2,14 +2,19 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "home#index"
 
-  # 認証
-  resource :session
-  resources :passwords, param: :token
-  get "auth/google_oauth2/callback", to: "omniauth_sessions#create"
-  get "auth/failure", to: "omniauth_sessions#failure"
+  namespace :account do
+    # マイページTOP
+    get "/" => "home#index", as: :home
 
-  # ユーザー情報
-  resource :user, only: [ :edit, :update, :destroy ]
+    # 認証
+    resource :session
+    resources :passwords, param: :token
+
+    # ユーザー情報
+    resource :user, only: [ :edit, :update, :destroy ]
+  end
+  get "auth/google_oauth2/callback", to: "account/omniauth_sessions#create"
+  get "auth/failure", to: "account/omniauth_sessions#failure"
 
   # チャット (Pusher)
   get "chat/index"
@@ -22,11 +27,6 @@ Rails.application.routes.draw do
 
   # ブログ
   resources :posts, only: [ :index, :show ]
-
-  # マイページ
-  namespace :mypage do
-    get "/" => "home#index", as: :home
-  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -85,9 +85,11 @@ Rails.application.routes.draw do
     scope as: "admin", module: "admin" do
       get "", to: "home#index"
 
-      # 認証
-      resource :session
-      resources :passwords, param: :token
+      namespace :account do
+        # 認証
+        resource :session, only: [ :new, :create, :destroy ]
+        resources :passwords, only: [ :edit, :update ], param: :token
+      end
 
       # ユーザー管理
       resources :users, except: [ :show ] do

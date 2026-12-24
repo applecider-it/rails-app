@@ -30,14 +30,14 @@ link_style = "block px-3 py-2 text-gray-600 bg-indigo-50 hover:text-indigo-500 c
     <% end %>
 
     <% if current_user %>
-        <%= link_to 'アカウント設定', mypage_home_path, title: current_user.name, class: link_style %>
+        <%= link_to 'アカウント設定', account_home_path, title: current_user.name, class: link_style %>
         <%= button_to 'Logout',
-          session_path,
+          account_session_path,
           method: :delete,
           class: link_style,
           onclick: "return confirm('ログアウトしますか？');" %>
     <% else %>
-        <%= link_to 'Login', new_session_path, class: link_style %>
+        <%= link_to 'Login', new_account_session_path, class: link_style %>
     <% end %>
   </div>
 </div>
