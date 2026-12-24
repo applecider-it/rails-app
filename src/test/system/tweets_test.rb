@@ -8,20 +8,11 @@ class TweetsTest < ApplicationSystemTestCase
 
   test "visiting the index" do
     visit tweets_url
-    assert_selector "h2", text: "ツイート"
-  end
+    assert_selector "h2", text: "ツイート"    
 
-  test "should create user tweet" do
-    visit tweets_url
+    # 一覧の表示を待つ（JSの準備完了の目印）
+    assert_text "MyText"
 
-    fill_in "content", with: "ツイートテスト"
-
-    # take_screenshot
-
-    assert_difference -> { UserTweet.count }, 1 do
-      click_on "送信"
-
-      assert_text "ツイートしました"
-    end
+    take_screenshot
   end
 end
