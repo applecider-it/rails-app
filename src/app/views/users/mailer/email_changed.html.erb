@@ -1,7 +1,0 @@
-<p><%= @email %> 様</p>
-
-<% if @resource.try(:unconfirmed_email?) %>
-  <p>メールアドレスを <%= @resource.unconfirmed_email %> に変更する手続きが開始されましたのでお知らせいたします。</p>
-<% else %>
-  <p>メールアドレスが <%= @resource.email %> に変更されましたのでお知らせいたします。</p>
-<% end %>
