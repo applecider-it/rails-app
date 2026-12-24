@@ -15,7 +15,8 @@ class ApplicationServices::InfoService
   def self.meta_app_info
     {
       urls: nil,
-      pusher: meta_pusher_info
+      pusher: meta_pusher_info,
+      js_debug: ENV["JS_DEBUG"] == "true"
     }
   end
 

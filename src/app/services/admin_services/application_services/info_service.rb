@@ -20,7 +20,8 @@ class AdminServices::ApplicationServices::InfoService
         # ファイルモーダル用API。管理画面とサイトでは別のURLになる
         stored_files: routes.admin_stored_files_path
       },
-      pusher: nil
+      pusher: nil,
+      js_debug: ENV["JS_DEBUG"] == "true"
     }
   end
 end

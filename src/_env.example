@@ -1,7 +1,7 @@
 # "でくくると、--env-file .envでは機能しないので注意
 
-# Vite用
-VITE_DEBUG=true
+# JSデバッグ
+JS_DEBUG=true
 
 # Pusher関連
 
@@ -18,3 +18,10 @@ GOOGLE_AUTH_CLIENT_ID=
 GOOGLE_AUTH_CLIENT_SECRET=
 
 CLOUDINARY_URL=cloudinary://APIキー:APIシークレット@クラウド名
+
+MISSION_CONTROL_USER=jobadmin
+MISSION_CONTROL_PASSWORD=secret-password
+
+# bin/rails secret
+# で生成した値を設定
+SECRET_KEY_BASE=

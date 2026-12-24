@@ -21,6 +21,9 @@ type AppInfo = {
     cluster: string;
     is_pusher: boolean;
   };
+
+  /** JSデバッグ */
+  js_debug: boolean;
 };
 
 /**

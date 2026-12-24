@@ -1,5 +1,5 @@
 # ユーザーツイート管理コントローラー
-class Admin::Users::TweetsController < Admin::BaseController
+class Admins::Users::TweetsController < Admins::BaseController
   before_action :set_user
 
   # 一覧画面

@@ -70,6 +70,10 @@ npm ci
 
 cp _env.example .env
 
+bin/rails secret
+で生成した値を設定
+SECRET_KEY_BASE=
+
 
 bin/rails db:create
 
@@ -158,6 +162,9 @@ railsは起動しないでも動く
 bin/rails db:test:prepare test test:system
 
 
+test:systemは、JSフレームワークを操作すると、動くときと動かないときがあるので、無理そう。
+
+
 JS
 
 npx vitest run app/javascript/tests/
@@ -186,18 +193,6 @@ DB
 (set -a; source .env; set +a; RAILS_ENV=production bin/rails db:seed)
 
 
-本番環境では、seedで管理者ができないのでこれが必要
-
-(set -a; source .env; set +a; RAILS_ENV=production bin/rails console)
-
-AdminUser.create!(
-  name: 'prod',
-  email: 'prod@example.com',
-  superuser: true,
-  password: 'prodprod',
-  password_confirmation: 'prodprod'
-)
-
 ビルド
 
 (set -a; source .env; set +a; RAILS_ENV=production rails assets:precompile)
@@ -206,19 +201,15 @@ AdminUser.create!(
 foreman start -f Procfile.prod
 
 
+本番環境では、seedで管理者ができないので開発者向けページから管理者を作成
+
+
 ジョブ管理画面
 
-ログインユーザー作成
-
-(set -a; source .env; set +a; RAILS_ENV=production bin/rails mission_control:jobs:authentication:configure)
-
-credentialsの中身確認
-
-EDITOR="vi" bin/rails credentials:edit
-
-mission_controlの部分
-
 http://localhost:3000/admin_secret_jobs
+
+環境変数
+MISSION_CONTROL_USER / MISSION_CONTROL_PASSWORD
 
 -----------------------------------
 
