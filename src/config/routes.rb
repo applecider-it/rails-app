@@ -5,6 +5,8 @@ Rails.application.routes.draw do
   # 認証
   resource :session
   resources :passwords, param: :token
+  get "auth/google_oauth2/callback", to: "omniauth_sessions#create"
+  get "auth/failure", to: "omniauth_sessions#failure"
 
   # チャット (Pusher)
   get "chat/index"

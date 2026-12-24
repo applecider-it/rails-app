@@ -286,6 +286,15 @@ http://localhost:3000/rails/mailers/sample_mailer
 /test/mailers/previews/sample_mailer_preview.rb
 
 
+-----------------------------------
+
+Google認証
+
+https://console.cloud.google.com/
+
+コールバック
+
+http://localhost:3000/auth/google_oauth2/callback
 
 -----------------------------------
 
