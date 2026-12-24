@@ -1,15 +1,19 @@
 <div class="app-container-normal">
   <h2 class="app-h2">パスワード再設定</h2>
 
-  <%= form_with url: account_password_path(params[:token]), method: :put do |form| %>
+  <%= form_with model: @user, url: account_password_path(params[:token]), method: :put do |form| %>
+    <%= render "shared/message/error_messages", resource: @user %>
+
     <div>
-      <%= form.label :password, User.human_attribute_name(:password), class: "app-form-label" %>
+      <%= form.label :password, class: "app-form-label" %>
       <%= form.password_field :password, autocomplete: "new-password", class: "app-form-input" %>
+      <%= app_field_error(form, :password) %>
     </div>
 
     <div class="my-3">
-      <%= form.label :password_confirmation, User.human_attribute_name(:password_confirmation), class: "app-form-label" %>
+      <%= form.label :password_confirmation, class: "app-form-label" %>
       <%= form.password_field :password_confirmation, autocomplete: "new-password", class: "app-form-input" %>
+      <%= app_field_error(form, :password_confirmation) %>
     </div>
 
     <div class="my-7">

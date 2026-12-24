@@ -18,6 +18,9 @@ class User < ApplicationRecord
     format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true },
     uniqueness: true
 
+  # パスワードリセットの時だけ入力チェック
+  validates :password, :password_confirmation, presence: true, on: :password_reset
+
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
     return all if keyword.blank?

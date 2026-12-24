@@ -94,7 +94,7 @@ class Admin::AdminUsersController < Admin::BaseController
 
   # パスワード再設定メール送信
   def send_password_reset
-    PasswordsMailer.reset(@admin_user).deliver_later
+    AdminAccountMailer.reset_password(@admin_user).deliver_later!
 
     redirect_to edit_admin_admin_user_path(@admin_user), notice: t("app.messages.sent"), status: :see_other
   end

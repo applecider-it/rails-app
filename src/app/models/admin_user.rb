@@ -15,6 +15,9 @@ class AdminUser < ApplicationRecord
     uniqueness: true
   validate :keep_last_superuser, on: :update
 
+  # パスワードリセットの時だけ入力チェック
+  validates :password, :password_confirmation, presence: true, on: :password_reset
+
   before_discard :before_discard_proccess
 
   # キーワード検索用スコープ

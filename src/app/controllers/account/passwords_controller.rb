@@ -12,7 +12,7 @@ class Account::PasswordsController < ApplicationController
   # パスワード再設定メール送信処理
   def create
     if user = User.find_by(email_address: params[:email_address])
-      PasswordsMailer.reset(user).deliver_later
+      AccountMailer.reset_password(user).deliver_later!
     end
 
     redirect_to new_account_session_path, notice: t("app.messages.sent")
@@ -24,10 +24,12 @@ class Account::PasswordsController < ApplicationController
 
   # パスワード再設定処理
   def update
-    if @user.update(params.permit(:password, :password_confirmation))
+    @user.assign_attributes(params.expect(user: [ :password, :password_confirmation ]))
+
+    if @user.save(context: :password_reset)
       redirect_to new_account_session_path, notice: t("app.messages.updated")
     else
-      redirect_to edit_account_password_path(params[:token]), alert: t("app.messages.password_confirmation_error")
+      render :edit
     end
   end
 

@@ -1,22 +1,26 @@
+# パスワード再設定コントローラー
 class Admin::Account::PasswordsController < Admin::BaseController
   before_action :set_admin_user_by_token, only: %i[ edit update ]
-  rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_admin_account_password_path, alert: "Try again later." }
 
+  # パスワード再設定画面
   def edit
   end
 
+  # パスワード再設定処理
   def update
-    if @admin_user.update(params.permit(:password, :password_confirmation))
-      redirect_to new_admin_account_session_path, notice: "Password has been reset."
+    @admin_user.assign_attributes(params.expect(admin_user: [ :password, :password_confirmation ]))
+
+    if @admin_user.save(context: :password_reset)
+      redirect_to new_admin_account_session_path, notice: t("app.messages.updated")
     else
-      redirect_to edit_admin_account_password_path(params[:token]), alert: "Passwords did not match."
+      render :edit
     end
   end
 
-  private
-    def set_admin_user_by_token
-      @admin_user = AdminUser.find_by_password_reset_token!(params[:token])
-    rescue ActiveSupport::MessageVerifier::InvalidSignature
-      redirect_to new_admin_account_password_path, alert: "Password reset link is invalid or has expired."
-    end
+  # トークンからユーザー設定
+  private def set_admin_user_by_token
+    @admin_user = AdminUser.find_by_password_reset_token!(params[:token])
+  rescue ActiveSupport::MessageVerifier::InvalidSignature
+    redirect_to new_admin_account_password_path, alert: t("app.messages.password_reset_token_error")
+  end
 end
