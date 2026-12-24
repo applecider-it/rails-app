@@ -7,10 +7,17 @@ class Account::PasswordsController < ApplicationController
 
   # パスワード再設定メール送信画面
   def new
+    @alert = nil
   end
 
   # パスワード再設定メール送信処理
   def create
+    if params[:email_address] == ""
+      @alert = t("app.messages.input_error")
+      render :new
+      return
+    end
+
     if user = User.find_by(email_address: params[:email_address])
       AccountMailer.reset_password(user).deliver_later!
     end

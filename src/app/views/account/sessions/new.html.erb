@@ -1,10 +1,12 @@
 <div class="app-container-normal">
   <h2 class="app-h2">ログイン</h2>
 
+  <% if @alert %><div class="my-5 text-red-700"><%= @alert %></div><% end %>
+
   <%= form_with url: account_session_path do |form| %>
     <div>
       <%= form.label :email_address, User.human_attribute_name(:email_address), class: "app-form-label" %>
-      <%= form.text_field :email_address, autofocus: true, autocomplete: "email_address", class: "app-form-input" %>
+      <%= form.text_field :email_address, value: params[:email_address], autofocus: true, autocomplete: "email_address", class: "app-form-input" %>
     </div>
 
     <div class="my-3">

@@ -5,6 +5,7 @@ class Account::SessionsController < ApplicationController
 
   # ログイン画面
   def new
+    @alert = nil
   end
 
   # ログイン処理
@@ -13,7 +14,8 @@ class Account::SessionsController < ApplicationController
       @app_auth.login user
       redirect_to @app_auth.after_login_url
     else
-      redirect_to new_account_session_path, alert: t("app.messages.login_error")
+      @alert = t("app.messages.login_error")
+      render :new
     end
   end
 
