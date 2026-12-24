@@ -24,11 +24,11 @@ class DevelopmentServices::DatabaseService
   def create_admin
     unless AdminUser.exists?(email_address: "admin@example.com")
       AdminUser.create!(
-        name: 'admin',
-        email_address: 'admin@example.com',
+        name: "admin",
+        email_address: "admin@example.com",
         superuser: true,
-        password: 'adminadmin',
-        password_confirmation: 'adminadmin'
+        password: "adminadmin",
+        password_confirmation: "adminadmin"
       )
     end
   end
