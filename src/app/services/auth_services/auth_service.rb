@@ -25,7 +25,7 @@ class AuthServices::AuthService
     @user
   end
 
-  # ログイン確認をして、非ログイン時には、ログインパスを返す
+  # ログイン確認をして、非ログイン時には、リダイレクトURLを保存し、ログインパスを返す
   def check_auth
     unless @user
       @controller_session[@session_key_after_login_url] = @request_url
@@ -43,6 +43,8 @@ class AuthServices::AuthService
   end
 
   # ログイン後のURLを返して、保存されている値を消す
+  # 
+  # 値がない場合は、フォールバックURLを返す
   def after_login_url
     @controller_session.delete(@session_key_after_login_url) || @fallback_url
   end
