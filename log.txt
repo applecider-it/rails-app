@@ -418,3 +418,12 @@ bundle exec bundler-audit check
 git diff Gemfile.lock
 
 
+-----------------------------------
+
+
+bin/rails g migration AddConfirmedAtToUsers confirmed_at:datetime
+
+rails db:migrate
+
+
+

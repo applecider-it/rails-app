@@ -23,6 +23,7 @@ ja:
       sent: "送信しました。"
       unlocked: "解除しました。"
       logged_in: "ログインしました。"
+      confirmed: "確認しました。"
       upload: "アップロード"
       download: "ダウンロード"
       csv_download: "CSVダウンロード"
@@ -31,6 +32,7 @@ ja:
       login_error: "ログインできません。"
       password_confirmation_error: "パスワードが一致しません。"
       password_reset_token_error: "パスワードリセット用リンクが無効であるか、期限が切れています。"
+      email_confirmation_token_error: "メールアドレス確認用リンクが無効であるか、期限が切れています。"
     data:
       prefectures:
         1: "北海道"

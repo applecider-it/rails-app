@@ -21,6 +21,16 @@ class User < ApplicationRecord
   # パスワードリセットの時だけ入力チェック
   validates :password, :password_confirmation, presence: true, on: :password_reset
 
+  # メールアドレス確認トークン用の設定
+  def self.email_confirmation_token_expires_in = 24.hours
+  def email_confirmation_token_expires_in = self.class.email_confirmation_token_expires_in
+  generates_token_for :email_confirmation, expires_in: email_confirmation_token_expires_in do
+    # この値が変わるとトークンは無効になる
+    [ email_address, confirmed_at ]
+  end
+  def email_confirmation_token = generate_token_for(:email_confirmation)
+  def self.find_by_email_confirmation_token!(token) = find_by_token_for!(:email_confirmation, token)
+
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
     return all if keyword.blank?

@@ -19,7 +19,7 @@ class Accounts::PasswordsController < ApplicationController
       return
     end
 
-    if user = User.find_by(email_address: params[:email_address])
+    if user = User.kept.find_by(email_address: params[:email_address])
       AccountMailer.reset_password(user).deliver_later!
     end
 
@@ -43,7 +43,7 @@ class Accounts::PasswordsController < ApplicationController
 
   # トークンからユーザー設定
   private def set_user_by_token
-    @user = User.find_by_password_reset_token!(params[:token])
+    @user = User.kept.find_by_password_reset_token!(params[:token])
   rescue ActiveSupport::MessageVerifier::InvalidSignature
     redirect_to new_account_password_path, alert: t("app.messages.password_reset_token_error")
   end

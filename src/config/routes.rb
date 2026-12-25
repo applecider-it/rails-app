@@ -8,7 +8,12 @@ Rails.application.routes.draw do
 
     # 認証
     resource :session, only: [ :new, :create, :destroy ]
+
+    # パスワード更新
     resources :passwords, only: [ :new, :create, :edit, :update ], param: :token
+
+    # メールアドレス確認
+    resources :confirmations, only: [ :new, :create, :edit, :update ], param: :token
 
     # ユーザー情報
     resource :user, only: [ :new, :create, :edit, :update, :destroy ]
@@ -87,6 +92,8 @@ Rails.application.routes.draw do
     scope :account, module: :accounts, as: :account do
       # 認証
       resource :session, only: [ :new, :create, :destroy ]
+
+      # パスワード更新
       resources :passwords, only: [ :edit, :update ], param: :token
     end
 

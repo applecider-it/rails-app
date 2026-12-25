@@ -1,0 +1,5 @@
+<p>
+  <%= link_to "こちらのメールアドレス確認ページ", edit_account_confirmation_url(@user.email_confirmation_token) %>から、メールアドレス確認できます。
+
+  このリンクの有効期限は<%= distance_of_time_in_words(0, @user.email_confirmation_token_expires_in) %>です。
+</p>
