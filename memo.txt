@@ -294,9 +294,11 @@ Google認証
 
 https://console.cloud.google.com/
 
+APIとサービス > 認証情報
+
 コールバック
 
-http://localhost:3000/auth/google_oauth2/callback
+http://localhost:3000/account/google/callback
 
 -----------------------------------
 

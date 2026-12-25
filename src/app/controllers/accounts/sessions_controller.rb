@@ -16,17 +16,26 @@ class Accounts::SessionsController < ApplicationController
   # ログイン処理
   def create
     if user = User.kept.authenticate_by(params.permit(:email_address, :password))
+      # ログインが通った時
+
       if user.confirmed?
+        # メールアドレス確認済みの時
+
         @app_auth.login user
+
         redirect_to @app_auth.after_login_url, notice: t("app.messages.logged_in")
-        return
       else
+        # メールアドレス確認できていない時
+
         @alert = t("app.errors.confirmation_error")
+        render :new
       end
     else
+      # ログイン失敗時
+
       @alert = t("app.errors.login_error")
+      render :new
     end
-    render :new
   end
 
   # ログアウト処理
