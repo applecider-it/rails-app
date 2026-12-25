@@ -1,5 +1,5 @@
 # ログインコントローラー
-class Admins::Accounts::SessionsController < Admins::BaseController
+class Admins::Accounts::SessionsController < Admins::ApplicationController
   before_action :authenticate_admin_user!, only: %i[ destroy ]
   before_action :unauthenticate_admin_user!, only: %i[ new create ]
 

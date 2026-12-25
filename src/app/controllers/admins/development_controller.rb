@@ -1,5 +1,5 @@
 # 開発者向けページ
-class Admins::DevelopmentController < Admins::BaseController
+class Admins::DevelopmentController < Admins::ApplicationController
   before_action :authenticate_admin_user!
 
   def index

@@ -1,5 +1,5 @@
 # ユーザー管理コントローラー
-class Admins::UsersController < Admins::BaseController
+class Admins::UsersController < Admins::ApplicationController
   before_action :authenticate_admin_user!
   before_action :set_user, only: %i[ edit update destroy restore ]
 

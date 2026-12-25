@@ -1,5 +1,5 @@
 # 管理画面用ベースコントローラー
-class Admins::BaseController < ActionController::Base
+class Admins::ApplicationController < ActionController::Base
   include Pagy::Method
 
   # WebP画像、Webプッシュ、バッジ、インポートマップ、CSSネスティング、およびCSS `:has` に対応した、モダンブラウザのみを許可する。

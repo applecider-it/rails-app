@@ -1,5 +1,5 @@
 # Post管理コントローラー
-class Admins::PostsController < Admins::BaseController
+class Admins::PostsController < Admins::ApplicationController
   before_action :authenticate_admin_user!
   before_action :set_post, only: %i[ edit update destroy ]
 
