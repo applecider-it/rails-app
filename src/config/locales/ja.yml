@@ -104,6 +104,7 @@ ja:
         current_password: "現在のパスワード"
         password: "パスワード"
         password_confirmation: "パスワードの確認"
+        confirmed_at: "メールアドレス確認日時"
       user_tweet:
         content: "投稿内容"
       stored_file:
