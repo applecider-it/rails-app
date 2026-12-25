@@ -8,3 +8,4 @@ one:
   name: テストユーザー
   email_address: test1@example.com
   password_digest: <%= BCrypt::Password.create("password") %>
+  confirmed_at: <%= Time.current %>

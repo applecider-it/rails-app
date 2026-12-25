@@ -113,3 +113,5 @@ gem "pagy"
 gem "cloudinary"
 
 gem "puma_worker_killer"
+
+gem "ruby-vips", "~> 2.3"
