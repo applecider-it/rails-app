@@ -10,13 +10,19 @@
 
 - アプリ化対応はPWA。
 
+- 本番環境のファイル管理は、cloudinary。
+
+- RenderなどのPaaSで動作する構成。
+
+- Push通知は管理が大変なので利用しない。（必要な時は、メールなどで代用）
+
 ## Rails設計概要
 
 MVCSにして、ビジネスロジックは、カテゴリーごとにフォルダを分けたサービスクラスにまとめている。
 
 Javascript,CSS管理は、Vite, Tailwind。
 
-Javascriptを使わないでTypeScriptだけ利用している。
+Viteで管理する部分では、Javascriptを使わないでTypeScriptだけ利用している。
 
 インタラクティブな部分は、Vueをアイランドアーキテクチャで利用している。
 
@@ -25,7 +31,9 @@ Javascriptを使わないでTypeScriptだけ利用している。
 ```
 app/
   controllers/
-    admin/ <- 管理画面
+    accounts/ <- アカウント管理
+    admins/ <- 管理画面
+      accounts/ <- 管理画面のアカウント管理
   javascript/
     entrypoints/ <- vite_railsのエントリーポイント
       フォルダを分けて管理ができなさそうなので、「___」を区切りに使っている。
@@ -74,6 +82,10 @@ vite.config.ts
 モジュール名、クラス名の衝突を避けるため、カテゴリーごとのディレクトリには`_services`、サービスクラスには`_service`をポストフィックスにしている。
 
 Railsのオートロードは、危なっかしいので、事故を減らすため、意図的にポストフィックスをつけています。
+
+## Rubyの名前空間の命名規則
+
+モジュール名、クラス名の衝突を避けるため、accounts, adminsのように複数形にして、利用は最小限にしています。
 
 ## Railswayじゃない部分
 

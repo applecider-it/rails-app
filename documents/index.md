@@ -2,7 +2,7 @@
 # Railsアプリケーション
 
 - [設計](./design.md)
-- [Pusher(soketi)](./websocket.md)
+- [WebSocket](./websocket.md)
 
 ## 実装内容
 
@@ -30,7 +30,7 @@
 
 - ページ単位
   - 基本機能
-    - 認証管理
+    - 認証管理（メール認証、Google認証）
     - お知らせ管理
     - ブログ機能
     - ファイルアップロード機能

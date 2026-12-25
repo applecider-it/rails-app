@@ -1,4 +1,12 @@
-# Pusher(soketi)
+# WebSocket
+
+## 基本方針
+
+WebSocketサーバーは管理が大変なので、Pusherを利用し、必要最小限に留める。
+
+利用は、最小限にするため、チャットでしか利用しない。
+
+開発環境向けに、Pusher互換のSoketiでも動作可能にしている。
 
 ## Pusherのライブラリーの説明
 
