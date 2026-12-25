@@ -12,13 +12,17 @@ class AuthServices::AuthService
     use_confirm: false
   )
     @model = model
+
     @controller_session = session
     @request_url = request_url
     @request_method = request_method
+
     @fallback_url = fallback_url
     @login_path = login_path
+
     @session_key_user_id = "#{session_key_prefix}_id"
     @session_key_after_login_url = "#{session_key_prefix}_after_login_url"
+
     @use_confirm = use_confirm
 
     @user = find_user
@@ -29,23 +33,30 @@ class AuthServices::AuthService
     @user
   end
 
-  # ログイン確認をして、非ログイン時には、リダイレクトURLを保存し、ログインパスを返す
+  # ログイン確認をして、非ログイン時には、ログインパスを返す
   def check_auth
     unless @user
+      # 非ログイン時
+
+      # GETメソッドの場合だけ、リダイレクトURLを保存
       if @request_method == "GET"
         @controller_session[@session_key_after_login_url] = @request_url
       end
 
       return @login_path
     end
+
     nil
   end
 
   # ログイン確認をして、ログイン時には、リダイレクトパスを返す
   def check_unauth
     if @user
+      # ログイン時
+
       return @fallback_url
     end
+
     nil
   end
 
@@ -69,6 +80,8 @@ class AuthServices::AuthService
   # セッションに保存されているIDからユーザー検索
   private def find_user
     user = @model.kept
+
+    # 確認スコープが必要な時は付ける
     user = user.confirmed if @use_confirm
 
     if @controller_session[@session_key_user_id]
