@@ -2,12 +2,13 @@
 class AuthServices::AuthService
   # コンストラクタ
   def initialize(
-    model,
-    session,
-    request_url,
-    fallback_url,
-    login_path,
-    session_key_prefix
+    model:,
+    session:,
+    request_url:,
+    fallback_url:,
+    login_path:,
+    session_key_prefix:,
+    use_confirm: false
   )
     @model = model
     @controller_session = session
@@ -16,6 +17,7 @@ class AuthServices::AuthService
     @login_path = login_path
     @session_key_user_id = "#{session_key_prefix}_id"
     @session_key_after_login_url = "#{session_key_prefix}_after_login_url"
+    @use_confirm = use_confirm
 
     @user = find_user
   end
@@ -61,6 +63,13 @@ class AuthServices::AuthService
 
   # セッションに保存されているIDからユーザー検索
   private def find_user
-    @model.kept.find_by(id: @controller_session[@session_key_user_id]) if @controller_session[@session_key_user_id]
+    user = @model.kept
+    user = user.confirmed if @use_confirm
+
+    if @controller_session[@session_key_user_id]
+      return user.find_by(id: @controller_session[@session_key_user_id])
+    end
+
+    nil
   end
 end

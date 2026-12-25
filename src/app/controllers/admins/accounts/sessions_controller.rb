@@ -13,7 +13,7 @@ class Admins::Accounts::SessionsController < Admins::BaseController
 
   # ログイン処理
   def create
-    if admin_user = AdminUser.authenticate_by(params.permit(:email_address, :password))
+    if admin_user = AdminUser.kept.authenticate_by(params.permit(:email_address, :password))
       @app_admin_auth.login admin_user
       redirect_to @app_admin_auth.after_login_url, notice: t("app.messages.logged_in")
     else

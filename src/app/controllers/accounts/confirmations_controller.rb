@@ -32,7 +32,8 @@ class Accounts::ConfirmationsController < ApplicationController
 
   # メールアドレス確認処理
   def update
-    @user.update!(confirmed_at: Time.current)
+    @user.confirm
+    @user.save!
     redirect_to new_account_session_path, notice: t("app.messages.confirmed")
   end
 

@@ -13,12 +13,12 @@ class Admins::BaseController < ActionController::Base
   # 共通の初期化処理
   def app_initialize
     @app_admin_auth = AuthServices::AuthService.new(
-      AdminUser,
-      session,
-      request.url,
-      admin_url,
-      new_admin_account_session_path,
-      :app_admin_user
+      model: AdminUser,
+      session: session,
+      request_url: request.url,
+      fallback_url: admin_url,
+      login_path: new_admin_account_session_path,
+      session_key_prefix: :app_admin_user
     )
   end
 

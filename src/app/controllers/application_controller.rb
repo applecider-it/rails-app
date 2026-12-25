@@ -11,12 +11,13 @@ class ApplicationController < ActionController::Base
   # 共通の初期化処理
   def app_initialize
     @app_auth = AuthServices::AuthService.new(
-      User,
-      session,
-      request.url,
-      root_url,
-      new_account_session_path,
-      :app_user
+      model: User,
+      session: session,
+      request_url: request.url,
+      fallback_url: root_url,
+      login_path: new_account_session_path,
+      session_key_prefix: :app_user,
+      use_confirm: true
     )
   end
 

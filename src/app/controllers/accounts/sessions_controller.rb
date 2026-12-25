@@ -13,7 +13,7 @@ class Accounts::SessionsController < ApplicationController
 
   # ログイン処理
   def create
-    if user = User.authenticate_by(params.permit(:email_address, :password))
+    if user = User.kept.confirmed.authenticate_by(params.permit(:email_address, :password))
       @app_auth.login user
       redirect_to @app_auth.after_login_url, notice: t("app.messages.logged_in")
     else

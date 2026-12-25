@@ -17,6 +17,8 @@ class UserServices::OmniauthService
     user.password = SecureRandom.base58(32) if user.password_digest.blank?
     user.name = auth.info.name if user.name.blank? && auth.info.name.present?
 
+    user.confirm
+
     user.save!
 
     user

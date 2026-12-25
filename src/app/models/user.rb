@@ -40,6 +40,18 @@ class User < ApplicationRecord
     where("users.email_address LIKE :q OR users.name LIKE :q", q: pattern)
   }
 
+  # 確認済み用スコープ
+  scope :confirmed, -> {
+    where.not(confirmed_at: nil)
+  }
+
+  # メールアドレス確認済みにする
+  # 
+  # すでに確認済みの場合は何もしない
+  def confirm
+    self.confirmed_at = Time.current unless self.confirmed_at
+  end
+
   # 関連テーブル全てを高速に削除
   private def quick_destory_all_relations
     # ツイートは論理削除
