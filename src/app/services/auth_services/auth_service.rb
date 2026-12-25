@@ -35,7 +35,7 @@ class AuthServices::AuthService
       if @request_method == "GET"
         @controller_session[@session_key_after_login_url] = @request_url
       end
-      
+
       return @login_path
     end
     nil

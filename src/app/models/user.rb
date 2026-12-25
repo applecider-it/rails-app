@@ -49,7 +49,7 @@ class User < ApplicationRecord
   def confirmed? = confirmed_at.present?
 
   # メールアドレス確認済みにする
-  # 
+  #
   # すでに確認済みの場合は何もしない
   def confirm
     self.confirmed_at = Time.current unless self.confirmed_at
