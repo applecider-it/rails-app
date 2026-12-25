@@ -19,5 +19,5 @@ end
 # failureへの振り分けは、アプリ側のOmniAuthがしている
 OmniAuth.config.on_failure = proc do |env|
   message = Rack::Utils.escape(env["omniauth.error.type"].to_s)
-  [302, { "location" => "/account/google/failure?message=#{message}" }, []]
+  [ 302, { "location" => "/account/google/failure?message=#{message}" }, [] ]
 end
