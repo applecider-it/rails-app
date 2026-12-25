@@ -17,9 +17,11 @@ Rails.application.routes.draw do
 
     # ユーザー情報
     resource :user, only: [ :new, :create, :edit, :update, :destroy ]
+
+    # Google認証（パスはOmniAuthの設定と合わせる）
+    get "google/callback", to: "omniauth_sessions#google_oauth2"
+    get "google/failure", to: "omniauth_sessions#failure"
   end
-  get "account/google/callback", to: "accounts/omniauth_sessions#google_oauth2"
-  get "account/google/failure", to: "accounts/omniauth_sessions#failure"
 
   # チャット (Pusher)
   get "chat/index"
