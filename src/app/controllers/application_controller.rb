@@ -14,6 +14,7 @@ class ApplicationController < ActionController::Base
       model: User,
       session: session,
       request_url: request.url,
+      request_method: request.request_method,
       fallback_url: root_url,
       login_path: new_account_session_path,
       session_key_prefix: :app_user,

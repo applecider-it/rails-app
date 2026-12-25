@@ -5,6 +5,7 @@ class AuthServices::AuthService
     model:,
     session:,
     request_url:,
+    request_method:,
     fallback_url:,
     login_path:,
     session_key_prefix:,
@@ -13,6 +14,7 @@ class AuthServices::AuthService
     @model = model
     @controller_session = session
     @request_url = request_url
+    @request_method = request_method
     @fallback_url = fallback_url
     @login_path = login_path
     @session_key_user_id = "#{session_key_prefix}_id"
@@ -30,7 +32,10 @@ class AuthServices::AuthService
   # ログイン確認をして、非ログイン時には、リダイレクトURLを保存し、ログインパスを返す
   def check_auth
     unless @user
-      @controller_session[@session_key_after_login_url] = @request_url
+      if @request_method == "GET"
+        @controller_session[@session_key_after_login_url] = @request_url
+      end
+      
       return @login_path
     end
     nil

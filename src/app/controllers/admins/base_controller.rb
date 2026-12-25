@@ -16,6 +16,7 @@ class Admins::BaseController < ActionController::Base
       model: AdminUser,
       session: session,
       request_url: request.url,
+      request_method: request.request_method,
       fallback_url: admin_url,
       login_path: new_admin_account_session_path,
       session_key_prefix: :app_admin_user

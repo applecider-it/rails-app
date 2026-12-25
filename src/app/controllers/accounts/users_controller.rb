@@ -22,7 +22,9 @@ class Accounts::UsersController < ApplicationController
 
       @user.save!
 
-      redirect_to new_account_session_path, notice: t("app.messages.created")
+      AccountMailer.email_confirmation(@user).deliver_later!
+
+      redirect_to new_account_session_path, notice: t("app.messages.created_and_confirmation")
     else
       # エラーがあるとき
 

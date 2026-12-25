@@ -13,13 +13,18 @@ class Accounts::SessionsController < ApplicationController
 
   # ログイン処理
   def create
-    if user = User.kept.confirmed.authenticate_by(params.permit(:email_address, :password))
-      @app_auth.login user
-      redirect_to @app_auth.after_login_url, notice: t("app.messages.logged_in")
+    if user = User.kept.authenticate_by(params.permit(:email_address, :password))
+      if user.confirmed?
+        @app_auth.login user
+        redirect_to @app_auth.after_login_url, notice: t("app.messages.logged_in")
+        return
+      else
+        @alert = t("app.messages.confirmation_error")
+      end
     else
       @alert = t("app.messages.login_error")
-      render :new
     end
+    render :new
   end
 
   # ログアウト処理

@@ -33,6 +33,8 @@ ja:
       password_confirmation_error: "パスワードが一致しません。"
       password_reset_token_error: "パスワードリセット用リンクが無効であるか、期限が切れています。"
       email_confirmation_token_error: "メールアドレス確認用リンクが無効であるか、期限が切れています。"
+      created_and_confirmation: "作成しました。送信されたメールのリンクをクリックして、アカウントを有効にしてください。"
+      confirmation_error: "アカウントが有効になっていません。確認用メールアドレスの再送は、下記の「メールアドレス確認」から行えます。"
     data:
       prefectures:
         1: "北海道"
