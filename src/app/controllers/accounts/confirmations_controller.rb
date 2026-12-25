@@ -14,7 +14,7 @@ class Accounts::ConfirmationsController < ApplicationController
   # メールアドレス確認メール送信処理
   def create
     if params[:email_address] == ""
-      @alert = t("app.messages.input_error")
+      @alert = t("app.errors.input_error")
       render :new
       return
     end
@@ -41,6 +41,6 @@ class Accounts::ConfirmationsController < ApplicationController
   private def set_user_by_token
     @user = User.kept.find_by_email_confirmation_token!(params[:token])
   rescue ActiveSupport::MessageVerifier::InvalidSignature
-    redirect_to new_account_confirmation_path, alert: t("app.messages.email_confirmation_token_error")
+    redirect_to new_account_confirmation_path, alert: t("app.errors.email_confirmation_token_error")
   end
 end

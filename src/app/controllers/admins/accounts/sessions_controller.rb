@@ -17,7 +17,7 @@ class Admins::Accounts::SessionsController < Admins::ApplicationController
       @app_admin_auth.login admin_user
       redirect_to @app_admin_auth.after_login_url, notice: t("app.messages.logged_in")
     else
-      @alert = t("app.messages.login_error")
+      @alert = t("app.errors.login_error")
       render :new
     end
   end

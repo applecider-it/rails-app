@@ -8,12 +8,12 @@ class Accounts::OmniauthSessionsController < ApplicationController
       @app_auth.login user
       redirect_to @app_auth.after_login_url, notice: t("app.messages.logged_in")
     else
-      redirect_to new_account_session_path, alert: t("app.messages.login_error")
+      redirect_to new_account_session_path, alert: t("app.errors.login_error")
     end
   end
 
   # 外部サービスからのエラー
   def failure
-    redirect_to root_path, alert: t("app.messages.login_error")
+    redirect_to root_path, alert: t("app.errors.login_error")
   end
 end

@@ -28,7 +28,7 @@ class AdminServices::AdminUserServices::EditService
 
   # 削除バリデーション
   def destroy_validation(current_admin_user, admin_user)
-    return I18n.t("app.messages.cannot_delete_current_admin_user") if admin_user == current_admin_user
+    return I18n.t("app.errors.cannot_delete_current_admin_user") if admin_user == current_admin_user
 
     nil
   end

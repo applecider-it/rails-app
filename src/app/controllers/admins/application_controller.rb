@@ -7,11 +7,11 @@ class Admins::ApplicationController < ActionController::Base
 
   layout "admins/layouts/application"
 
-  before_action :app_initialize
+  before_action :app_admin_initialize
   helper_method :current_admin_user
 
   # 共通の初期化処理
-  def app_initialize
+  def app_admin_initialize
     @app_admin_auth = AuthServices::AuthService.new(
       model: AdminUser,
       session: session,

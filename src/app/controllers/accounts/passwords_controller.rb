@@ -14,7 +14,7 @@ class Accounts::PasswordsController < ApplicationController
   # パスワード再設定メール送信処理
   def create
     if params[:email_address] == ""
-      @alert = t("app.messages.input_error")
+      @alert = t("app.errors.input_error")
       render :new
       return
     end
@@ -45,6 +45,6 @@ class Accounts::PasswordsController < ApplicationController
   private def set_user_by_token
     @user = User.kept.find_by_password_reset_token!(params[:token])
   rescue ActiveSupport::MessageVerifier::InvalidSignature
-    redirect_to new_account_password_path, alert: t("app.messages.password_reset_token_error")
+    redirect_to new_account_password_path, alert: t("app.errors.password_reset_token_error")
   end
 end

@@ -27,14 +27,14 @@ ja:
       upload: "アップロード"
       download: "ダウンロード"
       csv_download: "CSVダウンロード"
-      cannot_delete_current_admin_user: ログイン中の管理者は削除できません
-      input_error: "入力してください。"
-      login_error: "ログインできません。"
-      password_confirmation_error: "パスワードが一致しません。"
-      password_reset_token_error: "パスワードリセット用リンクが無効であるか、期限が切れています。"
-      email_confirmation_token_error: "メールアドレス確認用リンクが無効であるか、期限が切れています。"
       created_and_confirmation: "作成しました。送信されたメールのリンクをクリックして、アカウントを有効にしてください。"
+    errors:
       confirmation_error: "アカウントが有効になっていません。確認用メールアドレスの再送は、下記の「メールアドレス確認」から行えます。"
+      email_confirmation_token_error: "メールアドレス確認用リンクが無効であるか、期限が切れています。"
+      password_reset_token_error: "パスワードリセット用リンクが無効であるか、期限が切れています。"
+      cannot_delete_current_admin_user: ログイン中の管理者は削除できません
+      login_error: "ログインできません。"
+      input_error: "入力してください。"
     data:
       prefectures:
         1: "北海道"

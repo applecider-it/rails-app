@@ -19,10 +19,10 @@ class Accounts::SessionsController < ApplicationController
         redirect_to @app_auth.after_login_url, notice: t("app.messages.logged_in")
         return
       else
-        @alert = t("app.messages.confirmation_error")
+        @alert = t("app.errors.confirmation_error")
       end
     else
-      @alert = t("app.messages.login_error")
+      @alert = t("app.errors.login_error")
     end
     render :new
   end

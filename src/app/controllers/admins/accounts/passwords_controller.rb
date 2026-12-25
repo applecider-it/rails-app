@@ -22,6 +22,6 @@ class Admins::Accounts::PasswordsController < Admins::ApplicationController
   private def set_admin_user_by_token
     @admin_user = AdminUser.kept.find_by_password_reset_token!(params[:token])
   rescue ActiveSupport::MessageVerifier::InvalidSignature
-    redirect_to new_admin_account_password_path, alert: t("app.messages.password_reset_token_error")
+    redirect_to new_admin_account_password_path, alert: t("app.errors.password_reset_token_error")
   end
 end
