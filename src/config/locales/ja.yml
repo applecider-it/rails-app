@@ -36,6 +36,7 @@ ja:
       cannot_delete_current_admin_user: ログイン中の管理者は削除できません
       login_error: "ログインできません。"
       input_error: "入力してください。"
+      rate_limit_error: "試行回数が上限に達しました。時間を置いてから、再度試してください。"
     data:
       prefectures:
         1: "北海道"

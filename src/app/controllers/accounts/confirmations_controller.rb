@@ -4,7 +4,9 @@ class Accounts::ConfirmationsController < ApplicationController
   before_action :set_user_by_token, only: %i[ edit update ]
 
   # 回数制限
-  rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_account_password_path, alert: "Try again later." }
+  rate_limit to: 10, within: 3.minutes, only: :create, with: -> {
+    redirect_to new_account_confirmation_path, alert: t("app.errors.rate_limit_error")
+  }
 
   # メールアドレス確認メール送信画面
   def new
