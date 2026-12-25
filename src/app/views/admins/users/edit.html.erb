@@ -1,7 +1,7 @@
 <% breadcrumb :edit_admin_user, @user %>
 
 <div class="app-admin-container-normal">
-  <h2 class="app-admin-h2"><%= t("app.messages.update_any", name: User.model_name.human) %></h2>
+  <h2 class="app-admin-h2"><%= t("app.texts.update_any", name: User.model_name.human) %></h2>
 
   <div class="mb-6 flex flex-wrap gap-3">
     <%= link_to "ツイート一覧", admin_users_tweets_path(user_id: @user.id), class: "app-btn-white" %>
@@ -14,7 +14,7 @@
     <%= render "form", form: form, user: @user %>
 
     <div class="my-7">
-      <%= form.submit t("app.messages.commit"), class: "app-btn-primary w-40" %>
+      <%= form.submit t("app.texts.commit"), class: "app-btn-primary w-40" %>
     </div>
 
     <div class="my-4">
@@ -27,14 +27,14 @@
   </script>
   <div class="mt-20">
     <% if @user.discarded? %>
-      <%= button_to t("app.messages.restore"), restore_admin_user_path(@user), method: :patch,
+      <%= button_to t("app.texts.restore"), restore_admin_user_path(@user), method: :patch,
         class: "app-btn-secondary",
         form: {
           id: "restore-delete-form",
           onsubmit: "return confirm('#{t("app.messages.confirm_restore")}');"
         } %>
     <% else %>
-      <%= button_to t("app.messages.destroy"), admin_user_path(@user), method: :delete,
+      <%= button_to t("app.texts.destroy"), admin_user_path(@user), method: :delete,
         class: "app-btn-danger",
         form: {
           id: "restore-delete-form",

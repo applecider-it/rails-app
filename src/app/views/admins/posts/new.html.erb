@@ -1,7 +1,7 @@
 <% breadcrumb :new_admin_post %>
 
 <div class="app-admin-container-normal">
-  <h2 class="app-admin-h2"><%= t("app.messages.new_any", name: Post.model_name.human) %></h2>
+  <h2 class="app-admin-h2"><%= t("app.texts.new_any", name: Post.model_name.human) %></h2>
 
   <script type="module">
       window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
@@ -10,7 +10,7 @@
     <%= render "form", form: form, post: @post %>
 
     <div class="my-7">
-      <%= form.submit t("app.messages.commit"), class: "app-btn-primary w-40" %>
+      <%= form.submit t("app.texts.commit"), class: "app-btn-primary w-40" %>
     </div>
   <% end %>
 </div>

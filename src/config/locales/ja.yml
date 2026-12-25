@@ -4,7 +4,7 @@ ja:
     name: "RailsApp"
     admin:
       name: "RailsAppAdmin"
-    messages:
+    texts:
       index_any: "%{name}一覧"
       search: "検索"
       new: "新規作成"
@@ -13,8 +13,12 @@ ja:
       update_any: "%{name}更新"
       commit: "確定"
       destroy: "削除"
-      confirm_destroy: "本当に削除しますか？"
       restore: "復元"
+      upload: "アップロード"
+      download: "ダウンロード"
+      csv_download: "CSVダウンロード"
+    messages:
+      confirm_destroy: "本当に削除しますか？"
       confirm_restore: "本当に復元しますか？"
       created: "作成しました。"
       updated: "更新しました。"
@@ -24,9 +28,6 @@ ja:
       unlocked: "解除しました。"
       logged_in: "ログインしました。"
       confirmed: "確認しました。"
-      upload: "アップロード"
-      download: "ダウンロード"
-      csv_download: "CSVダウンロード"
       created_and_confirmation: "作成しました。送信されたメールのリンクをクリックして、アカウントを有効にしてください。"
     errors:
       confirmation_error: "アカウントが有効になっていません。確認用メールアドレスの再送は、下記の「メールアドレス確認」から行えます。"

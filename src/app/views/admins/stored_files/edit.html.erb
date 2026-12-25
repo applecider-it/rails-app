@@ -13,12 +13,12 @@
     <%= render "form_update", form: form, stored_file: @stored_file %>
 
     <div class="my-2">
-      <%= form.submit t("app.messages.update"), class: "app-btn-primary" %>
+      <%= form.submit t("app.texts.update"), class: "app-btn-primary" %>
     </div>
   <% end %>
 
   <div class="mt-20">
-    <%= button_to t("app.messages.destroy"), admin_stored_file_path(@stored_file), method: :delete,
+    <%= button_to t("app.texts.destroy"), admin_stored_file_path(@stored_file), method: :delete,
       onclick: "return confirm('#{t("app.messages.confirm_destroy")}');", class: "app-btn-danger" %>
   </div>
 </div>

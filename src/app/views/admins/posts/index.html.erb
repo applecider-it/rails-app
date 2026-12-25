@@ -1,10 +1,10 @@
 <% breadcrumb :admin_posts %>
 
 <div class="app-admin-container-normal">
-  <h2 class="app-admin-h2"><%= t("app.messages.index_any", name: Post.model_name.human) %></h2>
+  <h2 class="app-admin-h2"><%= t("app.texts.index_any", name: Post.model_name.human) %></h2>
 
   <div class="my-10">
-    <%= link_to t("app.messages.new"), new_admin_post_path, class: "app-btn-primary" %>
+    <%= link_to t("app.texts.new"), new_admin_post_path, class: "app-btn-primary" %>
   </div>
 
   <div class="my-3">
@@ -14,7 +14,7 @@
   <%= render "list" %>
 
   <div class="mt-5">
-    <%= link_to t("app.messages.csv_download"),
+    <%= link_to t("app.texts.csv_download"),
       admin_posts_path(request.query_parameters.except("page").merge(format: :csv)),
       class: "app-link-normal" %>
   </div>
