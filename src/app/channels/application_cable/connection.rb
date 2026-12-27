@@ -5,20 +5,21 @@ module ApplicationCable
 
     # 接続時
     def connect
-      self.current_user = find_verified_user
+      user = find_verified_user
+
+      # ユーザーが取得できない場合は終了
+      reject_unauthorized_connection unless user
+
+      self.current_user = user
     end
 
     # ログイン中のユーザー取得
     private def find_verified_user
       session = cookies.encrypted[Rails.application.config.session_options[:key]]
 
-      user_id = session["app_user_id"] if session
+      return nil unless session
 
-      user = User.kept.confirmed.find_by(id: user_id)
-
-      return user if user
-
-      reject_unauthorized_connection
+      User.kept.confirmed.find_by(id: session["app_user_id"])
     end
   end
 end
