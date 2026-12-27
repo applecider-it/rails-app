@@ -1,7 +1,7 @@
 # 外部認証管理
 class Accounts::OmniauthSessionsController < ApplicationController
-  # googleからのコールバック
-  def google_oauth2
+  # 外部認証からのコールバック
+  def from_omniauth
     omniauth_service = UserServices::OmniauthService.new
 
     user = omniauth_service.from_omniauth(request.env["omniauth.auth"])

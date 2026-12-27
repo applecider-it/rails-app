@@ -19,7 +19,7 @@ Rails.application.routes.draw do
     resource :user, only: [ :new, :create, :edit, :update, :destroy ]
 
     # Google認証（パスはOmniAuthの設定と合わせる）
-    get "google/callback", to: "omniauth_sessions#google_oauth2"
+    get "google/callback", to: "omniauth_sessions#from_omniauth"
     get "google/failure", to: "omniauth_sessions#failure"
   end
 
