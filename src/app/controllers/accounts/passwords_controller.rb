@@ -10,18 +10,17 @@ class Accounts::PasswordsController < ApplicationController
 
   # パスワード再設定メール送信画面
   def new
-    @alert = nil
   end
 
   # パスワード再設定メール送信処理
   def create
     if params[:email_address] == ""
-      @alert = t("app.errors.input_error")
+      flash.now[:alert] = t("app.errors.input_error")
       render :new
       return
     end
 
-    if user = User.kept.find_by(email_address: params[:email_address])
+    if user = User.kept.confirmed.find_by(email_address: params[:email_address])
       AccountMailer.reset_password(user).deliver_later!
     end
 
@@ -45,7 +44,7 @@ class Accounts::PasswordsController < ApplicationController
 
   # トークンからユーザー設定
   private def set_user_by_token
-    @user = User.kept.find_by_password_reset_token!(params[:token])
+    @user = User.kept.confirmed.find_by_password_reset_token!(params[:token])
   rescue ActiveSupport::MessageVerifier::InvalidSignature
     redirect_to new_account_password_path, alert: t("app.errors.password_reset_token_error")
   end

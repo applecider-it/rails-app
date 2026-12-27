@@ -10,7 +10,6 @@ class Admins::Accounts::SessionsController < Admins::ApplicationController
 
   # ログイン画面
   def new
-    @alert = nil
   end
 
   # ログイン処理
@@ -24,7 +23,7 @@ class Admins::Accounts::SessionsController < Admins::ApplicationController
     else
       # ログイン失敗時
 
-      @alert = t("app.errors.login_error")
+      flash.now[:alert] = t("app.errors.login_error")
       render :new
     end
   end

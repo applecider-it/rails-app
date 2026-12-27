@@ -10,18 +10,17 @@ class Accounts::ConfirmationsController < ApplicationController
 
   # メールアドレス確認メール送信画面
   def new
-    @alert = nil
   end
 
   # メールアドレス確認メール送信処理
   def create
     if params[:email_address] == ""
-      @alert = t("app.errors.input_error")
+      flash.now[:alert] = t("app.errors.input_error")
       render :new
       return
     end
 
-    if user = User.kept.find_by(email_address: params[:email_address])
+    if user = User.kept.unconfirmed.find_by(email_address: params[:email_address])
       AccountMailer.email_confirmation(user).deliver_later!
     end
 
@@ -41,7 +40,7 @@ class Accounts::ConfirmationsController < ApplicationController
 
   # トークンからユーザー設定
   private def set_user_by_token
-    @user = User.kept.find_by_email_confirmation_token!(params[:token])
+    @user = User.kept.unconfirmed.find_by_email_confirmation_token!(params[:token])
   rescue ActiveSupport::MessageVerifier::InvalidSignature
     redirect_to new_account_confirmation_path, alert: t("app.errors.email_confirmation_token_error")
   end

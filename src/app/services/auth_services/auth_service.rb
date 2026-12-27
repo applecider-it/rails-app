@@ -1,5 +1,7 @@
 # 認証管理
 class AuthServices::AuthService
+  attr_reader :login_path
+
   # コンストラクタ
   def initialize(
     model:,
@@ -26,6 +28,9 @@ class AuthServices::AuthService
     @use_confirm = use_confirm
 
     @user = find_user
+
+    # ユーザーが無効になった時に、ログイン状態の場合はログアウトする
+    logout unless @user
   end
 
   # ログイン中のユーザー

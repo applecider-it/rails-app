@@ -37,6 +37,7 @@ ja:
       login_error: "ログインできません。"
       input_error: "入力してください。"
       rate_limit_error: "試行回数が上限に達しました。時間を置いてから、再度試してください。"
+      invalid_user: "無効なユーザーです。"
     data:
       prefectures:
         1: "北海道"

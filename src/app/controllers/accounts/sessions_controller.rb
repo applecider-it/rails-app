@@ -10,7 +10,6 @@ class Accounts::SessionsController < ApplicationController
 
   # ログイン画面
   def new
-    @alert = nil
   end
 
   # ログイン処理
@@ -27,13 +26,13 @@ class Accounts::SessionsController < ApplicationController
       else
         # メールアドレス確認できていない時
 
-        @alert = t("app.errors.confirmation_error")
+        flash.now[:alert] = t("app.errors.confirmation_error")
         render :new
       end
     else
       # ログイン失敗時
 
-      @alert = t("app.errors.login_error")
+      flash.now[:alert] = t("app.errors.login_error")
       render :new
     end
   end

@@ -51,6 +51,11 @@ class User < ApplicationRecord
     where.not(confirmed_at: nil)
   }
 
+  # 未確認用スコープ
+  scope :unconfirmed, -> {
+    where(confirmed_at: nil)
+  }
+
   # メールアドレス確認済みか判断
   def confirmed? = confirmed_at.present?
 
