@@ -13,21 +13,27 @@ class AuthServices::AuthService
     session_key_prefix:,
     use_confirm: false
   )
+    # 利用するモデル User or AdminUser
     @model = model
 
+    # コントローラーセッション
     @controller_session = session
+
+    # リクエスト情報
     @request_url = request_url
     @request_method = request_method
 
+    # URL情報
     @fallback_url = fallback_url
     @login_path = login_path
 
+    # セッションキー生成
     @session_key_user_id = "#{session_key_prefix}_id"
     @session_key_after_login_url = "#{session_key_prefix}_after_login_url"
 
     @use_confirm = use_confirm
 
-    @user = find_user
+    @user = find_user_from_session
 
     # ユーザーが無効になった時に、ログイン状態の場合はログアウトする
     logout unless @user
@@ -65,11 +71,16 @@ class AuthServices::AuthService
     nil
   end
 
-  # ログイン後のURLを返して、保存されている値を消す
-  #
-  # 値がない場合は、フォールバックURLを返す
+  # ログイン後のURLを返す
   def after_login_url
-    @controller_session.delete(@session_key_after_login_url) || @fallback_url
+    url = @fallback_url
+
+    if @controller_session[@session_key_after_login_url]
+      url = @controller_session[@session_key_after_login_url]
+      @controller_session.delete(@session_key_after_login_url)
+    end
+
+    url
   end
 
   # ログイン
@@ -83,16 +94,15 @@ class AuthServices::AuthService
   end
 
   # セッションに保存されているIDからユーザー検索
-  private def find_user
-    user = @model.kept
+  private def find_user_from_session
+    return nil unless @controller_session[@session_key_user_id]
 
+    user_id = @controller_session[@session_key_user_id]
+
+    user = @model.kept
     # 確認スコープが必要な時は付ける
     user = user.confirmed if @use_confirm
 
-    if @controller_session[@session_key_user_id]
-      return user.find_by(id: @controller_session[@session_key_user_id])
-    end
-
-    nil
+    user.find_by(id: user_id)
   end
 end
