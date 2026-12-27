@@ -95,9 +95,10 @@
     </div>
 
     <div>
-      <h3 class="app-h3">データ生成</h3>
-      <div>
-        <div><%= link_to '管理者情報生成（本番に残さないように注意）', development_create_admin_path, class: "app-btn-danger" %></div>
+      <h3 class="app-h3">DBデータ強制変更（本番に残さないように注意）</h3>
+      <div class="space-y-2">
+        <div><%= button_to '管理者情報生成（本番に残さないように注意）', development_create_admin_path, class: "app-btn-danger" %></div>
+        <div><%= button_to 'すべてのユーザーを確認済みにする（本番に残さないように注意）', development_confirm_all_users_path, class: "app-btn-danger" %></div>
       </div>
     </div>
   </div>

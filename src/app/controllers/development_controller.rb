@@ -209,4 +209,10 @@ class DevelopmentController < ApplicationController
     DevelopmentServices::DatabaseService.new.create_admin
     render :complate
   end
+
+  # すべてのユーザーを確認済みにする
+  def confirm_all_users
+    DevelopmentServices::DatabaseService.new.confirm_all_users
+    render :complate
+  end
 end

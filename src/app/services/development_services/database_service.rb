@@ -33,6 +33,17 @@ class DevelopmentServices::DatabaseService
     end
   end
 
+  # すべてのユーザーを確認済みにする
+  #
+  # 無料版のrenderで必要なためある処理
+  # 本番に残さないように注意
+  def confirm_all_users
+    User.all.each do |user|
+      user.confirm
+      user.save!
+    end
+  end
+
   private
 
   def records

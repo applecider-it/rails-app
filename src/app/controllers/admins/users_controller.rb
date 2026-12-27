@@ -1,7 +1,7 @@
 # ユーザー管理コントローラー
 class Admins::UsersController < Admins::ApplicationController
   before_action :authenticate_admin_user!
-  before_action :set_user, only: %i[ edit update destroy restore confirm ]
+  before_action :set_user, only: %i[ edit update destroy restore ]
 
   # 一覧画面
   def index
@@ -74,14 +74,6 @@ class Admins::UsersController < Admins::ApplicationController
     @user.undiscard!
 
     redirect_to edit_admin_user_path(@user), notice: t("app.messages.restored"), status: :see_other
-  end
-
-  # 確認済みにする処理
-  def confirm
-    @user.confirm
-    @user.save!
-
-    redirect_to edit_admin_user_path(@user), notice: t("app.messages.updated"), status: :see_other
   end
 
   # カレントデータの取得
