@@ -11,6 +11,13 @@ class DevelopmentServices::ActioncableService
   # チャンネルID
   def get_channel_id(room) = "chat_channel.#{room}"
 
+  # 入室できるか判断
+  def allowed_room?(current_user, room)
+    Rails.logger.info "入室できるか判断 room: #{room}, current_user: #{current_user.inspect}"
+    # false
+    true
+  end
+
   # チャットユーザー
   def chat_user(user) = {
     id: user.id,

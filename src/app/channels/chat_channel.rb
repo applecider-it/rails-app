@@ -6,6 +6,8 @@ class ChatChannel < ApplicationCable::Channel
 
     @room = params[:room]
 
+    return reject unless actioncable_service.allowed_room?(current_user, @room)
+
     # この部屋のブロードキャストを受信できるようにする
     stream_from actioncable_service.get_channel_id(@room)
 
