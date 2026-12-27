@@ -9,7 +9,11 @@ module ApplicationCable
     private
 
     def find_verified_user
-      env["warden"]&.user(:user) || reject_unauthorized_connection
+      session = cookies.encrypted[Rails.application.config.session_options[:key]]
+
+      user_id = session["app_user_id"] if session
+
+      User.kept.confirmed.find_by(id: user_id) || reject_unauthorized_connection
     end
   end
 end
