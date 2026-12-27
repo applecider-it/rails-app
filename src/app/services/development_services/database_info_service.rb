@@ -16,10 +16,10 @@ class DevelopmentServices::DatabaseInfoService
   # アクティブレコード一覧
   private def records
     {
-      "primary" => ActiveRecord::Base,
-      "cache" => SolidCache::Record,
-      "queue" => SolidQueue::Record,
-      "cable" => SolidCable::Record
+      "ActiveRecord::Base" => ActiveRecord::Base,
+      "SolidCache::Record" => SolidCache::Record,
+      "SolidQueue::Record" => SolidQueue::Record,
+      "SolidCable::Record" => SolidCable::Record
     }
   end
 
