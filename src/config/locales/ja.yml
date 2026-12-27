@@ -1,9 +1,14 @@
 ---
 ja:
+  # アプリケーション固有の言語設定
   app:
+    # アプリケーション名
     name: "RailsApp"
+    # 管理画面用設定
     admin:
+      # 管理画面名
       name: "RailsAppAdmin"
+    # テキスト
     texts:
       index_any: "%{name}一覧"
       search: "検索"
@@ -17,6 +22,7 @@ ja:
       upload: "アップロード"
       download: "ダウンロード"
       csv_download: "CSVダウンロード"
+    # メッセージ
     messages:
       confirm_destroy: "本当に削除しますか？"
       confirm_restore: "本当に復元しますか？"
@@ -29,6 +35,7 @@ ja:
       logged_in: "ログインしました。"
       confirmed: "確認しました。"
       created_and_confirmation: "作成しました。送信されたメールのリンクをクリックして、アカウントを有効にしてください。"
+    # エラー
     errors:
       confirmation_error: "アカウントが有効になっていません。確認用メールアドレスの再送は、下記の「メールアドレス確認」から行えます。"
       email_confirmation_token_error: "メールアドレス確認用リンクが無効であるか、期限が切れています。"
@@ -38,7 +45,9 @@ ja:
       input_error: "入力してください。"
       rate_limit_error: "試行回数が上限に達しました。時間を置いてから、再度試してください。"
       invalid_user: "無効なユーザーです。"
+    # 各種データ
     data:
+      # 都道府県データ
       prefectures:
         1: "北海道"
         2: "青森県"
@@ -87,18 +96,22 @@ ja:
         45: "宮崎県"
         46: "鹿児島県"
         47: "沖縄県"
+  # 共通で使えるアトリビュート名
   attributes:
     created_at: "作成日時"
     updated_at: "更新日時"
     discarded_at: "削除日時"
     id: "ID"
+  # アクティブレコード用
   activerecord:
+    # モデル名
     models:
       user: "ユーザー"
       user_tweet: "ツイート"
       stored_file: "ファイル"
       admin_user: "管理者"
       post: "ブログ"
+    # モデルのアトリビュート名
     attributes:
       user:
         name: "名前"
@@ -123,12 +136,8 @@ ja:
       post:
         title: "タイトル"
         body: "内容"
+    # 特殊なエラーメッセージ
     errors:
-      messages:
-        record_invalid: 'バリデーションに失敗しました: %{errors}'
-        restrict_dependent_destroy:
-          has_one: "%{record}が存在しているので削除できません"
-          has_many: "%{record}が存在しているので削除できません"
       models:
         admin_user:
           attributes:
@@ -137,6 +146,7 @@ ja:
               loginuser_deactivation: "ログイン中のユーザーは、%{attribute}の無効化はできません"
             base:
               last_superuser_deactivation: "最後のスーパーユーザーは無効化できません"
+  # アクティブモデル用（フォームモデル）
   activemodel:
     attributes:
       chat_form:
@@ -172,6 +182,7 @@ ja:
     - 木曜日
     - 金曜日
     - 土曜日
+    # l()で利用されるフォーマット
     formats:
       default: "%Y年%m月%d日(%a)"
       long: "%Y/%m/%d"
@@ -217,6 +228,7 @@ ja:
       month: 月
       year: 年
   errors:
+    # エラーメッセージを組み立てるためのフォーマットの指定
     #format: "%{attribute}%{message}"
     format: "%{message}"
     messages:
@@ -311,6 +323,7 @@ ja:
       words_connector: "、"
   time:
     am: 午前
+    # l()で利用されるフォーマット
     formats:
       default: "%Y年%m月%d日(%a) %H時%M分%S秒 %z"
       long: "%Y/%m/%d %H:%M"
