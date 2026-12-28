@@ -17,7 +17,7 @@ const { onDestroy } = props.commentCtrl.destroy;
 </script>
 
 <template>
-  <div class="space-y-3 mt-7 text-sm">
+  <div class="space-y-3 mt-7">
     <div v-for="comment in comments" :key="comment.id" class="border p-4">
       <div class="whitespace-pre-line">
         <Content :commentCtrl="commentCtrl" :comment="comment" />

@@ -10,7 +10,7 @@ const commentCtrl = useComment(props.target_id);
 </script>
 
 <template>
-  <div class="border p-3 rounded">
+  <div class="border p-3 rounded text-sm">
     <h3 class="app-admin-h3">管理者コメント</h3>
 
     <NewArea :commentCtrl="commentCtrl" />
