@@ -8,7 +8,7 @@
   </div>
 
   <script type="module">
-      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+    window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
   </script>
   <%= form_with(model: @admin_user, url: admin_admin_user_path(@admin_user), scope: :admin_user, id: "edit-form") do |form| %>
     <%= render "form", form: form, admin_user: @admin_user %>
@@ -24,7 +24,7 @@
 
   <div class="mt-10 flex gap-3">
     <script type="module">
-        window.App.funcs.checkFormChanges(document.getElementById('reset-form'), {'clearOnly': true});
+      window.App.funcs.checkFormChanges(document.getElementById('reset-form'), {'clearOnly': true});
     </script>
     <%= button_to "再設定メール送信", send_password_reset_admin_admin_user_path(@admin_user),
       class: "app-btn-secondary",
@@ -38,7 +38,7 @@
   </div>
 
   <script type="module">
-      window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
+    window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
   </script>
   <div class="mt-20">
     <% if @admin_user.discarded? %>
@@ -58,14 +58,12 @@
     <% end %>
   </div>
 
-  <%= vite_typescript_tag 'admin___admin-user-comment' %>
-
+  <script type="module">
+    const target_id = "<%= "admin_user:#{@admin_user.id}" %>";
+    window.App.funcs.setupAdminUserComments(document.getElementById('comment-root'), target_id);
+  </script>
   <div class="mt-20">
-    <div id="comment-root"
-      data-all="<%= {
-        target_id: "admin_user:#{@admin_user.id}"
-        }.to_json %>"
-    >
+    <div id="comment-root">
       <%= render 'shared/message/loading' %>
     </div>
   </div>

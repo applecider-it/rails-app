@@ -7,6 +7,7 @@ import {
   checkFormChanges,
   setIsDirty,
 } from '@/services/form/check-form-changes';
+import { setupAdminUserComments } from '@/services/admin/admin-user-comment/comment';
 
 export const App = {
   /** ERBから使える関数 */
@@ -14,5 +15,6 @@ export const App = {
     setupRichtextEditor,
     checkFormChanges,
     setIsDirty,
+    setupAdminUserComments,
   },
 };

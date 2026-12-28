@@ -8,7 +8,7 @@
   </div>
 
   <script type="module">
-      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+    window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
   </script>
   <%= form_with(model: @user, url: admin_user_path(@user), scope: :user, id: "edit-form") do |form| %>
     <%= render "form", form: form, user: @user %>
@@ -23,7 +23,7 @@
   <% end %>
 
   <script type="module">
-      window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
+    window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
   </script>
   <div class="mt-20">
     <% if @user.discarded? %>
@@ -43,16 +43,13 @@
     <% end %>
   </div>
 
-  <%= vite_typescript_tag 'admin___admin-user-comment' %>
-
+  <script type="module">
+    const target_id = "<%= "user:#{@user.id}" %>";
+    window.App.funcs.setupAdminUserComments(document.getElementById('comment-root'), target_id);
+  </script>
   <div class="mt-20">
-    <div id="comment-root"
-      data-all="<%= {
-        target_id: "user:#{@user.id}"
-        }.to_json %>"
-    >
+    <div id="comment-root">
       <%= render 'shared/message/loading' %>
     </div>
   </div>
-
 </div>
