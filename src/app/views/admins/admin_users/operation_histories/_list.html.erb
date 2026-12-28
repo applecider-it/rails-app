@@ -13,7 +13,7 @@
       <% @operation_histories.each do |operation_history| %>
       <tr>
         <td><%= operation_history.id %></td>
-        <td><%= operation_history.operation_type %></td>
+        <td><%= operation_history.operation_type_label %></td>
         <td><%= operation_history.ip_address %></td>
         <td><%= operation_history.user_agent %></td>
         <td><%= l(operation_history.created_at, format: :long) %></td>

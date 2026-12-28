@@ -34,7 +34,14 @@ class Admins::Accounts::SessionsController < Admins::ApplicationController
 
   # ログアウト処理
   def destroy
+    admin_services = AdminServices::AdminUserServices::AuthService.new
+
+    admin_user = current_admin_user
+
     @app_admin_auth.logout
+
+    admin_services.after_logout(admin_user, request)
+
     redirect_to new_admin_account_session_path, status: :see_other
   end
 end

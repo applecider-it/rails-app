@@ -17,7 +17,7 @@
           <td><%= admin_user.id %></td>
           <td><%= admin_user.name %></td>
           <td><%= admin_user.email_address %></td>
-          <td><%= admin_user.superuser? %></td>
+          <td><%= t("app.texts.active.#{admin_user.superuser?}") %></td>
           <td><%= l(admin_user.created_at, format: :long) %></td>
           <td><%= admin_user.discarded_at ? l(admin_user.discarded_at, format: :long) : '' %></td>
           <td class="text-right">

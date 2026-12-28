@@ -22,6 +22,9 @@ ja:
       upload: "アップロード"
       download: "ダウンロード"
       csv_download: "CSVダウンロード"
+      active:
+        "true": "有効"
+        "false": "無効"
     # メッセージ
     messages:
       confirm_destroy: "本当に削除しますか？"
@@ -110,6 +113,7 @@ ja:
       user_tweet: "ツイート"
       stored_file: "ファイル"
       admin_user: "管理者"
+      admin_user_operation_history: "操作履歴"
       post: "ブログ"
     # モデルのアトリビュート名
     attributes:
@@ -133,6 +137,11 @@ ja:
         password: "管理者パスワード"
         password_confirmation: "パスワードの確認"
         superuser: "スーパーユーザー"
+      admin_user_operation_history:
+        operation_type: "操作種別"
+      admin_user_operation_history/operation_type:
+        login: "ログイン"
+        logout: "ログアウト"
       post:
         title: "タイトル"
         body: "内容"
@@ -326,6 +335,6 @@ ja:
     # l()で利用されるフォーマット
     formats:
       default: "%Y年%m月%d日(%a) %H時%M分%S秒 %z"
-      long: "%Y/%m/%d %H:%M"
+      long: "%Y/%m/%d %H:%M:%S"
       short: "%m/%d %H:%M"
     pm: 午後

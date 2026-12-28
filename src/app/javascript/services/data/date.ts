@@ -6,7 +6,7 @@ export type DateFormatType = 'time-default' | 'time-long' | 'date-long';
  * ```
  * type:
  * time-default: YYYY年MM月DD日(W) HH時MM分SS秒 TZ
- * time-long: YYYY/MM/DD HH:MM
+ * time-long: YYYY/MM/DD HH:MM:SS
  * date-long: YYYY/MM/DD
  * ```
  */
@@ -41,7 +41,7 @@ export function dateFormat(obj: Date, type: DateFormatType) {
   if (type === 'time-default') {
     return `${yyyy}年${mmPad}月${ddPad}日(${w}) ${hhPad}時${miPad}分${ssPad}秒 ${z}`;
   } else if (type === 'time-long') {
-    return `${yyyy}/${mmPad}/${ddPad} ${hhPad}:${miPad}`;
+    return `${yyyy}/${mmPad}/${ddPad} ${hhPad}:${miPad}:${ssPad}`;
   } else if (type === 'date-long') {
     return `${yyyy}/${mmPad}/${ddPad}`;
   }
