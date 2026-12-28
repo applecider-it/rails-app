@@ -15,7 +15,7 @@ const {
   keyword,
   onKeydown,
   refreshList,
-  tweetContainers,
+  tweets,
   paginationMeta,
   changePage,
   isLoading,
@@ -43,7 +43,7 @@ const {
         </button>
       </div>
 
-      <List :tweetCtrl="tweetCtrl" :tweetContainers="tweetContainers" />
+      <List :tweetCtrl="tweetCtrl" :tweets="tweets" />
 
       <Pagination
         v-if="paginationMeta"

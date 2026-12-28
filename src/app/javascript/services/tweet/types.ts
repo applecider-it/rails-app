@@ -9,7 +9,3 @@ export type Tweet = {
   created_at: string;
   user: TweetUser;
 };
-
-export type TweetContainer = {
-  tweet: Tweet;
-};

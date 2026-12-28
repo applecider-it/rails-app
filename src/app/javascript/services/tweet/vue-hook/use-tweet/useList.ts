@@ -2,7 +2,7 @@ import { ref, onMounted, nextTick } from 'vue';
 
 import { PaginationMeta } from '@/services/ui/types';
 
-import { TweetContainer, Tweet } from '../../types';
+import { Tweet } from '../../types';
 import { getList } from '../../tweet/api';
 
 /** 一覧を最新にする処理用オプション */
@@ -19,7 +19,7 @@ export type RefreshListOptions = {
 export function useList() {
   const isInit = ref(false);
   const isLoading = ref(false);
-  const tweetContainers = ref<TweetContainer[]>([]);
+  const tweets = ref<Tweet[]>([]);
   const page = ref(1);
   const keyword = ref('');
   const paginationMeta = ref<PaginationMeta | null>(null);
@@ -38,13 +38,7 @@ export function useList() {
 
     traceLog('refreshList', data);
 
-    const tweets: Tweet[] = data.tweets;
-
-    const list: TweetContainer[] = tweets.map((tweet) => ({
-      tweet,
-    }));
-
-    tweetContainers.value = list;
+    tweets.value = data.tweets;
 
     paginationMeta.value = data.pagination_meta;
 
@@ -82,7 +76,7 @@ export function useList() {
     keyword,
     onKeydown,
     refreshList,
-    tweetContainers,
+    tweets,
     paginationMeta,
     changePage,
     isLoading,

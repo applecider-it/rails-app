@@ -6,11 +6,11 @@ import { User } from '@/services/application/types';
 import Content from './list/Content.vue';
 
 import { useTweet } from '../../../vue-hook/useTweet.js';
-import { TweetContainer } from '../../../types.js';
+import { Tweet } from '../../../types.js';
 
 const props = defineProps<{
   tweetCtrl: ReturnType<typeof useTweet>;
-  tweetContainers: TweetContainer[];
+  tweets: Tweet[];
 }>();
 
 const currentUser = getCurrentUser() as User;
@@ -21,26 +21,26 @@ const { onDestroy } = props.tweetCtrl.destroy;
 <template>
   <div class="space-y-7 mt-7">
     <div
-      v-for="tweetContainer in tweetContainers"
-      :key="tweetContainer.tweet.id"
+      v-for="tweet in tweets"
+      :key="tweet.id"
       class="border rounded-2xl p-6 border-emerald-200 shadow-lg"
     >
       <div class="text-gray-800 whitespace-pre-line">
-        <Content :tweetCtrl="tweetCtrl" :tweet="tweetContainer.tweet" />
+        <Content :tweetCtrl="tweetCtrl" :tweet="tweet" />
       </div>
 
       <div class="text-gray-500 text-sm mt-4 text-right">
-        by {{ tweetContainer.tweet.user.name }} -
-        {{ dateFormatByStr(tweetContainer.tweet.created_at, 'time-long') }}
+        by {{ tweet.user.name }} -
+        {{ dateFormatByStr(tweet.created_at, 'time-long') }}
       </div>
 
       <div
-        v-if="currentUser.id === tweetContainer.tweet.user.id"
+        v-if="currentUser.id === tweet.user.id"
         class="mt-4 text-right"
       >
         <button
           class="app-btn-danger"
-          @click="onDestroy(tweetContainer.tweet.id)"
+          @click="onDestroy(tweet.id)"
         >
           削除
         </button>
