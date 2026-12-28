@@ -67,7 +67,12 @@ class Admins::AdminUserCommentsController < Admins::ApplicationController
 
   # カレントデータの取得
   private def set_comment
-    @comment = current_admin_user.comments.kept.find(params.expect(:id))
+    comment = AdminUserComment.kept.find(params.expect(:id))
+    if comment.admin_user.id != current_admin_user.id &&
+      !current_admin_user.superuser?
+      raise ActionController::RoutingError, "Not Found"
+    end
+    @comment = comment
   end
 
   # 変更可能な項目だけを絞り込む

@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { dateFormatByStr } from '@/services/data/date';
-import { getCurrentAdminUser } from '@/services/admin/application/application';
-import { AdminUser } from '@/services/admin/application/types';
 
 import Content from './list/Content.vue';
 
@@ -13,7 +11,7 @@ const props = defineProps<{
   comments: Comment[];
 }>();
 
-const currentAdminUser = getCurrentAdminUser() as AdminUser;
+const { checkEdit } = props.commentCtrl.main;
 
 const { onDestroy } = props.commentCtrl.destroy;
 </script>
@@ -32,10 +30,7 @@ const { onDestroy } = props.commentCtrl.destroy;
           {{ dateFormatByStr(comment.created_at, 'time-long') }}
         </div>
         <div>
-          <div
-            v-if="currentAdminUser.id === comment.admin_user.id"
-            class="text-right"
-          >
+          <div v-if="checkEdit(comment)" class="text-right">
             <button class="app-btn-secondary" @click="onDestroy(comment.id)">
               削除
             </button>

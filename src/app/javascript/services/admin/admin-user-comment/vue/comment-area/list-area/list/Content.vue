@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import FieldError from '@/services/form/vue/FieldError.vue';
-import { getCurrentAdminUser } from '@/services/admin/application/application';
-import { AdminUser } from '@/services/admin/application/types';
 
 import { useComment } from '../../../../vue-hook/useComment.js';
 import { Comment } from '../../../../types.js';
@@ -11,7 +9,7 @@ const props = defineProps<{
   comment: Comment;
 }>();
 
-const currentAdminUser = getCurrentAdminUser() as AdminUser;
+const { checkEdit } = props.commentCtrl.main;
 
 const {
   onSubmit,
@@ -30,10 +28,7 @@ const {
   </div>
   <div>
     <button
-      v-if="
-        selectedId !== comment.id &&
-        currentAdminUser.id === comment.admin_user.id
-      "
+      v-if="selectedId !== comment.id && checkEdit(comment)"
       type="button"
       @click="setUpdate(comment)"
       class="mt-2 app-btn-primary"

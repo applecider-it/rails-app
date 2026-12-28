@@ -24,5 +24,5 @@ export function useComment(target_id: string) {
 
   const list = useList(main);
 
-  return { list, newCtrl, destroy, update };
+  return { list, newCtrl, destroy, update, main };
 }

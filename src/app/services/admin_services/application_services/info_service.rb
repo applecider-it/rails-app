@@ -7,6 +7,7 @@ class AdminServices::ApplicationServices::InfoService
   # <meta name="app-admin-user" で利用するハッシュを返す
   def self.meta_admin_user(admin_user)
     admin_user.as_json(only: %i[id name])
+      .merge(is_superuser: admin_user.superuser?)
   end
 
   # 管理画面用のアプリケーション情報
