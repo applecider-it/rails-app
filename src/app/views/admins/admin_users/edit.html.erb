@@ -57,4 +57,16 @@
         } %>
     <% end %>
   </div>
+
+  <%= vite_typescript_tag 'admin___admin-user-comment' %>
+
+  <div class="mt-20">
+    <div id="comment-root"
+      data-all="<%= {
+        target_id: "admin_user:#{@admin_user.id}"
+        }.to_json %>"
+    >
+      <%= render 'shared/message/loading' %>
+    </div>
+  </div>
 </div>
