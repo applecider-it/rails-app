@@ -23,7 +23,7 @@ class Admins::Accounts::SessionsController < Admins::ApplicationController
 
       admin_services.after_login(admin_user, request)
 
-      redirect_to @app_admin_auth.after_login_url, notice: t("app.messages.logged_in")
+      redirect_to @app_admin_auth.after_login_path, notice: t("app.messages.logged_in")
     else
       # ログイン失敗時
 

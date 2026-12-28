@@ -15,9 +15,9 @@ class Admins::ApplicationController < ActionController::Base
     @app_admin_auth = AuthServices::AuthService.new(
       model: AdminUser,
       session: session,
-      request_url: request.url,
+      request_path: request.fullpath,
       request_method: request.request_method,
-      fallback_url: admin_url,
+      fallback_path: admin_path,
       login_path: new_admin_account_session_path,
       session_key_prefix: :app_admin_user
     )

@@ -22,7 +22,7 @@ class Accounts::SessionsController < ApplicationController
 
         @app_auth.login user
 
-        redirect_to @app_auth.after_login_url, notice: t("app.messages.logged_in")
+        redirect_to @app_auth.after_login_path, notice: t("app.messages.logged_in")
       else
         # メールアドレス確認できていない時
 

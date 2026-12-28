@@ -13,9 +13,9 @@ class ApplicationController < ActionController::Base
     @app_auth = AuthServices::AuthService.new(
       model: User,
       session: session,
-      request_url: request.url,
+      request_path: request.fullpath,
       request_method: request.request_method,
-      fallback_url: root_url,
+      fallback_path: root_path,
       login_path: new_account_session_path,
       session_key_prefix: :app_user,
       use_confirm: true

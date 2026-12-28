@@ -6,9 +6,9 @@ class AuthServices::AuthService
   def initialize(
     model:,
     session:,
-    request_url:,
+    request_path:,
     request_method:,
-    fallback_url:,
+    fallback_path:,
     login_path:,
     session_key_prefix:,
     use_confirm: false
@@ -20,16 +20,16 @@ class AuthServices::AuthService
     @controller_session = session
 
     # リクエスト情報
-    @request_url = request_url
+    @request_path = request_path
     @request_method = request_method
 
     # URL情報
-    @fallback_url = fallback_url
+    @fallback_path = fallback_path
     @login_path = login_path
 
     # セッションキー生成
     @session_key_user_id = "#{session_key_prefix}_id"
-    @session_key_after_login_url = "#{session_key_prefix}_after_login_url"
+    @session_key_after_login_path = "#{session_key_prefix}_after_login_path"
 
     @use_confirm = use_confirm
 
@@ -51,7 +51,7 @@ class AuthServices::AuthService
 
       # GETメソッドの場合だけ、リダイレクトURLを保存
       if @request_method == "GET"
-        @controller_session[@session_key_after_login_url] = @request_url
+        @controller_session[@session_key_after_login_path] = @request_path
       end
 
       return @login_path
@@ -65,22 +65,22 @@ class AuthServices::AuthService
     if @user
       # ログイン時
 
-      return @fallback_url
+      return @fallback_path
     end
 
     nil
   end
 
   # ログイン後のURLを返す
-  def after_login_url
-    url = @fallback_url
+  def after_login_path
+    path = @fallback_path
 
-    if @controller_session[@session_key_after_login_url]
-      url = @controller_session[@session_key_after_login_url]
-      @controller_session.delete(@session_key_after_login_url)
+    if @controller_session[@session_key_after_login_path]
+      path = @controller_session[@session_key_after_login_path]
+      @controller_session.delete(@session_key_after_login_path)
     end
 
-    url
+    path
   end
 
   # ログイン
