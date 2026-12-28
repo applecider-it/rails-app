@@ -1,4 +1,4 @@
-export type User = {
+export type CurrentUser = {
   id: number;
   name: string;
 };

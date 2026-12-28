@@ -6,7 +6,7 @@ import { showToast } from '@/services/ui/message';
 
 import { sendApi } from '@/services/api/http';
 import { getCurrentUser } from '@/services/application/application';
-import { User } from '@/services/application/types';
+import { CurrentUser } from '@/services/application/types';
 
 /** チャットユーザー */
 export type ChatUser = {
@@ -24,7 +24,7 @@ const props = defineProps<{
   room: string;
 }>();
 
-const curretUser = getCurrentUser() as User;
+const curretUser = getCurrentUser() as CurrentUser;
 
 const message = ref<string>('');
 const messages = ref<ChatMessage[]>([]);

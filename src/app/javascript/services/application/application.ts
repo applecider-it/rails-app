@@ -3,7 +3,7 @@ import { createApp } from 'vue';
 import AppCommon from './vue/AppCommon.vue';
 import { getMetaJson } from '@/services/data/html';
 
-import { User } from './types';
+import { CurrentUser } from './types';
 
 /** アプリケーション情報 */
 type AppInfo = {
@@ -32,7 +32,7 @@ type AppInfo = {
 /**
  * ログインユーザーを返す。
  */
-export function getCurrentUser(): User | null {
+export function getCurrentUser(): CurrentUser | null {
   return getMetaJson('app-user');
 }
 

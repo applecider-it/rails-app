@@ -1,5 +1,5 @@
 import { getCurrentUser } from '@/services/application/application';
-import { User } from '@/services/application/types';
+import { CurrentUser } from '@/services/application/types';
 
 import { Tweet } from '../../types.js';
 
@@ -7,7 +7,7 @@ import { Tweet } from '../../types.js';
  * メイン管理
  */
 export function useMain() {
-  const currentUser = getCurrentUser() as User;
+  const currentUser = getCurrentUser() as CurrentUser;
 
   /** 編集できるか確認 */
   const checkEdit = (tweet: Tweet) => {

@@ -3,12 +3,12 @@ import { createApp } from 'vue';
 import AppCommon from './vue/AppCommon.vue';
 import { getMetaJson } from '@/services/data/html';
 
-import { AdminUser } from './types';
+import { CurrentAdminUser } from './types';
 
 /**
  * ログイン中の管理者を返す。
  */
-export function getCurrentAdminUser(): AdminUser | null {
+export function getCurrentAdminUser(): CurrentAdminUser | null {
   return getMetaJson('app-admin-user');
 }
 
