@@ -85,6 +85,6 @@ class Admins::PostsController < Admins::ApplicationController
 
   # 変更可能な項目だけを絞り込む
   private def post_params
-    params.expect(post: [ :title, :body ])
+    params.expect(post: [ :title, :body, :active, :published_at ])
   end
 end

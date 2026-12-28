@@ -30,3 +30,16 @@
   <%= app_field_error(form, :body) %>
 </div>
 
+<div class="my-3">
+  <label class="flex items-center gap-2">
+    <%= form.check_box :active %>
+    <span><%= Post.human_attribute_name(:active) %></span>
+  </label>
+  <%= app_field_error(form, :active) %>
+</div>
+
+<div class="my-3">
+  <%= form.label :published_at, class: "app-form-label" %>
+  <%= form.datetime_local_field :published_at, class: "app-form-input w-auto" %>
+  <%= app_field_error(form, :published_at) %>
+</div>

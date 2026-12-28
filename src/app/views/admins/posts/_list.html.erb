@@ -5,6 +5,8 @@
         <th><%= Post.human_attribute_name(:id) %></th>
         <th><%= Post.human_attribute_name(:title) %></th>
         <th><%= Post.human_attribute_name(:body) %></th>
+        <th><%= Post.human_attribute_name(:active) %></th>
+        <th><%= Post.human_attribute_name(:published_at) %></th>
         <th><%= Post.human_attribute_name(:created_at) %></th>
         <th class="text-right">操作</th>
       </tr>
@@ -15,6 +17,8 @@
           <td><%= post.id %></td>
           <td><%= post.title %></td>
           <td><%= post.excerpt(length: 30) %></td>
+          <td><%= t("app.texts.active.#{post.active?}") %></td>
+          <td><%= post.published_at ? l(user.published_at, format: :long) : '' %></td>
           <td><%= l(post.created_at, format: :long) %></td>
           <td class="text-right">
             <%= link_to "編集", edit_admin_post_path(post), class: "app-link-normal" %>

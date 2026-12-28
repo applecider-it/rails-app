@@ -17,6 +17,7 @@ class PostsController < ApplicationController
 
   # カレントデータの取得
   private def set_post
-    @post = Post.find(params.expect(:id))
+    list_service = PostServices::ListService.new
+    @post = list_service.find_one(params.expect(:id))
   end
 end

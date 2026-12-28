@@ -149,6 +149,8 @@ ja:
       post:
         title: "タイトル"
         body: "内容"
+        active: "公開フラグ"
+        published_at: "公開日時"
     # 特殊なエラーメッセージ
     errors:
       models:
@@ -340,5 +342,6 @@ ja:
     formats:
       default: "%Y年%m月%d日(%a) %H時%M分%S秒 %z"
       long: "%Y/%m/%d %H:%M:%S"
+      medium: "%Y/%m/%d %H:%M"
       short: "%m/%d %H:%M"
     pm: 午後

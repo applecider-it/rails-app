@@ -9,8 +9,8 @@
     <div class="space-y-6">
       <% @posts.each do |post| %>
         <article class="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-          <time datetime="<%= post.created_at.iso8601 %>" class="text-sm text-gray-400">
-            <%= l(post.created_at, format: :long) %>
+          <time class="text-sm text-gray-400">
+            <%= l(post.published_at, format: :medium) %>
           </time>
 
           <a href="<%= post_path(post) %>">

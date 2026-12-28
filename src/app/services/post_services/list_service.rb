@@ -5,6 +5,14 @@ class PostServices::ListService
   # 一覧取得
   def get_list
     Post
-      .order(id: :desc)
+      .published
+      .order(published_at: :desc)
+  end
+
+  # １件取得
+  def find_one(id)
+    Post
+      .published
+      .find(id)
   end
 end

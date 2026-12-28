@@ -435,3 +435,9 @@ bin/rails g model AdminUserLoginHistory admin_user:references ip_address:string 
 bin/rails db:migrate
 
 bin/rails g model AdminUserComment admin_user:references target_id:string content:text
+
+-----------------------------------
+
+
+bin/rails g migration AddActiveToPosts active:boolean
+
