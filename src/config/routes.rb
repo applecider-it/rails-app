@@ -105,14 +105,14 @@ Rails.application.routes.draw do
       member do
         patch :restore
       end
+
+      scope module: :users do
+        resources :tweets, only: [ :index ]
+      end
     end
 
     # ファイル管理
     resources :stored_files, except: [ :show ]
-
-    scope module: :users, path: "users/:user_id", as: :users do
-      resources :tweets, only: [ :index ]
-    end
 
     # ブログ管理
     resources :posts, except: [ :show ]
@@ -123,6 +123,10 @@ Rails.application.routes.draw do
         patch :restore
         post :send_password_reset
         post :unlock_access
+      end
+
+      scope module: :admin_users do
+        resources :operation_histories, only: [ :index ]
       end
     end
 

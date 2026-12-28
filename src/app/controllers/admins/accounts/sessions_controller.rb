@@ -14,10 +14,14 @@ class Admins::Accounts::SessionsController < Admins::ApplicationController
 
   # ログイン処理
   def create
+    admin_services = AdminServices::AdminUserServices::AuthService.new
+
     if admin_user = AdminUser.kept.authenticate_by(params.permit(:email_address, :password))
       # ログインが通った時
 
       @app_admin_auth.login admin_user
+
+      admin_services.after_login(admin_user, request)
 
       redirect_to @app_admin_auth.after_login_url, notice: t("app.messages.logged_in")
     else

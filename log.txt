@@ -427,3 +427,10 @@ rails db:migrate
 
 
 
+-----------------------------------
+
+
+bin/rails g model AdminUserLoginHistory admin_user:references ip_address:string user_agent:text
+
+bin/rails db:migrate
+

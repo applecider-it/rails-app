@@ -1,0 +1,24 @@
+<div class="app-table-container">
+  <table class="app-table-normal">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th><%= AdminUserOperationHistory.human_attribute_name(:operation_type) %></th>
+        <th><%= AdminUserOperationHistory.human_attribute_name(:ip_address) %></th>
+        <th><%= AdminUserOperationHistory.human_attribute_name(:user_agent) %></th>
+        <th><%= AdminUserOperationHistory.human_attribute_name(:created_at) %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @operation_histories.each do |operation_history| %>
+      <tr>
+        <td><%= operation_history.id %></td>
+        <td><%= operation_history.operation_type %></td>
+        <td><%= operation_history.ip_address %></td>
+        <td><%= operation_history.user_agent %></td>
+        <td><%= l(operation_history.created_at, format: :long) %></td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

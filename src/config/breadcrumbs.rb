@@ -44,8 +44,8 @@ crumb :edit_admin_user do |user|
 end
 
 # ユーザーツイート一覧
-crumb :admin_users_tweets do |user|
-  link "ツイート一覧", admin_users_tweets_path(user)
+crumb :admin_user_tweets do |user|
+  link "ツイート一覧", admin_user_tweets_path(user)
   parent :edit_admin_user, user
 end
 
@@ -98,4 +98,10 @@ end
 crumb :edit_admin_admin_user do |admin_user|
   link admin_user.name, edit_admin_admin_user_path(admin_user)
   parent :admin_admin_users
+end
+
+# 管理者操作履歴一覧
+crumb :admin_admin_user_operation_histories do |admin_user|
+  link "操作履歴覧", admin_admin_user_operation_histories_path(admin_user)
+  parent :edit_admin_admin_user, admin_user
 end

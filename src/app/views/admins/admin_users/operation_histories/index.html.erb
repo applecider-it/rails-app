@@ -1,0 +1,13 @@
+<% breadcrumb :admin_admin_user_operation_histories, @admin_user %>
+
+<div class="app-admin-container-normal">
+  <h2 class="app-admin-h2">管理者操作履歴一覧</h2>
+
+  <div>
+    <%= render "list" %>
+  </div>
+
+  <div class="mt-5">
+    <%= render "shared/nav/pagination", pagy: @pagy %>
+  </div>
+</div>

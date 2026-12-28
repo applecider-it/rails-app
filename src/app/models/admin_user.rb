@@ -8,6 +8,8 @@ class AdminUser < ApplicationRecord
   has_secure_password
   include Discard::Model
 
+  has_many :operation_histories, class_name: "AdminUserOperationHistory"
+
   validates :name, presence: true
   validates :email_address,
     presence: true,
