@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-center text-sm mx-7 mt-5">
       <% links.each_with_index do |link, index| %>
         <% if index != 0 %>
-          <span class="mx-1 shrink-0">&gt;</span>
+          <span class="mx-2 shrink-0 text-gray-400">&gt;</span>
         <% end %>
         <% if link.current? %>
           <span class="truncate"><%= link.text %></span>
