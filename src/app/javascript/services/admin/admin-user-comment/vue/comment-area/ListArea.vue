@@ -22,7 +22,7 @@ const {
 
 <template>
   <div>
-    <h3 class="app-admin-h3 scroll-mt-2" ref="scrollTargetRef">コメント一覧</h3>
+    <h4 class="app-admin-h4 scroll-mt-2" ref="scrollTargetRef">コメント一覧</h4>
 
     <div v-if="isInit">
       <List :commentCtrl="commentCtrl" :comments="comments" />

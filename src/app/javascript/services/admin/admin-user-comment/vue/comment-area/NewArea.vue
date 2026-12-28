@@ -12,7 +12,7 @@ const { onSubmit, content, errors, textareaRef } = props.commentCtrl.newCtrl;
 
 <template>
   <div>
-    <h3 class="app-admin-h3">新規コメント</h3>
+    <h4 class="app-admin-h4">新規コメント</h4>
 
     <form @submit.prevent="onSubmit">
       <textarea

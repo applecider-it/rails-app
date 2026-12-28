@@ -25,4 +25,14 @@
         onsubmit: "return confirm('#{t("app.messages.confirm_destroy")}');"
       } %>
   </div>
+
+  <script type="module">
+    const target_id = "<%= "post:#{@post.id}" %>";
+    window.App.funcs.setupAdminUserComments(document.getElementById('comment-root'), target_id);
+  </script>
+  <div class="mt-20">
+    <div id="comment-root">
+      <%= render 'shared/message/loading' %>
+    </div>
+  </div>
 </div>
