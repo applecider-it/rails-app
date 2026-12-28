@@ -181,6 +181,12 @@ app-layout-header: アプリケーション用ヘッダー
 
 app-container-common: 共通のコンテナ
 
+## 独自コマンド
+
+`myapp:`がプレフィックス
+
+app:をプレフィックスにしたかったけど、rails側で利用している。
+
 ## ViewとViteの橋渡し
 
 ### ページごとのViteを読み込む
