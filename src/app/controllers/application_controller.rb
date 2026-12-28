@@ -29,7 +29,7 @@ class ApplicationController < ActionController::Base
   end
 
   # ユーザー非ログイン必須にする
-  def unauthenticate_user!
+  def redirect_if_user_signed_in
     ret = @app_auth.check_unauth
     redirect_to ret if ret
   end

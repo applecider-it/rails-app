@@ -1,7 +1,7 @@
 # ログインコントローラー
 class Admins::Accounts::SessionsController < Admins::ApplicationController
   before_action :authenticate_admin_user!, only: %i[ destroy ]
-  before_action :unauthenticate_admin_user!, only: %i[ new create ]
+  before_action :redirect_if_admin_user_signed_in, only: %i[ new create ]
 
   # 回数制限
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> {

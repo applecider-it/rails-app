@@ -1,6 +1,6 @@
 # パスワード再設定コントローラー
 class Accounts::PasswordsController < ApplicationController
-  before_action :unauthenticate_user!
+  before_action :redirect_if_user_signed_in
   before_action :set_user_by_token, only: %i[ edit update ]
 
   # 回数制限

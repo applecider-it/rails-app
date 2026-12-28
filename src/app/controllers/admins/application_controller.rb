@@ -30,7 +30,7 @@ class Admins::ApplicationController < ActionController::Base
   end
 
   # 管理者非ログイン必須にする
-  def unauthenticate_admin_user!
+  def redirect_if_admin_user_signed_in
     ret = @app_admin_auth.check_unauth
     redirect_to ret if ret
   end

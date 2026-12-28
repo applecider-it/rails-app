@@ -1,7 +1,7 @@
 # ユーザーコントローラー
 class Accounts::UsersController < ApplicationController
   before_action :authenticate_user!, only: %i[ edit update destroy ]
-  before_action :unauthenticate_user!, only: %i[ new create ]
+  before_action :redirect_if_user_signed_in, only: %i[ new create ]
   before_action :set_user, only: %i[ edit update destroy ]
 
   # 新規作成画面
