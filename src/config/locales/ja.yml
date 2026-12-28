@@ -139,6 +139,8 @@ ja:
         superuser: "スーパーユーザー"
       admin_user_operation_history:
         operation_type: "操作種別"
+        ip_address: "IPアドレス"
+        user_agent: "ユーザーエージェント"
       admin_user_operation_history/operation_type:
         login: "ログイン"
         logout: "ログアウト"
