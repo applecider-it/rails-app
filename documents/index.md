@@ -19,6 +19,7 @@
 - [ファイル](./models/stored_file.md)
 - [管理者](./models/admin_user.md)
   - [管理者操作履歴](./models/admin_user_operation_history.md)
+  - [管理者コメント](./models/admin_user_comment.md)
 - [ブログ投稿](./models/post.md)
 
 ## 追加した要素
