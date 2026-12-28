@@ -18,6 +18,7 @@
   - [ユーザーツイート](./models/user_tweet.md)
 - [ファイル](./models/stored_file.md)
 - [管理者](./models/admin_user.md)
+  - [管理者操作履歴](./models/admin_user_operation_history.md)
 - [ブログ投稿](./models/post.md)
 
 ## 追加した要素

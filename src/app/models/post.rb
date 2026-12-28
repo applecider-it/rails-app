@@ -1,3 +1,9 @@
+# frozen_string_literal: true
+
+# ブログ投稿モデル
+#
+# ドキュメント
+# /documents/models/post.md
 class Post < ApplicationRecord
   validates :title, presence: true
   validates :body, presence: true

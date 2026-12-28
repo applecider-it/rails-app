@@ -1,3 +1,9 @@
+# frozen_string_literal: true
+
+# 管理者操作履歴モデル
+#
+# ドキュメント
+# /documents/models/admin_user_operation_history.md
 class AdminUserOperationHistory < ApplicationRecord
   belongs_to :admin_user
 
