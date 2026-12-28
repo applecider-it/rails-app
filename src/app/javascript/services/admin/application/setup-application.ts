@@ -1,5 +1,6 @@
 import './bootstrap/container';
 import './bootstrap/window';
+import '@/services/application/bootstrap/alpinejs';
 
 // 動作確認
 

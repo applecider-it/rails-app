@@ -9,6 +9,7 @@ class AdminUser < ApplicationRecord
   include Discard::Model
 
   has_many :operation_histories, class_name: "AdminUserOperationHistory"
+  has_many :comments, class_name: "AdminUserComment"
 
   validates :name, presence: true
   validates :email_address,

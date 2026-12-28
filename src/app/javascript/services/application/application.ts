@@ -24,6 +24,9 @@ type AppInfo = {
 
   /** JSデバッグ */
   js_debug: boolean;
+
+  /** 管理画面のURLプレフィックス（管理画面のみ） */
+  admin_path_prefix: string;
 };
 
 /**

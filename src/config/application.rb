@@ -38,5 +38,8 @@ module Myapp
 
     # お知らせでnewを表示する日数
     config.x.info_new_days = 3
+
+    # 管理画面のプレフィックス
+    config.x.admin_path_prefix = "/admin_secret"
   end
 end

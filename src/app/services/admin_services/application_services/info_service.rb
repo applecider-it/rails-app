@@ -6,7 +6,7 @@ class AdminServices::ApplicationServices::InfoService
   #
   # <meta name="app-admin-user" で利用するハッシュを返す
   def self.meta_admin_user(admin_user)
-    admin_user.as_json(only: %i[id email])
+    admin_user.as_json(only: %i[id name])
   end
 
   # 管理画面用のアプリケーション情報
@@ -21,7 +21,8 @@ class AdminServices::ApplicationServices::InfoService
         stored_files: routes.admin_stored_files_path
       },
       pusher: nil,
-      js_debug: ENV["JS_DEBUG"] == "true"
+      js_debug: ENV["JS_DEBUG"] == "true",
+      admin_path_prefix: Rails.application.config.x.admin_path_prefix
     }
   end
 end

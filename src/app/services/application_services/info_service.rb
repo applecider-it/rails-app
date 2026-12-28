@@ -17,6 +17,7 @@ class ApplicationServices::InfoService
       urls: nil,
       pusher: meta_pusher_info,
       js_debug: ENV["JS_DEBUG"] == "true"
+      # admin_path_prefix: サイト側では非表示
     }
   end
 

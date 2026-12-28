@@ -144,6 +144,8 @@ ja:
       admin_user_operation_history/operation_type:
         login: "ログイン"
         logout: "ログアウト"
+      admin_user_comment:
+        content: "内容"
       post:
         title: "タイトル"
         body: "内容"

@@ -89,7 +89,7 @@ Rails.application.routes.draw do
   post "development/confirm_all_users"
 
   # 管理画面
-  scope "/admin_secret", as: "admin", module: "admins" do
+  scope Rails.application.config.x.admin_path_prefix, as: "admin", module: "admins" do
     get "", to: "home#index"
 
     scope :account, module: :accounts, as: :account do
@@ -128,6 +128,11 @@ Rails.application.routes.draw do
       scope module: :admin_users do
         resources :operation_histories, only: [ :index ]
       end
+    end
+
+    # 管理者コメント
+    resources :admin_user_comments, only: [ :create, :destroy, :update ] do
+      get :list, on: :collection
     end
 
     # 開発者向けページ
