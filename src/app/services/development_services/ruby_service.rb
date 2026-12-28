@@ -10,9 +10,9 @@ class DevelopmentServices::RubyService
     p("user", user)
     p("user.to_json", user.to_json)
     p("user.as_json", user.as_json)
-    p("user.as_json(include: :user_tweets)", user.as_json(include: :user_tweets))
+    p("user.as_json(include: :tweets)", user.as_json(include: :tweets))
 
-    tweet = user.user_tweets.first
+    tweet = user.tweets.first
 
     if tweet
       p("tweet", tweet)

@@ -4,7 +4,7 @@
 class AdminServices::UserServices::TweetServices::ListService
   # ユーザーのツイート一覧取得
   def get_list(user)
-    user.user_tweets
+    user.tweets
       .order(id: :desc)
   end
 end

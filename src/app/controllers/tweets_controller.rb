@@ -73,7 +73,7 @@ class TweetsController < ApplicationController
 
   # カレントデータの取得
   private def set_tweet
-    @tweet = current_user.user_tweets.kept.find(params.expect(:id))
+    @tweet = current_user.tweets.kept.find(params.expect(:id))
   end
 
   # 変更可能な項目だけを絞り込む

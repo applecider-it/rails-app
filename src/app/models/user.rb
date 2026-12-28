@@ -8,7 +8,7 @@ class User < ApplicationRecord
   has_secure_password
   include Discard::Model
 
-  has_many :user_tweets
+  has_many :tweets, class_name: "UserTweet"
 
   before_discard :quick_destory_all_relations
 
@@ -69,6 +69,6 @@ class User < ApplicationRecord
   # 関連テーブル全てを高速に削除
   private def quick_destory_all_relations
     # ツイートは論理削除
-    user_tweets.kept.update_all(discarded_at: Time.current)
+    tweets.kept.update_all(discarded_at: Time.current)
   end
 end
