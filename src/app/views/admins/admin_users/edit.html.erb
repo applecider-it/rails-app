@@ -4,7 +4,7 @@
   <h2 class="app-admin-h2"><%= t("app.texts.update_any", name: AdminUser.model_name.human) %></h2>
 
   <div class="mb-6 flex flex-wrap gap-3">
-    <%= link_to "操作履歴一覧", admin_admin_user_operation_histories_path(@admin_user.id), class: "app-btn-white" %>
+    <%= link_to t("app.texts.index_any", name: AdminUserOperationHistory.model_name.human), admin_admin_user_operation_histories_path(@admin_user.id), class: "app-btn-white" %>
   </div>
 
   <script type="module">

@@ -4,7 +4,7 @@
   <h2 class="app-admin-h2"><%= t("app.texts.update_any", name: User.model_name.human) %></h2>
 
   <div class="mb-6 flex flex-wrap gap-3">
-    <%= link_to "ツイート一覧", admin_user_tweets_path(@user.id), class: "app-btn-white" %>
+    <%= link_to t("app.texts.index_any", name: UserTweet.model_name.human), admin_user_tweets_path(@user.id), class: "app-btn-white" %>
   </div>
 
   <script type="module">
