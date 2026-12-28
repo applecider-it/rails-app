@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { dateFormatByStr } from '@/services/data/date';
-import { getCurrentUser } from '@/services/application/application';
-import { User } from '@/services/application/types';
 
 import Content from './list/Content.vue';
 
@@ -13,7 +11,7 @@ const props = defineProps<{
   tweets: Tweet[];
 }>();
 
-const currentUser = getCurrentUser() as User;
+const { checkEdit } = props.tweetCtrl.main;
 
 const { onDestroy } = props.tweetCtrl.destroy;
 </script>
@@ -34,14 +32,8 @@ const { onDestroy } = props.tweetCtrl.destroy;
         {{ dateFormatByStr(tweet.created_at, 'time-long') }}
       </div>
 
-      <div
-        v-if="currentUser.id === tweet.user.id"
-        class="mt-4 text-right"
-      >
-        <button
-          class="app-btn-danger"
-          @click="onDestroy(tweet.id)"
-        >
+      <div v-if="checkEdit(tweet)" class="mt-4 text-right">
+        <button class="app-btn-danger" @click="onDestroy(tweet.id)">
           削除
         </button>
       </div>

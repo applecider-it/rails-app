@@ -1,3 +1,4 @@
+import { useMain } from './use-tweet/useMain';
 import { useList } from './use-tweet/useList';
 import { useNew } from './use-tweet/useNew';
 import { useDestroy } from './use-tweet/useDestroy';
@@ -9,6 +10,8 @@ import { RefreshListOptions } from './use-tweet/useList';
  * ツイート管理
  */
 export function useTweet() {
+  const main = useMain();
+
   const refreshList = async (options?: RefreshListOptions) => {
     list.refreshList(options);
   };
@@ -21,5 +24,5 @@ export function useTweet() {
 
   const list = useList();
 
-  return { list, newCtrl, destroy, update };
+  return { list, newCtrl, destroy, update, main };
 }

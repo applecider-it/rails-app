@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import FieldError from '@/services/form/vue/FieldError.vue';
-import { getCurrentUser } from '@/services/application/application';
-import { User } from '@/services/application/types';
 
 import { useTweet } from '../../../../vue-hook/useTweet.js';
 import { Tweet } from '../../../../types.js';
@@ -11,7 +9,7 @@ const props = defineProps<{
   tweet: Tweet;
 }>();
 
-const currentUser = getCurrentUser() as User;
+const { checkEdit } = props.tweetCtrl.main;
 
 const {
   onSubmit,
@@ -30,7 +28,7 @@ const {
   </div>
   <div>
     <button
-      v-if="selectedId !== tweet.id && currentUser.id === tweet.user.id"
+      v-if="selectedId !== tweet.id && checkEdit(tweet)"
       type="button"
       @click="setUpdate(tweet)"
       class="mt-2 app-btn-primary"
