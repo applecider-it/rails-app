@@ -1,6 +1,6 @@
 # パスワード再設定コントローラー
 class Admins::Accounts::PasswordsController < Admins::ApplicationController
-  before_action :redirect_if_admin_user_signed_in
+  before_action :app_admin_redirect_if_signed_in
   before_action :set_admin_user_by_token, only: %i[ edit update ]
 
   # パスワード再設定画面

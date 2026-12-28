@@ -1,6 +1,6 @@
 # メールアドレス確認コントローラー
 class Accounts::ConfirmationsController < ApplicationController
-  before_action :redirect_if_user_signed_in
+  before_action :app_redirect_if_signed_in
   before_action :set_user_by_token, only: %i[ edit update ]
 
   # 回数制限

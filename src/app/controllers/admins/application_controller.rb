@@ -11,7 +11,7 @@ class Admins::ApplicationController < ActionController::Base
   helper_method :current_admin_user
 
   # 共通の初期化処理
-  def app_admin_initialize
+  protected def app_admin_initialize
     @app_admin_auth = AuthServices::AuthService.new(
       model: AdminUser,
       session: session,
@@ -23,21 +23,21 @@ class Admins::ApplicationController < ActionController::Base
     )
   end
 
+  # ログイン中の管理者
+  def current_admin_user
+    @app_admin_auth.current_user
+  end
+
   # 管理者ログイン必須にする
-  def authenticate_admin_user!
+  protected def authenticate_admin_user!
     ret = @app_admin_auth.check_auth
     redirect_to ret if ret
   end
 
   # 管理者非ログイン必須にする
-  def redirect_if_admin_user_signed_in
+  protected def app_admin_redirect_if_signed_in
     ret = @app_admin_auth.check_unauth
     redirect_to ret if ret
-  end
-
-  # ログイン中の管理者
-  def current_admin_user
-    @app_admin_auth.current_user
   end
 
   # スーパーユーザーを要求
