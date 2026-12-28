@@ -41,8 +41,9 @@ class AdminUser < ApplicationRecord
     errors.add(:superuser, :last_superuser)
   end
 
-  # 最後のスーパーユーザーは無効化・削除できない
+  # 論理削除前処理
   private def before_discard_proccess
+    # 最後のスーパーユーザーは無効化・削除できない
     return unless last_superuser?
 
     errors.add(:base, :last_superuser_deactivation)
