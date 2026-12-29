@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_28_115336) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_090951) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -114,6 +114,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_115336) do
     t.string "provider"
     t.string "uid"
     t.datetime "confirmed_at"
+    t.string "unconfirmed_email_address"
     t.index ["discarded_at"], name: "index_users_on_discarded_at"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end

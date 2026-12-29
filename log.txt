@@ -448,3 +448,9 @@ bin/rails g migration AddActiveToPosts active:boolean
 bundle update nokogiri --conservative
 
 
+-----------------------------------
+
+
+bin/rails generate migration AddUnconfirmedEmailAddressToUsers unconfirmed_email_address:string
+bin/rails db:migrate
+

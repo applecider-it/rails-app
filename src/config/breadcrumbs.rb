@@ -11,6 +11,12 @@ crumb :edit_account_user do
   parent :account_home_index
 end
 
+# メールアドレス更新
+crumb :new_account_email_address do
+  link "メールアドレス更新", new_account_email_address_path
+  parent :account_home_index
+end
+
 # ブログ一覧
 crumb :posts do
   link "ブログ", posts_path

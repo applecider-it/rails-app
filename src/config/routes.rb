@@ -15,6 +15,9 @@ Rails.application.routes.draw do
     # メールアドレス確認
     resources :confirmations, only: [ :new, :create, :edit, :update ], param: :token
 
+    # メールアドレス更新
+    resources :email_addresses, only: [ :new, :create, :edit, :update ], param: :token
+
     # ユーザー情報
     resource :user, only: [ :new, :create, :edit, :update, :destroy ]
 

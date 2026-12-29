@@ -7,7 +7,7 @@
       window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
   </script>
   <%= form_with(model: @user, url: account_user_path, scope: :user, id: "edit-form") do |form| %>
-    <%= render "form", form: form, user: @user %>
+    <%= render "form_update", form: form, user: @user %>
 
     <div class="my-7">
       <%= form.submit t("app.texts.commit"), class: "app-btn-primary w-40" %>

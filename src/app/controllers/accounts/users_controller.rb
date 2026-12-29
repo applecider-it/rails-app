@@ -69,6 +69,6 @@ class Accounts::UsersController < ApplicationController
 
   # 変更可能な項目だけを絞り込む
   private def user_params
-    params.expect(user: [ :name, :email_address, :password, :password_confirmation ])
+    params.expect(user: [ :name, :password, :password_confirmation ])
   end
 end

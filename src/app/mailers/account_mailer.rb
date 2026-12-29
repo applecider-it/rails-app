@@ -8,4 +8,9 @@ class AccountMailer < ApplicationMailer
     @user = user
     mail subject: "メールアドレス確認", to: user.email_address
   end
+
+  def update_email_address(user)
+    @user = user
+    mail subject: "メールアドレス更新", to: user.email_address
+  end
 end

@@ -1,0 +1,27 @@
+<%= render "shared/message/error_messages", resource: user %>
+
+<div>
+  <%= form.label :name, class: "app-form-label" %>
+  <%= form.text_field :name, autofocus: true, autocomplete: "name", class: "app-form-input" %>
+  <%= app_field_error(form, :name) %>
+</div>
+
+<div class="my-3">
+  <%= form.label :email_address, class: "app-form-label" %>
+  <div>
+    <%= user.email_address %>
+  </div>
+</div>
+
+<div class="my-3">
+  <%= form.label :password, class: "app-form-label" %>
+  <div class="text-sm text-gray-500">空にすると更新されません。</div>
+  <%= form.password_field :password, autocomplete: "new-password", class: "app-form-input" %>
+  <%= app_field_error(form, :password) %>
+</div>
+
+<div class="my-3">
+  <%= form.label :password_confirmation, class: "app-form-label" %>
+  <%= form.password_field :password_confirmation, autocomplete: "new-password", class: "app-form-input" %>
+  <%= app_field_error(form, :password_confirmation) %>
+</div>

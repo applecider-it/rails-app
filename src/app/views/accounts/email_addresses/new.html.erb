@@ -1,0 +1,17 @@
+<% breadcrumb :new_account_email_address %>
+
+<div class="app-container-normal">
+  <h2 class="app-h2">メールアドレス更新</h2>
+
+  <%= form_with model: @user, url: account_email_addresses_path, scope: :user, method: :post do |form| %>
+    <div>
+      <%= form.label :unconfirmed_email_address, class: "app-form-label" %>
+      <%= form.text_field :unconfirmed_email_address, autofocus: true, class: "app-form-input" %>
+      <%= app_field_error(form, :unconfirmed_email_address) %>
+    </div>
+
+    <div class="my-7">
+      <%= form.submit t("app.texts.commit"), class: "app-btn-primary w-40" %>
+    </div>
+  <% end %>
+</div>

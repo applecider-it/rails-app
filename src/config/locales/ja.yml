@@ -38,6 +38,7 @@ ja:
       logged_in: "ログインしました。"
       confirmed: "確認しました。"
       created_and_confirmation: "作成しました。送信されたメールのリンクをクリックして、アカウントを有効にしてください。"
+      email_address_update_and_confirm: "送信されたメールのリンクをクリックして、メールアドレスを有効にしてください。"
     # エラー
     errors:
       confirmation_error: "アカウントが有効になっていません。確認用メールアドレスの再送は、下記の「メールアドレス確認」から行えます。"
@@ -124,6 +125,7 @@ ja:
         password: "パスワード"
         password_confirmation: "パスワードの確認"
         confirmed_at: "メールアドレス確認日時"
+        unconfirmed_email_address: "新しいメールアドレス"
       user_tweet:
         content: "投稿内容"
       stored_file:

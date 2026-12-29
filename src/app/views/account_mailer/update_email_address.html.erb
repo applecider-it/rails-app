@@ -1,0 +1,5 @@
+<p>
+  <%= link_to "こちらのメールアドレス更新ページ", edit_account_email_address_url(@user.email_address_token) %>から、メールアドレス更新できます。
+
+  このリンクの有効期限は<%= distance_of_time_in_words(0, @user.email_address_token_expires_in) %>です。
+</p>
