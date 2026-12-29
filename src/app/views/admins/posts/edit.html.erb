@@ -1,10 +1,14 @@
 <% breadcrumb :edit_admin_post, @post %>
 
+<script type="module">
+  const key = "<%= "post:#{@post.id}" %>";
+  window.App.funcs.setupLock(key);
+</script>
 <div class="app-admin-container-normal">
   <h2 class="app-admin-h2"><%= t("app.texts.update_any", name: Post.model_name.human) %></h2>
 
   <script type="module">
-      window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+    window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
   </script>
   <%= form_with(model: @post, url: admin_post_path(@post), scope: :post, id: "edit-form") do |form| %>
     <%= render "form", form: form, post: @post %>
@@ -15,7 +19,7 @@
   <% end %>
 
   <script type="module">
-      window.App.funcs.checkFormChanges(document.getElementById('delete-form'), {'clearOnly': true});
+    window.App.funcs.checkFormChanges(document.getElementById('delete-form'), {'clearOnly': true});
   </script>
   <div class="mt-20">
     <%= button_to t("app.texts.destroy"), admin_post_path(@post), method: :delete,
