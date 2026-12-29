@@ -11,8 +11,8 @@ class DevelopmentServices::JobService
   # 開始
   def start_job(user)
     ret = check_job(user)
-    if ret[:start]
-      set_percent(user, 0)
+    if ret[:can_begin]
+      set_state(user, :begin)
 
       SampleJob.perform_later(user)
 
@@ -26,11 +26,8 @@ class DevelopmentServices::JobService
   def check_job(user)
     json = Rails.cache.read(cache_key(user))
 
-    # 開始フラグ trueの場合は、開始していい状態
-    start = false
-    # 経過パーセント
-    # Jsonがないときは、0
-    percent = 0
+    info = nil
+    type = nil
 
     if json
       # Jsonがあるとき
@@ -42,12 +39,11 @@ class DevelopmentServices::JobService
 
       Rails.logger.info "状態確認用キャッシュ: #{data.inspect}"
 
-      percent = data["percent"]
+      type = data["type"]
+      info = data["info"]
 
-      # 100%以上になったら終了
-      if percent >= 100
+      if type == "end"
         delete_job(user)
-        start = true
       end
     else
       # Jsonがないとき
@@ -55,12 +51,13 @@ class DevelopmentServices::JobService
       # ジョブが起動していない
       # 状態確認用キャッシュだけ消えている
 
-      start = true
+      type = "none"
     end
 
     {
-      start: start,
-      percent: percent
+      info: info,
+      type: type,
+      can_begin: ["none", "end"].include?(type)
     }
   end
 
@@ -76,13 +73,13 @@ class DevelopmentServices::JobService
     
     process_service = ProcessService.new(
       user,
-      ->(percent) { set_percent(user, percent) }
+      ->(info) { set_state(user, :process, info) }
     )
 
     process_service.start_process
 
     Rails.logger.info "処理を終了しました"
-    set_percent(user, 100)
+    set_state(user, :end)
   end
 
   # 削除
@@ -91,9 +88,10 @@ class DevelopmentServices::JobService
   end
 
   # パーセント更新
-  private def set_percent(user, percent)
+  private def set_state(user, type, info = nil)
     Rails.cache.write(cache_key(user), {
-      percent: percent
+      type: type,
+      info: info
     }.to_json)
   end
 end

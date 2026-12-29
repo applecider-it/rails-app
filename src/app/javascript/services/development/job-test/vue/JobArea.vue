@@ -7,14 +7,14 @@ import { showToast, setIsLoading } from '@/services/ui/message';
 import { sendApi } from '@/services/api/http';
 
 const enable = ref(false);
-const percent = ref(0);
+const message = ref('');
 
 /** 開始 */
 const startJob = async () => {
   if (!enable.value) return;
 
   enable.value = false;
-  percent.value = 0;
+  message.value = '........';
 
   setIsLoading(true);
   const response = await sendStart();
@@ -38,13 +38,18 @@ const checkJob = async () => {
 
   console.log('result', result);
 
-  percent.value = result.percent;
-  enable.value = result.start;
+  enable.value = result.can_begin;
 
-  if (!result.start) {
+  if (result.type == 'process') {
+    message.value = `進捗: ${result.info.cursor} / ${result.info.total}`;
+  } else if (result.type == 'end') {
+    message.value = '';
+  }
+
+  if (!enable.value) {
     next();
   } else {
-    if (percent.value == 100) showToast('完了しました。');
+    if (result.type == 'end') showToast('完了しました。');
   }
 };
 
@@ -122,7 +127,7 @@ onMounted(() => {
       >
         Start
       </button>
-      <span>進捗率: {{ percent }}%</span>
+      <span>{{ message }}</span>
     </div>
 
     <div class="mt-5 space-x-2">

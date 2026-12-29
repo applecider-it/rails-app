@@ -192,7 +192,8 @@ class DevelopmentController < ApplicationController
   # Job動作確認 削除
   def job_test_delete
     job_service = DevelopmentServices::JobService.new
-    render json: job_service.delete_job(current_user)
+    job_service.delete_job(current_user)
+    render json: { status: true }
   end
 
   # アプリテスト

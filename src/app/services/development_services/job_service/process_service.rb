@@ -3,19 +3,22 @@
 # 開発者向けページのJobテストのジョブの実際のプロセスを管理
 class DevelopmentServices::JobService::ProcessService
   # コンストラクタ
-  def initialize(user, set_percent)
+  def initialize(user, set_state)
     @user = user
-    @set_percent = set_percent
+    @set_state = set_state
   end
 
   # 開始
   def start_process
     task_cnt = 10
     task_cnt.times do |i|
+      cursor = (i + 1)
       sleep 1
-      percent = (i + 1) * 100 / task_cnt
-      @set_percent.(percent)
-      Rails.logger.info "i: #{i}, percent: #{percent}, user.id: #{@user.id}"
+      @set_state.({
+        cursor: cursor,
+        total: task_cnt
+      })
+      Rails.logger.info "i: #{i}, #{cursor} / #{task_cnt}, user.id: #{@user.id}"
     end
   end
 end
