@@ -11,6 +11,6 @@ class AccountMailer < ApplicationMailer
 
   def update_email_address(user)
     @user = user
-    mail subject: "メールアドレス更新", to: user.email_address
+    mail subject: "メールアドレス更新", to: user.unconfirmed_email_address
   end
 end
