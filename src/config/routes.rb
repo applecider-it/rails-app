@@ -95,8 +95,8 @@ Rails.application.routes.draw do
   scope Rails.application.config.x.admin_path_prefix, as: "admin", module: "admins" do
     get "", to: "home#index"
 
-    post "lock", to: "home#lock"
-    post "unlock", to: "home#unlock"
+    post "form/lock", to: "home#lock"
+    post "form/unlock", to: "home#unlock"
 
     scope :account, module: :accounts, as: :account do
       # 認証
