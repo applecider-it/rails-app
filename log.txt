@@ -441,3 +441,10 @@ bin/rails g model AdminUserComment admin_user:references target_id:string conten
 
 bin/rails g migration AddActiveToPosts active:boolean
 
+
+-----------------------------------
+
+
+bundle update nokogiri --conservative
+
+
