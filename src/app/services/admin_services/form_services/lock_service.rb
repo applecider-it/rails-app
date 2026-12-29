@@ -22,7 +22,7 @@ class AdminServices::FormServices::LockService
       # キャッシュがある場合
 
       # ユーザーが同じ場合は更新
-      set_cache if data["id"] == @admin_user.id
+      set_cache if data[:id] == @admin_user.id
     else
       # キャッシュがない場合
 
@@ -43,7 +43,7 @@ class AdminServices::FormServices::LockService
       # キャッシュがある場合
 
       # ユーザー + トークンが同じ場合だけ削除
-      Rails.cache.delete(cache_key) if data["id"] == @admin_user.id && data["token"] == @token
+      Rails.cache.delete(cache_key) if data[:id] == @admin_user.id && data[:token] == @token
     end
 
     {
@@ -69,8 +69,8 @@ class AdminServices::FormServices::LockService
     json = Rails.cache.read(cache_key)
     return nil unless json
 
-    data = JSON.parse(json)
-    data["time"] = Time.zone.iso8601(data["time"])
+    data = JSON.parse(json, symbolize_names: true)
+    data[:time] = Time.zone.iso8601(data[:time])
 
     Rails.logger.info "lock:get: #{data.inspect}"
 
