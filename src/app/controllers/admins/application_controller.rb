@@ -22,7 +22,7 @@ class Admins::ApplicationController < ActionController::Base
 
   # ログイン中の管理者
   protected def current_admin_user
-    @app_admin_auth.current_user
+    @app_admin_auth.user
   end
 
   # 管理者ログイン必須にする

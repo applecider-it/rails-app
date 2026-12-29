@@ -11,7 +11,7 @@ class AuthServices::UserAuthService < AuthServices::BaseService
     set_session_key(:app_user)
   end
 
-  def find_valid_user(user_id)
+  protected def find_valid_user(user_id)
     User.kept.confirmed.find_by(id: user_id)
   end
 end

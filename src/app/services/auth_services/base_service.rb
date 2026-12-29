@@ -5,7 +5,7 @@
 # @fallback_path: リダイレクトパス
 # @login_path: ログインパス
 class AuthServices::BaseService
-  attr_reader :login_path
+  attr_reader :login_path, :user
 
   # セットアップ
   def setup(
@@ -30,11 +30,6 @@ class AuthServices::BaseService
   def set_session_key(session_key_prefix)
     @session_key_user_id = "#{session_key_prefix}_id"
     @session_key_after_login_path = "#{session_key_prefix}_after_login_path"
-  end
-
-  # ログイン中のユーザー
-  def current_user
-    @user
   end
 
   # ログイン確認をして、非ログイン時には、ログインパスを返す
@@ -97,7 +92,7 @@ class AuthServices::BaseService
 
   # abstractメソッド
   # 有効なユーザーを返す。ない場合はnilを返す。
-  def find_valid_user(user_id)
+  protected def find_valid_user(user_id)
     raise NotImplementedError, "#{self.class}##{__method__} を実装してください"
   end
 end

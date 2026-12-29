@@ -11,7 +11,7 @@ class AuthServices::AdminUserAuthService < AuthServices::BaseService
     set_session_key(:app_admin_user)
   end
 
-  def find_valid_user(user_id)
+  protected def find_valid_user(user_id)
     AdminUser.kept.find_by(id: user_id)
   end
 end

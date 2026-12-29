@@ -20,7 +20,7 @@ class ApplicationController < ActionController::Base
 
   # ログイン中のユーザー
   protected def current_user
-    @app_auth.current_user
+    @app_auth.user
   end
 
   # ユーザーログイン必須にする
