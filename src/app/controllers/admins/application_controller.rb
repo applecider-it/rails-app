@@ -24,7 +24,7 @@ class Admins::ApplicationController < ActionController::Base
   end
 
   # ログイン中の管理者
-  def current_admin_user
+  protected def current_admin_user
     @app_admin_auth.current_user
   end
 

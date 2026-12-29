@@ -23,7 +23,7 @@ class ApplicationController < ActionController::Base
   end
 
   # ログイン中のユーザー
-  def current_user
+  protected def current_user
     @app_auth.current_user
   end
 
