@@ -3,7 +3,11 @@
 one:
   title: MyString
   body: MyText
+  active: true
+  published_at: 2000-01-01
 
 two:
   title: MyString
   body: MyText
+  active: true
+  published_at: 2000-01-01
