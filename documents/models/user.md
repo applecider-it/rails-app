@@ -13,3 +13,4 @@
 | name | 名前 | string |  |
 | provider | 認証プロバイダー | string | Omniauth用 |
 | uid | 認証UID | string | Omniauth用 |
+| unconfirmed_email_address | 新しいメールアドレス | string | 未確定状態のメールアドレス<br />確定後はnull |
