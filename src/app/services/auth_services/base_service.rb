@@ -27,7 +27,7 @@ class AuthServices::BaseService
   end
 
   # セッションキーの設定
-  def set_session_key(session_key_prefix)
+  protected def set_session_key(session_key_prefix)
     @session_key_user_id = "#{session_key_prefix}_id"
     @session_key_after_login_path = "#{session_key_prefix}_after_login_path"
   end
