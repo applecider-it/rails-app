@@ -7,9 +7,23 @@ class AdminServices::PostServices::CsvService
   # CSV生成
   def generate_csv(posts)
     csv = CSV.generate(headers: true) do |csv|
-      csv << %w[ID タイトル 内容 作成日時]
+      csv << [
+        Post.human_attribute_name(:id),
+        Post.human_attribute_name(:title),
+        Post.human_attribute_name(:body),
+        Post.human_attribute_name(:active),
+        Post.human_attribute_name(:published_at),
+        Post.human_attribute_name(:created_at)
+      ]
       posts.each do |post|
-        csv << [ post.id, post.title, post.body, I18n.l(post.created_at, format: :long) ]
+        csv << [
+          post.id,
+          post.title,
+          post.body,
+          post.active,
+          post.published_at ? I18n.l(post.published_at, format: :long) : nil,
+          I18n.l(post.created_at, format: :long)
+        ]
       end
     end
 
