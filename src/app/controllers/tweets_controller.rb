@@ -1,4 +1,4 @@
-# JSツイート管理コントローラー
+# ツイート管理コントローラー
 #
 # ドキュメント
 # /documents/features/tweet.md

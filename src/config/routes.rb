@@ -23,11 +23,11 @@ Rails.application.routes.draw do
     get "google/failure", to: "omniauth_sessions#failure"
   end
 
-  # チャット (Pusher)
+  # チャット
   get "/chat", to: "chat#top", as: :chat
   post "chat/store"
 
-  # ツイート (JS)
+  # ツイート
   get "/tweet", to: "tweets#top", as: :tweet
   resources :tweets, only: [ :index, :create, :destroy, :update ]
 
@@ -58,7 +58,8 @@ Rails.application.routes.draw do
 
   # 開発者向けページ
   #
-  # 運用時には、消さないとまずい機能もあるので注意
+  # productionでも確認したいので、条件分岐は付けていない。
+  # 運用時には、消さないとまずい機能もあるので注意。
   get "development/index"
   get "development/ruby_test"
   get "development/view_test"

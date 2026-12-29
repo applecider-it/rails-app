@@ -1,4 +1,4 @@
-# チャットコントローラー (Pusher)
+# チャットコントローラー
 #
 # ドキュメント
 # /documents/features/chat.md
