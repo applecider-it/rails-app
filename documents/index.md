@@ -9,6 +9,7 @@
 - [認証機能](./features/auth.md)
 - [ツイート機能](./features/tweet.md)
 - [チャット機能](./features/chat.md)
+- [排他制御](./features/lock.md)
 
 ## モデル
 

@@ -54,7 +54,7 @@ class AdminServices::FormServices::LockService
       id: @admin_user.id,
       name: @admin_user.name
     }
-    Rails.cache.write(cache_key, data.to_json, expires_in: 30.minute)
+    Rails.cache.write(cache_key, data.to_json, expires_in: 120.minute)
   end
 
   # キャッシュ取得
