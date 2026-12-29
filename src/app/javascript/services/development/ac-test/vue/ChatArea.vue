@@ -62,7 +62,7 @@ const onMessage = (data: any) => {
       showToast(`${user.name}さんが、入室しました。`);
       sendStay();
     }
-  } else if (data.type === 'unsubscribed') {  // 自分を含めて接続時
+  } else if (data.type === 'unsubscribed') {  // 自分を含めて切断時
     if (data.data.id !== curretUser.id) {
       const user = data.data as ChatUser;
       userList.value = userList.value.filter((u) => u.id !== user.id);
