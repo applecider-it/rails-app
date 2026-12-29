@@ -57,7 +57,7 @@ class DevelopmentServices::JobService
     {
       info: info,
       type: type,
-      can_begin: ["none", "end"].include?(type)
+      can_begin: [ "none", "end" ].include?(type)
     }
   end
 
@@ -70,7 +70,7 @@ class DevelopmentServices::JobService
     Rails.logger.info "ユーザー: #{user.id}"
 
     # return # 中断テスト用
-    
+
     process_service = ProcessService.new(
       user,
       ->(info) { set_state(user, :process, info) }
@@ -88,7 +88,7 @@ class DevelopmentServices::JobService
   end
 
   # 状態更新
-  # 
+  #
   # type: begin, process, end
   private def set_state(user, type, info = nil)
     Rails.cache.write(cache_key(user), {
