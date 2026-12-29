@@ -130,9 +130,7 @@ Rails.application.routes.draw do
     end
 
     # 管理者コメント
-    resources :admin_user_comments, only: [ :create, :destroy, :update ] do
-      get :list, on: :collection
-    end
+    resources :admin_user_comments, only: [ :index, :create, :destroy, :update ]
 
     # 開発者向けページ
     get "development/index"

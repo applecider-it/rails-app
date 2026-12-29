@@ -5,7 +5,7 @@ class Admins::AdminUserCommentsController < Admins::ApplicationController
   wrap_parameters false
 
   # 一覧取得
-  def list
+  def index
     list_service = AdminServices::AdminUserCommentServices::ListService.new
     json_service = AdminServices::AdminUserCommentServices::JsonService.new
 

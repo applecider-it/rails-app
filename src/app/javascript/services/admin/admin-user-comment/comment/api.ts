@@ -13,7 +13,7 @@ export async function sendComment(target_id: string, content: string) {
 
 /** 一覧取得 */
 export async function getList(target_id: string, page: number) {
-  const response = await sendApi('GET', `${prefix}/admin_user_comments/list`, {
+  const response = await sendApi('GET', `${prefix}/admin_user_comments`, {
     page,
     target_id,
   });
