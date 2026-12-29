@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
-# 開発者向けページのJobテスト管理
+# 開発者向けページのJobテストの制御を管理
+#
+# ジョブの状態はキャッシュを使い管理。
+# ジョブが落ちたときは、キャッシュだけ残り制御不能になるので、削除する仕組みも必要。
 class DevelopmentServices::JobService
   # 状態確認用キャッシュのキー
   def cache_key(user) = "DevelopmentServices::JobService::#{user.id}"
@@ -62,22 +65,21 @@ class DevelopmentServices::JobService
   end
 
   # ジョブの実行
+  #
+  # ジョブがシステムから実行されたときに動作する処理
   def perform(user)
-    percent = 0
-    task_cnt = 10
-
     Rails.logger.info "処理を開始しました"
 
     Rails.logger.info "ユーザー: #{user.id}"
 
-    task_cnt.times do |i|
-      sleep 1
-      percent = (i + 1) * 100 / task_cnt
-      set_percent(user, percent)
-      Rails.logger.info "i: #{i}, percent: #{percent}"
+    # return # 中断テスト用
+    
+    process_service = ProcessService.new(
+      user,
+      ->(percent) { set_percent(user, percent) }
+    )
 
-      # return # 中断テスト用
-    end
+    process_service.start_process
 
     Rails.logger.info "処理を終了しました"
     set_percent(user, 100)
