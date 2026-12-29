@@ -43,13 +43,12 @@ const checkJob = async () => {
   if (result.type == 'process') {
     message.value = `進捗: ${result.info.cursor} / ${result.info.total}`;
   } else if (result.type == 'end') {
-    message.value = '';
+    message.value = '完了しました。';
+    showToast('完了しました。');
   }
 
   if (!enable.value) {
     next();
-  } else {
-    if (result.type == 'end') showToast('完了しました。');
   }
 };
 

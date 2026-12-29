@@ -87,7 +87,9 @@ class DevelopmentServices::JobService
     Rails.cache.delete(cache_key(user))
   end
 
-  # パーセント更新
+  # 状態更新
+  # 
+  # type: begin, process, end
   private def set_state(user, type, info = nil)
     Rails.cache.write(cache_key(user), {
       type: type,
