@@ -36,7 +36,7 @@ class Accounts::UsersController < ApplicationController
   def update
     edit_service = UserServices::EditService.new
 
-    work_params = user_params
+    work_params = user_params_update
 
     edit_service.update_params(work_params)
 
@@ -69,6 +69,9 @@ class Accounts::UsersController < ApplicationController
 
   # 変更可能な項目だけを絞り込む
   private def user_params
+    params.expect(user: [ :name, :email_address, :password, :password_confirmation ])
+  end
+  private def user_params_update
     params.expect(user: [ :name, :password, :password_confirmation ])
   end
 end
