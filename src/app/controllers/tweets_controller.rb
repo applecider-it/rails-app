@@ -7,11 +7,12 @@ class TweetsController < ApplicationController
   before_action :set_tweet, only: %i[ update destroy ]
   wrap_parameters false
 
-  def index
+  # ツイート画面
+  def top
   end
 
   # 一覧取得
-  def list
+  def index
     list_service = TweetServices::ListService.new
     json_service = TweetServices::JsonService.new
 

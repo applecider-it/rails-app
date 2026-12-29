@@ -10,7 +10,7 @@ export async function sendTweet(content: string) {
 
 /** 一覧取得 */
 export async function getList(page: number, keyword: string) {
-  const response = await sendApi('GET', '/tweets/list', { page, keyword });
+  const response = await sendApi('GET', '/tweets', { page, keyword });
 
   return response;
 }
