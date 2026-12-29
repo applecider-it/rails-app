@@ -24,7 +24,7 @@ Rails.application.routes.draw do
   end
 
   # チャット (Pusher)
-  get "chat/index"
+  get "/chat", to: "chat#top", as: :chat
   post "chat/store"
 
   # ツイート (JS)

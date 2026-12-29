@@ -6,7 +6,7 @@ class ChatController < ApplicationController
   before_action :authenticate_user!
 
   # チャット画面
-  def index
+  def top
     room_service = ChatServices::RoomService.new
 
     room = params[:room]
