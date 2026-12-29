@@ -49,6 +49,7 @@ export function useUpdate(
   const setUpdate = async (tweet: Tweet) => {
     selectedId.value = tweet.id;
     content.value = tweet.content;
+    errors.value = {};
 
     // フォーカス
     await nextTick();

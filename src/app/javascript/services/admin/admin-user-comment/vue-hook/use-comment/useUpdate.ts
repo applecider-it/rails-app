@@ -51,6 +51,7 @@ export function useUpdate(
   const setUpdate = async (comment: Comment) => {
     selectedId.value = comment.id;
     content.value = comment.content;
+    errors.value = {};
 
     // フォーカス
     await nextTick();
