@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { showToast } from '@/services/ui/message';
+import { showToast, setIsLoading } from '@/services/ui/message';
 
 /** Zipcloud API のレスポンス型定義 */
 interface ZipcloudResult {
@@ -42,7 +42,7 @@ export const setupPostalCodeSearch = async (
 ) => {
   btnEl.addEventListener('click', async () => {
     const result = await fetchAddressByPostalCode(postalCodeEl.value);
- 
+
     if (result.success) {
       if (result.data) {
         prefectureEl.value = result.data.prefcode;
@@ -70,10 +70,12 @@ const fetchAddressByPostalCode = async (
   }
 
   try {
+    setIsLoading(true);
     const response = await axios.get<ZipcloudResponse>(
       'https://zipcloud.ibsnet.co.jp/api/search',
       {
         params: { zipcode: postalCode },
+        timeout: 3000,
       },
     );
 
@@ -92,7 +94,14 @@ const fetchAddressByPostalCode = async (
   } catch (error) {
     console.error(error);
 
-    result.message = '通信エラーが発生しました。';
+    if (axios.isAxiosError(error) && error.code === 'ECONNABORTED') {
+      result.message =
+        '住所検索がタイムアウトしました。住所を手入力してください。';
+    } else {
+      result.message = '通信エラーが発生しました。';
+    }
     return result;
+  } finally {
+    setIsLoading(false);
   }
 };
