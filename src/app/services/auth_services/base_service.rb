@@ -1,21 +1,18 @@
 # 認証管理
-class AuthServices::AuthService
+#
+# 継承先で定義が必要な変数
+#
+# @fallback_path: リダイレクトパス
+# @login_path: ログインパス
+class AuthServices::BaseService
   attr_reader :login_path
 
-  # コンストラクタ
-  def initialize(
-    model:,
+  # セットアップ
+  def setup(
     session:,
     request_path:,
-    request_method:,
-    fallback_path:,
-    login_path:,
-    session_key_prefix:,
-    use_confirm: false
+    request_method:
   )
-    # 利用するモデル User or AdminUser
-    @model = model
-
     # コントローラーセッション
     @controller_session = session
 
@@ -23,20 +20,16 @@ class AuthServices::AuthService
     @request_path = request_path
     @request_method = request_method
 
-    # URL情報
-    @fallback_path = fallback_path
-    @login_path = login_path
-
-    # セッションキー生成
-    @session_key_user_id = "#{session_key_prefix}_id"
-    @session_key_after_login_path = "#{session_key_prefix}_after_login_path"
-
-    @use_confirm = use_confirm
-
     @user = find_user_from_session
 
     # ユーザーが無効になった時に、ログイン状態の場合はログアウトする
     logout unless @user
+  end
+
+  # セッションキーの設定
+  def set_session_key(session_key_prefix)
+    @session_key_user_id = "#{session_key_prefix}_id"
+    @session_key_after_login_path = "#{session_key_prefix}_after_login_path"
   end
 
   # ログイン中のユーザー
@@ -99,10 +92,12 @@ class AuthServices::AuthService
 
     user_id = @controller_session[@session_key_user_id]
 
-    user = @model.kept
-    # 確認スコープが必要な時は付ける
-    user = user.confirmed if @use_confirm
+    find_valid_user(user_id)
+  end
 
-    user.find_by(id: user_id)
+  # abstractメソッド
+  # 有効なユーザーを返す。ない場合はnilを返す。
+  def find_valid_user(user_id)
+    raise NotImplementedError, "#{self.class}##{__method__} を実装してください"
   end
 end
