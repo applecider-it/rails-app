@@ -165,6 +165,7 @@ bin/rails db:test:prepare test test:system
 
 
 test:systemは、JSフレームワークを操作すると、動くときと動かないときがあるので、無理そう。
+入力で躓くことがある
 
 
 JS
