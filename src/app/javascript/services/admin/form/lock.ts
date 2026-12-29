@@ -24,16 +24,16 @@ export function setupLock(key: string) {
 
     const result = response.data;
 
-    if (result.exists) {
+    if (result.data) {
       if (currentAdminUser.id === result.data.id) {
         enableHide = true;
       } else {
         const text =
           '他の人が作業中です。続行しますか？' +
-          '\n' +
-          `作業開始日時: ${dateFormatByStr(result.data.time, 'time-long')}` +
-          '\n' +
+          '\n\n' +
           `作業者: ${result.data.name}` +
+          '\n' +
+          `アクセス日時: ${dateFormatByStr(result.data.time, 'time-long')}` +
           '\n';
         if (!confirm(text)) {
           history.back();

@@ -6,14 +6,14 @@ class Admins::HomeController < Admins::ApplicationController
   end
 
   def lock
-    lock_service = AdminServices::FormServices::LockService.new
+    lock_service = AdminServices::FormServices::LockService.new(current_admin_user, params["key"])
 
-    render json: lock_service.lock(current_admin_user, params["key"])
+    render json: lock_service.lock
   end
 
   def unlock
-    lock_service = AdminServices::FormServices::LockService.new
+    lock_service = AdminServices::FormServices::LockService.new(current_admin_user, params["key"])
 
-    render json: lock_service.unlock(current_admin_user, params["key"])
+    render json: lock_service.unlock
   end
 end
