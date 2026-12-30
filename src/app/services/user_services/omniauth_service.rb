@@ -27,7 +27,7 @@ class UserServices::OmniauthService
     user.email_address = email
     user.name = auth.info.name.present? ? auth.info.name : "新規ユーザー"
 
-    # 安全なランダムな文字列（20文字）を生成
+    # 安全なランダムな文字列（32文字）を生成
     user.password = SecureRandom.base58(32)
 
     user.confirm
