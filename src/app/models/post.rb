@@ -33,8 +33,11 @@ class Post < ApplicationRecord
 
   # 一覧用テキスト
   def excerpt(length:)
+    # 本文を文字列にして（nilなら空文字）、HTMLタグを除去する
     text = ActionController::Base.helpers.strip_tags(body.to_s)
+    # &amp; などの文字参照を元の文字に戻し、連続する空白や改行を1つの半角スペースにまとめる
     text = CGI.unescapeHTML(text).squish
+    # 指定の文字数（末尾の「...」を含む）に切り詰めて返す
     text.truncate(length)
   end
 end

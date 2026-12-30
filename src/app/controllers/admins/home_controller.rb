@@ -5,6 +5,7 @@ class Admins::HomeController < Admins::ApplicationController
   def index
   end
 
+  # ロック処理
   def lock
     lock_service = AdminServices::FormServices::LockService.new(
       current_admin_user,
@@ -15,6 +16,7 @@ class Admins::HomeController < Admins::ApplicationController
     render json: lock_service.lock
   end
 
+  # アンロック処理
   def unlock
     # sleep 3 # リロード時にlock -> unlockになった場合の、動作確認用
 
