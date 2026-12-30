@@ -14,14 +14,14 @@ class Admins::Accounts::SessionsController < Admins::ApplicationController
 
   # ログイン処理
   def create
-    admin_services = AdminServices::AdminUserServices::AuthService.new
+    store_service = AdminServices::AdminUserServices::OperationHistoryServices::StoreService.new
 
     if admin_user = AdminUser.kept.authenticate_by(params.permit(:email_address, :password))
       # ログインが通った時
 
       @app_admin_auth.login admin_user
 
-      admin_services.after_login(admin_user, request)
+      store_service.after_login(admin_user, request)
 
       redirect_to @app_admin_auth.after_login_path, notice: t("app.messages.logged_in")
     else
@@ -34,13 +34,13 @@ class Admins::Accounts::SessionsController < Admins::ApplicationController
 
   # ログアウト処理
   def destroy
-    admin_services = AdminServices::AdminUserServices::AuthService.new
+    store_service = AdminServices::AdminUserServices::OperationHistoryServices::StoreService.new
 
     admin_user = current_admin_user
 
     @app_admin_auth.logout
 
-    admin_services.after_logout(admin_user, request)
+    store_service.after_logout(admin_user, request)
 
     redirect_to new_admin_account_session_path, status: :see_other
   end
