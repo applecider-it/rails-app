@@ -7,8 +7,8 @@ class ChatControllerTest < ActionDispatch::IntegrationTest
     sign_in_as @user
   end
 
-  test "should get index" do
-    get chat_index_url
+  test "should get top" do
+    get chat_url
     assert_response :success
   end
 end
