@@ -164,7 +164,7 @@ ja:
               last_superuser: "%{attribute}は最後の1人のため外せません"
               loginuser_deactivation: "ログイン中のユーザーは、%{attribute}の無効化はできません"
             base:
-              last_superuser_deactivation: "最後のスーパーユーザーは無効化できません"
+              discard_last_superuser: "最後のスーパーユーザーは削除できません"
   # アクティブモデル用（フォームモデル）
   activemodel:
     attributes:

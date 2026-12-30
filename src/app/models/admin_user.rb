@@ -21,7 +21,7 @@ class AdminUser < ApplicationRecord
   # パスワードリセットの時だけ入力チェック
   validates :password, :password_confirmation, presence: true, on: :password_reset
 
-  before_discard :before_discard_proccess
+  before_discard :stop_discard_last_superuser
 
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
@@ -42,12 +42,11 @@ class AdminUser < ApplicationRecord
     errors.add(:superuser, :last_superuser)
   end
 
-  # 論理削除前処理
-  private def before_discard_proccess
-    # 最後のスーパーユーザーは無効化・削除できない
+  # 最後のスーパーユーザーは削除できないようにする
+  private def stop_discard_last_superuser
     return unless last_superuser?
 
-    errors.add(:base, :last_superuser_deactivation)
+    errors.add(:base, :discard_last_superuser)
     throw :abort
   end
 
