@@ -15,7 +15,7 @@
         <td><%= operation_history.id %></td>
         <td><%= operation_history.operation_type_label %></td>
         <td><%= operation_history.ip_address %></td>
-        <td><div class="max-w-[30rem] truncate" title="<%= operation_history.user_agent %>"><%= operation_history.user_agent %></div></td>
+        <td><div class="max-w-120 truncate" title="<%= operation_history.user_agent %>"><%= operation_history.user_agent %></div></td>
         <td><%= l(operation_history.created_at, format: :long) %></td>
       </tr>
       <% end %>
