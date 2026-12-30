@@ -127,7 +127,7 @@ Railsのオートロードは、危なっかしいので、事故を減らすた
 
 例：
 
-```
+```css
 app-btn-primary
 ```
 
@@ -137,7 +137,7 @@ app-btn-primary
 
 例：
 
-```
+```ruby
 app_field_error
 ```
 
@@ -149,7 +149,7 @@ app_field_error
 
 例：
 
-```
+```ruby
 app_admin_require_superuser!
 
 @app_admin_auth
@@ -161,7 +161,7 @@ app_admin_require_superuser!
 
 例：
 
-```
+```ruby
 authenticate_user!
 ```
 
@@ -183,6 +183,16 @@ app-layout-header: アプリケーション用ヘッダー
 
 app-container-common: 共通のコンテナ
 
+## 独自言語情報
+
+`app.`がプレフィックス
+
+例：
+
+```ruby
+t("app.messages.updated")
+```
+
 ## 独自コマンド
 
 `myapp:`がプレフィックス
@@ -197,10 +207,10 @@ app:をプレフィックスにしたかったけど、rails側で利用して�
 
 ### アプリケーション用のJSオブジェクトを利用する
 
-```
+```javascript
 window.App
 
-window.App.funcs <- Viewから直接利用したい関数を登録する
+window.App.funcs // <- Viewから直接利用したい関数を登録する
 ```
 
 直接JSで、ViteとViewの橋渡しをする。
