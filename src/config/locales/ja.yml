@@ -50,6 +50,7 @@ ja:
       input_error: "入力してください。"
       rate_limit_error: "試行回数が上限に達しました。時間を置いてから、再度試してください。"
       invalid_user: "無効なユーザーです。"
+      email_exists: "同じメールアドレスで登録されています。"
     # 各種データ
     data:
       # 都道府県データ
