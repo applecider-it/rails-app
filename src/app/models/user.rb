@@ -10,7 +10,7 @@ class User < ApplicationRecord
 
   has_many :tweets, class_name: "UserTweet"
 
-  before_discard :before_discard_proccess
+  before_discard :discard_relations
 
   validates :name, presence: true
   validates :email_address,
@@ -86,11 +86,8 @@ class User < ApplicationRecord
     self.unconfirmed_email_address = nil
   end
 
-  # 論理削除前処理
-  private def before_discard_proccess
-    # 関連テーブル全てを高速に削除
-
-    # ツイートは論理削除
+  # 関連テーブル全てを高速に削除
+  private def discard_relations
     tweets.kept.update_all(discarded_at: Time.current)
   end
 
