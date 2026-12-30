@@ -48,7 +48,7 @@ class Accounts::EmailAddressesController < ApplicationController
 
   # トークンからユーザー設定
   private def set_user_by_token
-    @user = User.kept.confirmed.find_by_email_address_token!(params[:token])
+    @user = User.kept.confirmed.find_by_token_for!(:email_address, params[:token])
   rescue ActiveSupport::MessageVerifier::InvalidSignature
     redirect_to new_account_email_address_path, alert: t("app.errors.email_address_token_error")
   end

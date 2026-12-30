@@ -3,6 +3,9 @@
 
   <%= form_with model: @user, url: account_email_address_path(params[:token]), method: :put do |form| %>
     <div>
+      メールアドレス更新を確定させてもいいですか？
+    </div>
+    <div class="my-7">
       <%= @user.email_address %> -> <%= @user.unconfirmed_email_address %>
       <%= app_field_error(form, :email_address) %>
     </div>

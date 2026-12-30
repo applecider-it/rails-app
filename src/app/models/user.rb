@@ -43,17 +43,11 @@ class User < ApplicationRecord
 
   # メールアドレス更新トークンの有効期限
   def self.email_address_token_expires_in = 24.hours
-  # メールアドレス更新トークンの有効期限（インスタンスから参照できるようにしている）
-  def email_address_token_expires_in = self.class.email_address_token_expires_in
   # メールアドレス更新トークンの設定
   generates_token_for :email_address, expires_in: email_address_token_expires_in do
     # この値が変わるとトークンは無効になる
     [ email_address, unconfirmed_email_address ]
   end
-  # メールアドレス更新トークン
-  def email_address_token = generate_token_for(:email_address)
-  # メールアドレス更新トークンから探す
-  def self.find_by_email_address_token!(token) = find_by_token_for!(:email_address, token)
 
   # キーワード検索用スコープ
   scope :search_by_keyword, ->(keyword) {
