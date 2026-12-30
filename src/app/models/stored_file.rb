@@ -17,7 +17,7 @@ class StoredFile < ApplicationRecord
 
     pattern = "%#{sanitize_sql_like(keyword)}%"
 
-    left_joins(file_attachment: :blob)
+    left_joins(:file_blob)
       .where(
         "stored_files.title LIKE :q OR stored_files.description LIKE :q OR active_storage_blobs.filename LIKE :q",
         q: pattern
