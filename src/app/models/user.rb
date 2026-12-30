@@ -33,17 +33,11 @@ class User < ApplicationRecord
 
   # メールアドレス確認トークンの有効期限
   def self.email_confirmation_token_expires_in = 24.hours
-  # メールアドレス確認トークンの有効期限（インスタンスから参照できるようにしている）
-  def email_confirmation_token_expires_in = self.class.email_confirmation_token_expires_in
   # メールアドレス確認トークンの設定
   generates_token_for :email_confirmation, expires_in: email_confirmation_token_expires_in do
     # この値が変わるとトークンは無効になる
     [ email_address, confirmed_at ]
   end
-  # メールアドレス確認トークン
-  def email_confirmation_token = generate_token_for(:email_confirmation)
-  # メールアドレス確認トークンから探す
-  def self.find_by_email_confirmation_token!(token) = find_by_token_for!(:email_confirmation, token)
 
   # メールアドレス更新トークン用関連
 

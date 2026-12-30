@@ -40,7 +40,7 @@ class Accounts::ConfirmationsController < ApplicationController
 
   # トークンからユーザー設定
   private def set_user_by_token
-    @user = User.kept.unconfirmed.find_by_email_confirmation_token!(params[:token])
+    @user = User.kept.unconfirmed.find_by_token_for!(:email_confirmation, params[:token])
   rescue ActiveSupport::MessageVerifier::InvalidSignature
     redirect_to new_account_confirmation_path, alert: t("app.errors.email_confirmation_token_error")
   end

@@ -6,6 +6,8 @@ class AccountMailer < ApplicationMailer
 
   def email_confirmation(user)
     @user = user
+    @url = edit_account_confirmation_url(@user.generate_token_for(:email_confirmation))
+    @expires_in = @user.class.email_confirmation_token_expires_in
     mail subject: "メールアドレス確認", to: user.email_address
   end
 
