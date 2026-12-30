@@ -4,6 +4,9 @@ class AccountMailer < ApplicationMailer
   def reset_password(user)
     @user = user
 
+    @url = edit_account_password_url(@user.password_reset_token)
+    @expires_in = @user.password_reset_token_expires_in
+
     mail subject: "パスワード再設定", to: user.email_address
   end
 
