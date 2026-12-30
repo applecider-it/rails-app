@@ -19,7 +19,7 @@ class Accounts::EmailAddressesController < ApplicationController
 
     if @user.valid?(:update_email_address)
       # エラーがないとき
-      
+
       @user.save!
 
       AccountMailer.update_email_address(@user).deliver_later!
