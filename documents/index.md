@@ -10,6 +10,7 @@
 - [ツイート機能](./features/tweet.md)
 - [チャット機能](./features/chat.md)
 - [排他制御](./features/lock.md)
+- [管理者コメント](./features/admin_comment.md)
 
 ## モデル
 
