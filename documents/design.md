@@ -18,15 +18,17 @@
 
 ## Rails設計概要
 
-ビジネスロジックは、カテゴリーごとにフォルダを分けたサービスクラスにまとめている。
+- ビジネスロジックは、カテゴリーごとにフォルダを分けたサービスクラスにまとめている。
 
-Javascript,CSSのビルド管理は、Vite。
+- Javascript,CSSのビルド管理は、Vite。
 
-CSS管理は、Tailwind。
+- CSS管理は、Tailwind。
 
-Viteで管理する部分では、Javascriptを使わないでTypeScriptだけ利用している。
+  - @applyの利用は最小限にしている。
 
-インタラクティブな部分は、Vueをアイランドアーキテクチャで利用している。
+- Viteで管理する部分では、Javascriptを使わないでTypeScriptだけ利用している。
+
+- インタラクティブな部分は、Vue（Composition API）をアイランドアーキテクチャで利用している。
 
 ## 通常のRails以外の構成
 
