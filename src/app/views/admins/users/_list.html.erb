@@ -5,6 +5,7 @@
         <th>ID</th>
         <th><%= User.human_attribute_name(:name) %></th>
         <th><%= User.human_attribute_name(:email_address) %></th>
+        <th><%= User.human_attribute_name(:provider) %></th>
         <th><%= User.human_attribute_name(:created_at) %></th>
         <th><%= User.human_attribute_name(:confirmed_at) %></th>
         <th><%= User.human_attribute_name(:discarded_at) %></th>
@@ -17,6 +18,7 @@
           <td><%= user.id %></td>
           <td><%= user.name %></td>
           <td><%= user.email_address %></td>
+          <td><%= user.provider %></td>
           <td><%= l(user.created_at, format: :long) %></td>
           <td><%= user.confirmed_at ? l(user.confirmed_at, format: :long) : '' %></td>
           <td><%= user.discarded_at ? l(user.discarded_at, format: :long) : '' %></td>
