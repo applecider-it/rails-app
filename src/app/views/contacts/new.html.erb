@@ -1,0 +1,30 @@
+<div class="app-container-normal">
+  <h2 class="app-h2">お問い合わせ</h2>
+
+  <%= form_with model: @contact_form, url: contact_path, scope: :contact do |form| %>
+    <%= render "shared/message/error_messages", resource: @contact_form %>
+
+    <div>
+      <%= form.label :name, class: "app-form-label" %>
+      <%= form.text_field :name, class: "app-form-input" %>
+      <%= app_field_error(form, :name) %>
+    </div>
+
+    <div class="my-3">
+      <%= form.label :email_address, class: "app-form-label" %>
+      <%= form.text_field :email_address, class: "app-form-input" %>
+      <%= app_field_error(form, :email_address) %>
+    </div>
+
+    <div class="my-3">
+      <%= form.label :message, class: "app-form-label" %>
+      <%= form.text_area :message, rows: 8, class: "app-form-input" %>
+      <%= app_field_error(form, :message) %>
+    </div>
+
+    <div class="my-3">
+      <%= form.submit "送信", class: "app-btn-primary w-40" %>
+    </div>
+  <% end %>
+  </div>
+</div>

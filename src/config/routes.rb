@@ -59,6 +59,9 @@ Rails.application.routes.draw do
   # 各種ページ
   get "content/:slug", to: "home#content", as: :content
 
+  # 問い合わせフォーム
+  resource :contact, only: %i[new create]
+
   # 開発者向けページ
   #
   # productionでも確認したいので、条件分岐は付けていない。

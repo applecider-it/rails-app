@@ -8,6 +8,6 @@ class SampleMailer < ApplicationMailer
     @greeting = "Hi"
     @user = user
 
-    mail to: @user.email_address, subject: "サンプルメール"
+    mail to: @user.email_address
   end
 end
