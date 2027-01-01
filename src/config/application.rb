@@ -41,5 +41,8 @@ module Myapp
 
     # 管理画面のプレフィックス
     config.x.admin_path_prefix = "/admin_secret"
+
+    # お問い合わせの送信先メールアドレス
+    config.x.inquiry_email_address = "inquiry@example.com"
   end
 end
