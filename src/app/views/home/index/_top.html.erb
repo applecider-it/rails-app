@@ -15,11 +15,9 @@
       下のdevelopmentリンクから、開発者向けページに移動できます。
     </p>
 
-    <% if current_user %>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <%= link_to "お知らせ", info_path, class: primary_btn %>
-        <%= link_to "ブログ", posts_path, class: secondary_btn %>
-      </div>
-    <% end %>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <%= link_to "お知らせ", info_path, class: primary_btn %>
+      <%= link_to "ブログ", posts_path, class: secondary_btn %>
+    </div>
   </div>
 </section>
