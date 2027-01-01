@@ -23,6 +23,7 @@
   - [管理者操作履歴](./models/admin_user_operation_history.md)
   - [管理者コメント](./models/admin_user_comment.md)
 - [ブログ投稿](./models/post.md)
+- [問い合わせ](./models/inquiry.md)
 
 ## 追加した要素
 
@@ -42,7 +43,7 @@
     - 管理者管理
     - PWAのトップ画面
     - トップページ、静的ページの実装例
-    - 問い合わせフォーム
+    - 問い合わせ管理
   - その他
     - メディア機能
     - 地図、GPS
