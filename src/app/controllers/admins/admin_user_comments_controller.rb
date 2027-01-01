@@ -24,7 +24,6 @@ class Admins::AdminUserCommentsController < Admins::ApplicationController
   def create
     @comment = AdminUserComment.new(comment_params)
     @comment.admin_user = current_admin_user
-    @comment.target_id = params[:target_id]
 
     # sleep 1 # JS動作確認用
 
@@ -43,7 +42,7 @@ class Admins::AdminUserCommentsController < Admins::ApplicationController
 
   # 更新処理
   def update
-    @comment.assign_attributes(comment_params)
+    @comment.assign_attributes(comment_params_update)
 
     if @comment.valid?
       # エラーがないとき
@@ -77,6 +76,9 @@ class Admins::AdminUserCommentsController < Admins::ApplicationController
 
   # 変更可能な項目だけを絞り込む
   private def comment_params
+    params.permit(:content, :target_id)
+  end
+  private def comment_params_update
     params.permit(:content)
   end
 end
