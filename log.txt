@@ -456,3 +456,11 @@ bin/rails db:migrate
 
 
 bin/rails g model Contact user:references name:string email_address:string content:text
+
+-----------------------------------
+
+
+
+bundle update --conservative debug msgpack
+
+
