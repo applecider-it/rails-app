@@ -2,6 +2,10 @@
 <p><%= InquiryForm.human_attribute_name(:name) %>: <%= @inquiry.name %></p>
 <p><%= InquiryForm.human_attribute_name(:email_address) %>: <%= @inquiry.email_address %></p>
 
-<p><%= @inquiry.content %></p>
+<hr />
+
+<p style="white-space: pre-wrap;"><%= @inquiry.content %></p>
+
+<hr />
 
 <p>type: <%= @user ? "user: #{@user.id}" : "guest" %></p>

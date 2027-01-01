@@ -1,6 +1,10 @@
 <%= InquiryForm.human_attribute_name(:name) %>: <%= @inquiry.name %>
 <%= InquiryForm.human_attribute_name(:email_address) %>: <%= @inquiry.email_address %>
 
+----------------------------
+
 <%= @inquiry.content %>
+
+----------------------------
 
 type: <%= @user ? "user: #{@user.id}" : "guest" %>
