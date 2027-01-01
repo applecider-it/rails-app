@@ -3,8 +3,8 @@
 # 問い合わせモデル
 #
 # ドキュメント
-# /documents/models/contact.md
-class Contact < ApplicationRecord
+# /documents/models/inquiry.md
+class Inquiry < ApplicationRecord
   include Discard::Model
 
   belongs_to :user, optional: true
@@ -23,9 +23,9 @@ class Contact < ApplicationRecord
     return all if keyword.blank?
 
     search_columns = %w[
-      contacts.email_address
-      contacts.name
-      contacts.content
+      inquiries.email_address
+      inquiries.name
+      inquiries.content
       users.email_address
       users.name
     ].freeze
@@ -38,7 +38,7 @@ class Contact < ApplicationRecord
 
   # ステータスのハッシュ
   def self.status_labels
-    statuses.keys.index_with { |key| I18n.t("app.models.contact.statuses.#{key}") }
+    statuses.keys.index_with { |key| I18n.t("app.models.inquiry.statuses.#{key}") }
   end
 
   # 有効な名前
@@ -53,6 +53,6 @@ class Contact < ApplicationRecord
 
   # 表示用のラベル
   def status_label
-    I18n.t("app.models.contact.statuses.#{status}")
+    I18n.t("app.models.inquiry.statuses.#{status}")
   end
 end

@@ -113,12 +113,12 @@ crumb :admin_admin_user_operation_histories do |admin_user|
 end
 
 # 問い合わせ一覧
-crumb :admin_contacts do
-  link "問い合わせ", admin_contacts_path
+crumb :admin_inquiries do
+  link "問い合わせ", admin_inquiries_path
 end
 
 # 問い合わせ編集
-crumb :edit_admin_contact do |contact|
-  link contact.valid_name, edit_admin_contact_path(contact)
-  parent :admin_contacts
+crumb :edit_admin_inquiry do |inquiry|
+  link inquiry.valid_name, edit_admin_inquiry_path(inquiry)
+  parent :admin_inquiries
 end

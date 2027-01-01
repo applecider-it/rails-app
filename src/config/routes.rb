@@ -60,7 +60,7 @@ Rails.application.routes.draw do
   get "content/:slug", to: "home#content", as: :content
 
   # 問い合わせフォーム
-  resource :contact, only: %i[new create]
+  resource :inquiry, only: %i[new create]
 
   # 開発者向けページ
   #
@@ -143,7 +143,7 @@ Rails.application.routes.draw do
     resources :admin_user_comments, only: [ :index, :create, :destroy, :update ]
 
     # 問い合わせ管理
-    resources :contacts, except: [ :show, :new, :create ] do
+    resources :inquiries, except: [ :show, :new, :create ] do
       member do
         patch :restore
       end

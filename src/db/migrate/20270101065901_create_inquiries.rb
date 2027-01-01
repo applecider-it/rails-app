@@ -1,6 +1,6 @@
-class CreateContacts < ActiveRecord::Migration[8.1]
+class CreateInquiries < ActiveRecord::Migration[8.1]
   def change
-    create_table :contacts do |t|
+    create_table :inquiries do |t|
       t.references :user, null: true, foreign_key: true
       t.string :name
       t.string :email_address

@@ -39,7 +39,7 @@ ja:
       confirmed: "確認しました。"
       created_and_confirmation: "作成しました。送信されたメールのリンクをクリックして、アカウントを有効にしてください。"
       email_address_update_and_confirm: "送信されたメールのリンクをクリックして、メールアドレスを有効にしてください。"
-      contact_complate: "お問い合わせを受け付けました"
+      inquiry_complate: "お問い合わせを受け付けました"
     # エラー
     errors:
       confirmation_error: "アカウントが有効になっていません。確認用メールアドレスの再送は、下記の「メールアドレス確認」から行えます。"
@@ -54,7 +54,7 @@ ja:
       email_exists: "同じメールアドレスで登録されています。"
     # モデルデータ
     models:
-      contact:
+      inquiry:
         statuses:
           unprocessed: 未対応
           in_progress: 対応中
@@ -126,7 +126,7 @@ ja:
       admin_user: "管理者"
       admin_user_operation_history: "操作履歴"
       post: "ブログ"
-      contact: "問い合わせ"
+      inquiry: "問い合わせ"
     # モデルのアトリビュート名
     attributes:
       user:
@@ -165,7 +165,7 @@ ja:
         body: "内容"
         active: "公開フラグ"
         published_at: "公開日時"
-      contact:
+      inquiry:
         name: "お名前"
         email_address: "メールアドレス"
         content: "お問い合わせ内容"
@@ -200,7 +200,7 @@ ja:
     sample_mail:
       subject: "サンプルメール"
   customer_mailer:
-    contact:
+    inquiry:
       subject: "【お問い合わせ】%{name}様"
   date:
     abbr_day_names:

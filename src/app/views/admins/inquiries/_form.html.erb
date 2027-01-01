@@ -1,0 +1,7 @@
+<%= render "shared/message/error_messages", resource: inquiry %>
+
+<div>
+  <%= form.label :status, class: "app-form-label" %>
+  <%= form.select :status, Inquiry.status_labels.invert, {}, class: "app-form-input w-auto" %>
+  <%= app_field_error(form, :status) %>
+</div>

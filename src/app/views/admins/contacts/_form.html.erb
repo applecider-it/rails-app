@@ -1,7 +1,0 @@
-<%= render "shared/message/error_messages", resource: contact %>
-
-<div>
-  <%= form.label :status, class: "app-form-label" %>
-  <%= form.select :status, Contact.status_labels.invert, class: "app-form-input" %>
-  <%= app_field_error(form, :status) %>
-</div>

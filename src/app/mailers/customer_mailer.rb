@@ -1,11 +1,11 @@
 # 顧客用メーラー
 class CustomerMailer < ApplicationMailer
   # お問い合わせメール
-  def contact(contact)
-    @contact = contact
+  def inquiry(inquiry)
+    @inquiry = inquiry
 
     mail to: "admin@example.com",
-      reply_to: @contact.valid_email_address,
-      subject: default_i18n_subject(name: @contact.valid_name)
+      reply_to: @inquiry.valid_email_address,
+      subject: default_i18n_subject(name: @inquiry.valid_name)
   end
 end
