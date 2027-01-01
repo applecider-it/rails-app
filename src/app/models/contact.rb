@@ -50,4 +50,9 @@ class Contact < ApplicationRecord
   def valid_email_address
     user ? user.email_address : email_address
   end
+
+  # 表示用のラベル
+  def status_label
+    I18n.t("app.models.contact.statuses.#{status}")
+  end
 end

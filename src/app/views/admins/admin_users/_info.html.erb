@@ -1,22 +1,7 @@
 <%
-  items = {
-    created_at: admin_user.created_at,
-    discarded_at: admin_user.discarded_at,
-  }
+  items = [
+    [AdminUser.human_attribute_name(:created_at), admin_user.created_at],
+    [AdminUser.human_attribute_name(:discarded_at), admin_user.discarded_at]
+  ]
 %>
-<dl class="flex flex-wrap gap-3">
-  <% items.each do |attribute, value| %>
-    <div class="border px-3 py-2">
-      <dt class="app-form-label"><%= AdminUser.human_attribute_name(attribute) %></dt>
-      <dd class="<%= class_names("text-right": value.is_a?(Numeric)) %>">
-        <% if value.nil? %>
-          none
-        <% elsif value.acts_like?(:time) %>
-          <%= l(value, format: :long) %>
-        <% else %>
-          <%= value %>
-        <% end %>
-      </dd>
-    </div>
-  <% end %>
-</dl>
+<%= render 'shared/info', items: items %>

@@ -11,14 +11,14 @@
     window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
   </script>
   <%= form_with(model: @contact, url: admin_contact_path(@contact), scope: :contact, id: "edit-form") do |form| %>
-    <%= render "form", form: form, contact: @contact %>
+    <%= render "info", form: form, contact: @contact %>
+
+    <div class="my-4">
+      <%= render "form", form: form, contact: @contact %>
+    </div>
 
     <div class="my-7">
       <%= form.submit t("app.texts.commit"), class: "app-btn-primary w-40" %>
-    </div>
-
-    <div class="my-4">
-      <%= render "info", form: form, contact: @contact %>
     </div>
   <% end %>
 

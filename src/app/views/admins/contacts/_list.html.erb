@@ -4,7 +4,8 @@
       <tr>
         <th>ID</th>
         <th><%= Contact.human_attribute_name(:name) %></th>
-        <th><%= Contact.human_attribute_name(:email_address) %></th>
+        <th>種類</th>
+        <th><%= Contact.human_attribute_name(:status) %></th>
         <th><%= Contact.human_attribute_name(:created_at) %></th>
         <th><%= Contact.human_attribute_name(:discarded_at) %></th>
         <th class="text-right">操作</th>
@@ -15,7 +16,8 @@
         <tr class="<% if contact.discarded? %>bg-gray-300<% end %>">
           <td><%= contact.id %></td>
           <td><%= contact.valid_name %></td>
-          <td><%= contact.valid_email_address %></td>
+          <td><%= contact.user ? "ログイン" : "非ログイン" %></td>
+          <td><%= contact.status_label %></td>
           <td><%= l(contact.created_at, format: :long) %></td>
           <td><%= contact.discarded_at ? l(contact.discarded_at, format: :long) : '' %></td>
           <td class="text-right">
