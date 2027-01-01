@@ -1,23 +1,7 @@
-<div>
-  <%= form.label :id, class: "app-form-label" %>
-  <%= inquiry.id %>
-</div>
-
-<div class="mt-5">
-  <%= form.label :name, class: "app-form-label" %>
-  <% if inquiry.user %>
-    <%= link_to inquiry.valid_name, edit_admin_user_path(inquiry.user), class: "app-link-normal" %>
-  <% else %>
-    <%= inquiry.valid_name %>
-  <% end %>
-</div>
-
-<div class="mt-5">
-  <%= form.label :email_address, class: "app-form-label" %>
-  <%= inquiry.valid_email_address %>
-</div>
-
-<div class="mt-5">
-  <%= form.label :content, class: "app-form-label" %>
-  <%= inquiry.content %>
-</div>
+<%
+  items = [
+    [Inquiry.human_attribute_name(:created_at), inquiry.created_at],
+    [Inquiry.human_attribute_name(:discarded_at), inquiry.discarded_at]
+  ]
+%>
+<%= render 'shared/info/items', items: items %>
