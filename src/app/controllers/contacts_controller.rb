@@ -8,6 +8,8 @@ class ContactsController < ApplicationController
   # 問い合わせフォーム画面
   def new
     @contact_form = ContactForm.new
+
+    @contact_form.set_user(current_user) if current_user
   end
 
   # 問い合わせ
@@ -17,7 +19,7 @@ class ContactsController < ApplicationController
     if @contact_form.valid?
       # エラーがないとき
 
-      CustomerMailer.contact(@contact_form.attributes).deliver_later!
+      CustomerMailer.contact(@contact_form.attributes, current_user).deliver_later!
 
       redirect_to new_contact_path, notice: t("app.messages.contact_complate")
     else
