@@ -176,7 +176,6 @@ ja:
         name: "お名前"
         email_address: "メールアドレス"
         content: "お問い合わせ内容"
-        status: "ステータス"
   # メーラー設定
   account_mailer:
     reset_password:
