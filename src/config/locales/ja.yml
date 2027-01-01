@@ -7,7 +7,7 @@ ja:
     # 管理画面用設定
     admin:
       # 管理画面名
-      name: "RailsAppAdmin"
+      name: "RailsApp管理画面"
     # テキスト
     texts:
       index_any: "%{name}一覧"

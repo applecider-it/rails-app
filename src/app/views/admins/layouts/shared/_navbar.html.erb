@@ -3,27 +3,27 @@ menu_list = [
   {
     title: "管理画面トップ",
     url: admin_path,
-    label: "Top",
+    label: "トップ",
   },
   {
     title: "ユーザー管理",
     url: admin_users_path,
-    label: "User",
+    label: "ユーザー",
   },
   {
     title: "ファイル管理",
     url: admin_stored_files_path,
-    label: "File",
+    label: "ファイル",
   },
   {
     title: "ブログ管理",
     url: admin_posts_path,
-    label: "Blog",
+    label: "ブログ",
   },
   {
     title: "問い合わせ管理",
     url: admin_inquiries_path,
-    label: "Inquiry",
+    label: "問い合わせ",
   }
 ]
 if current_admin_user && current_admin_user.superuser?
@@ -31,7 +31,7 @@ if current_admin_user && current_admin_user.superuser?
     {
       title: "管理者管理",
       url: admin_admin_users_path,
-      label: "Admin",
+      label: "管理者",
     }
   )
 end

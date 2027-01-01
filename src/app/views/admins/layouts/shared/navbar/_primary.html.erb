@@ -13,7 +13,7 @@ link_style = "hover:text-indigo-500 cursor-pointer"
     </a>
 
     <!-- Desktop Menu -->
-    <nav class="flex space-x-6 text-gray-700 font-medium items-center">
+    <nav class="flex space-x-5 text-gray-700 font-medium items-center">
       <% menu_list.each do |row| %>
         <%= link_to row[:label], row[:url], class: link_style, title: row[:title] %>
       <% end %>
