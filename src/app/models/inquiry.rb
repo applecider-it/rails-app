@@ -12,7 +12,7 @@ class Inquiry < ApplicationRecord
   enum :status, { unprocessed: 1, in_progress: 2, completed: 3 }, prefix: true, validate: true
 
   validates :name, :email_address, presence: true, unless: :user
-  
+
   validates :name, length: { maximum: 50 }
   validates :email_address,
     format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
