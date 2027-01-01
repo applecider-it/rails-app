@@ -177,6 +177,16 @@ ja:
         email_address: "メールアドレス"
         message: "お問い合わせ内容"
   # メーラー設定
+  account_mailer:
+    reset_password:
+      subject: "パスワード再設定"
+    email_confirmation:
+      subject: "メールアドレス確認"
+    update_email_address:
+      subject: "メールアドレス更新"
+  admin_account_mailer:
+    reset_password:
+      subject: "管理者パスワード再設定"
   sample_mailer:
     sample_mail:
       subject: "サンプルメール"
