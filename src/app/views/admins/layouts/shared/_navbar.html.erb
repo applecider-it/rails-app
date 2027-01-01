@@ -19,6 +19,11 @@ menu_list = [
     title: "ブログ管理",
     url: admin_posts_path,
     label: "Blog",
+  },
+  {
+    title: "問い合わせ管理",
+    url: admin_contacts_path,
+    label: "Contact",
   }
 ]
 if current_admin_user && current_admin_user.superuser?

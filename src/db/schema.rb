@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_090951) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_065901) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -76,6 +76,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_090951) do
     t.index ["email_address"], name: "index_admin_users_on_email_address", unique: true
   end
 
+  create_table "contacts", force: :cascade do |t|
+    t.bigint "user_id"
+    t.string "name"
+    t.string "email_address"
+    t.text "content"
+    t.integer "status", default: 1, null: false
+    t.datetime "discarded_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["discarded_at"], name: "index_contacts_on_discarded_at"
+    t.index ["status"], name: "index_contacts_on_status"
+    t.index ["user_id"], name: "index_contacts_on_user_id"
+  end
+
   create_table "posts", force: :cascade do |t|
     t.string "title"
     t.text "body"
@@ -123,5 +137,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_090951) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "admin_user_comments", "admin_users"
   add_foreign_key "admin_user_operation_histories", "admin_users"
+  add_foreign_key "contacts", "users"
   add_foreign_key "user_tweets", "users"
 end

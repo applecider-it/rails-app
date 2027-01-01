@@ -1,13 +1,5 @@
 
-<p><%= ContactForm.human_attribute_name(:name) %>: <%= @contact_form.name %></p>
-<p><%= ContactForm.human_attribute_name(:email_address) %>: <%= @contact_form.email_address %></p>
+<p><%= Contact.human_attribute_name(:name) %>: <%= @contact.valid_name %></p>
+<p><%= Contact.human_attribute_name(:email_address) %>: <%= @contact.valid_email_address %></p>
 
-<p><%= @contact_form.message %></p>
-
-<% if @user %>
-  <hr />
-
-  <p>ログイン中のお客様からの問い合わせです。</p>
-
-  <p><%= @user.id %>: <%= @user.name %></p>
-<% end %>
+<p><%= @contact.content %></p>

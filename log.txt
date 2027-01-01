@@ -454,3 +454,5 @@ bundle update nokogiri --conservative
 bin/rails generate migration AddUnconfirmedEmailAddressToUsers unconfirmed_email_address:string
 bin/rails db:migrate
 
+
+bin/rails g model Contact user:references name:string email_address:string content:text

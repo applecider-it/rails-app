@@ -7,19 +7,22 @@ class ContactsController < ApplicationController
 
   # 問い合わせフォーム画面
   def new
-    @contact_form = ContactForm.new
+    @contact = Contact.new
 
-    @contact_form.set_user(current_user) if current_user
+    @contact.user = current_user
   end
 
   # 問い合わせ
   def create
-    @contact_form = ContactForm.new(contact_form_params)
+    @contact = Contact.new(contact_params)
+    @contact.user = current_user
 
-    if @contact_form.valid?
+    if @contact.valid?
       # エラーがないとき
 
-      CustomerMailer.contact(@contact_form.attributes, current_user).deliver_later!
+      @contact.save!
+
+      CustomerMailer.contact(@contact).deliver_later!
 
       redirect_to new_contact_path, notice: t("app.messages.contact_complate")
     else
@@ -30,7 +33,7 @@ class ContactsController < ApplicationController
   end
 
   # 変更可能な項目だけを絞り込む
-  private def contact_form_params
-    params.require(:contact).permit(:name, :email_address, :message)
+  private def contact_params
+    params.require(:contact).permit(:name, :email_address, :content)
   end
 end

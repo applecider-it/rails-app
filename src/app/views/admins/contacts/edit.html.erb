@@ -1,0 +1,55 @@
+<% breadcrumb :edit_admin_contact, @contact %>
+
+<script type="module">
+  const key = "<%= "contact:#{@contact.id}" %>";
+  window.App.funcs.setupLock(key);
+</script>
+<div class="app-admin-container-normal">
+  <h2 class="app-admin-h2"><%= t("app.texts.update_any", name: Contact.model_name.human) %></h2>
+
+  <script type="module">
+    window.App.funcs.checkFormChanges(document.getElementById('edit-form'));
+  </script>
+  <%= form_with(model: @contact, url: admin_contact_path(@contact), scope: :contact, id: "edit-form") do |form| %>
+    <%= render "form", form: form, contact: @contact %>
+
+    <div class="my-7">
+      <%= form.submit t("app.texts.commit"), class: "app-btn-primary w-40" %>
+    </div>
+
+    <div class="my-4">
+      <%= render "info", form: form, contact: @contact %>
+    </div>
+  <% end %>
+
+  <script type="module">
+    window.App.funcs.checkFormChanges(document.getElementById('restore-delete-form'), {'clearOnly': true});
+  </script>
+  <div class="mt-20">
+    <% if @contact.discarded? %>
+      <%= button_to t("app.texts.restore"), restore_admin_contact_path(@contact), method: :patch,
+        class: "app-btn-secondary",
+        form: {
+          id: "restore-delete-form",
+          onsubmit: "return confirm('#{t("app.messages.confirm_restore")}');"
+        } %>
+    <% else %>
+      <%= button_to t("app.texts.destroy"), admin_contact_path(@contact), method: :delete,
+        class: "app-btn-danger",
+        form: {
+          id: "restore-delete-form",
+          onsubmit: "return confirm('#{t("app.messages.confirm_destroy")}');"
+        } %>
+    <% end %>
+  </div>
+
+  <script type="module">
+    const target_id = "<%= "contact:#{@contact.id}" %>";
+    window.App.funcs.setupAdminUserComments(document.getElementById('comment-root'), target_id);
+  </script>
+  <div class="mt-20">
+    <div id="comment-root">
+      <%= render 'shared/message/loading' %>
+    </div>
+  </div>
+</div>
