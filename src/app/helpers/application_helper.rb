@@ -10,6 +10,6 @@ module ApplicationHelper
 
   # 表示用にサニタイズしたHTMLを返す
   def app_sanitize_richtext(val)
-    DataServices::RichtextService.sanitize_richtext(val)
+    DataServices::RichtextService.sanitize(val)
   end
 end

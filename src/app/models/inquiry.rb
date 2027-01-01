@@ -55,4 +55,9 @@ class Inquiry < ApplicationRecord
   def status_label
     I18n.t("app.models.inquiry.statuses.#{status}")
   end
+
+  # 一覧用テキスト
+  def excerpt(length:)
+    DataServices::RichtextService.excerpt(content, length: length)
+  end
 end

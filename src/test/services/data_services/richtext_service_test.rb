@@ -4,7 +4,7 @@ require "test_helper"
 
 class DataServices::RichtextServiceTest < ActiveSupport::TestCase
   def sanitize(html)
-    DataServices::RichtextService.sanitize_richtext(html)
+    DataServices::RichtextService.sanitize(html)
   end
 
   test "script タグが除去されても p タグは残る" do

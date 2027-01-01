@@ -5,6 +5,7 @@
         <th>ID</th>
         <th><%= Inquiry.human_attribute_name(:name) %></th>
         <th>種類</th>
+        <th><%= Inquiry.human_attribute_name(:content) %></th>
         <th><%= Inquiry.human_attribute_name(:status) %></th>
         <th><%= Inquiry.human_attribute_name(:created_at) %></th>
         <th><%= Inquiry.human_attribute_name(:discarded_at) %></th>
@@ -17,6 +18,7 @@
           <td><%= inquiry.id %></td>
           <td><%= inquiry.valid_name %></td>
           <td><%= inquiry.user ? "ログイン" : "非ログイン" %></td>
+          <td><%= inquiry.excerpt length: 20 %></td>
           <td><%= inquiry.status_label %></td>
           <td><%= l(inquiry.created_at, format: :long) %></td>
           <td><%= inquiry.discarded_at ? l(inquiry.discarded_at, format: :long) : '' %></td>
