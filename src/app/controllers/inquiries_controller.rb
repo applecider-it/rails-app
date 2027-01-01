@@ -7,22 +7,18 @@ class InquiriesController < ApplicationController
 
   # 問い合わせフォーム画面
   def new
-    @inquiry = Inquiry.new
-
-    @inquiry.user = current_user
+    @inquiry = InquiryForm.new
   end
 
   # 問い合わせ
   def create
-    @inquiry = Inquiry.new(inquiry_params)
-    @inquiry.user = current_user
+    @inquiry = InquiryForm.new(inquiry_params)
+    @inquiry.set_user(current_user) if current_user
 
     if @inquiry.valid?
       # エラーがないとき
 
-      @inquiry.save!
-
-      CustomerMailer.inquiry(@inquiry).deliver_later!
+      CustomerMailer.inquiry(@inquiry.attributes, current_user).deliver_later!
 
       redirect_to new_inquiry_path, notice: t("app.messages.inquiry_complate")
     else

@@ -1,10 +1,10 @@
 <div class="app-container-normal">
   <h2 class="app-h2">お問い合わせ</h2>
 
-  <%= form_with model: @inquiry, url: inquiry_path do |form| %>
+  <%= form_with model: @inquiry, url: inquiry_path, scope: :inquiry do |form| %>
     <%= render "shared/message/error_messages", resource: @inquiry %>
 
-    <% unless @inquiry.user %>
+    <% unless current_user %>
       <div>
         <%= form.label :name, class: "app-form-label" %>
         <%= form.text_field :name, class: "app-form-input" %>

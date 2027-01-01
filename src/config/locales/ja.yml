@@ -52,13 +52,6 @@ ja:
       rate_limit_error: "試行回数が上限に達しました。時間を置いてから、再度試してください。"
       invalid_user: "無効なユーザーです。"
       email_exists: "同じメールアドレスで登録されています。"
-    # モデルデータ
-    models:
-      inquiry:
-        statuses:
-          unprocessed: 未対応
-          in_progress: 対応中
-          completed: 対応済み
     # 各種データ
     data:
       # 都道府県データ
@@ -126,7 +119,6 @@ ja:
       admin_user: "管理者"
       admin_user_operation_history: "操作履歴"
       post: "ブログ"
-      inquiry: "問い合わせ"
     # モデルのアトリビュート名
     attributes:
       user:
@@ -165,11 +157,6 @@ ja:
         body: "内容"
         active: "公開フラグ"
         published_at: "公開日時"
-      inquiry:
-        name: "お名前"
-        email_address: "メールアドレス"
-        content: "お問い合わせ内容"
-        status: "ステータス"
     # 特殊なエラーメッセージ
     errors:
       models:
@@ -185,6 +172,11 @@ ja:
     attributes:
       chat_form:
         message: "メッセージ"
+      inquiry_form:
+        name: "お名前"
+        email_address: "メールアドレス"
+        content: "お問い合わせ内容"
+        status: "ステータス"
   # メーラー設定
   account_mailer:
     reset_password:

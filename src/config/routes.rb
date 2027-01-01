@@ -142,13 +142,6 @@ Rails.application.routes.draw do
     # 管理者コメント
     resources :admin_user_comments, only: [ :index, :create, :destroy, :update ]
 
-    # 問い合わせ管理
-    resources :inquiries, except: [ :show, :new, :create ] do
-      member do
-        patch :restore
-      end
-    end
-
     # 開発者向けページ
     get "development/index"
     match "development/richtext_editor_test", via: [ :get, :post ]

@@ -1,7 +1,0 @@
-<%
-  items = [
-    [Inquiry.human_attribute_name(:created_at), inquiry.created_at],
-    [Inquiry.human_attribute_name(:discarded_at), inquiry.discarded_at]
-  ]
-%>
-<%= render 'shared/info/items', items: items %>

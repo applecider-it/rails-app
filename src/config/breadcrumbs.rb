@@ -111,14 +111,3 @@ crumb :admin_admin_user_operation_histories do |admin_user|
   link "操作履歴覧", admin_admin_user_operation_histories_path(admin_user)
   parent :edit_admin_admin_user, admin_user
 end
-
-# 問い合わせ一覧
-crumb :admin_inquiries do
-  link "問い合わせ", admin_inquiries_path
-end
-
-# 問い合わせ編集
-crumb :edit_admin_inquiry do |inquiry|
-  link inquiry.valid_name, edit_admin_inquiry_path(inquiry)
-  parent :admin_inquiries
-end
