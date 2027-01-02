@@ -3,7 +3,7 @@
 # 管理画面　フォームロック管理
 #
 # ドキュメント
-# /documents/features/lock.md
+# /documents/features/admin-lock.md
 class AdminServices::FormServices::LockService
   private def cache_key = "AdminServices::FormServices::LockService:#{@key}"
 

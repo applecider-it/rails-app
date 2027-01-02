@@ -6,11 +6,14 @@
 
 ## 実装内容
 
-- [認証機能](./features/auth.md)
-- [ツイート機能](./features/tweet.md)
-- [チャット機能](./features/chat.md)
-- [管理画面の排他制御](./features/lock.md)
-- [管理者コメント](./features/admin_comment.md)
+- サイト
+  - [ツイート機能](./features/tweet.md)
+  - [チャット機能](./features/chat.md)
+- 管理画面
+  - [管理画面の排他制御](./features/admin-lock.md)
+  - [管理者コメント](./features/admin_comment.md)
+- 共通
+  - [認証機能](./features/auth.md)
 
 ## モデル
 

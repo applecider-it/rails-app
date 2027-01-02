@@ -12,7 +12,7 @@ const currentAdminUser = getCurrentAdminUser() as CurrentAdminUser;
  * ページロックのセットアップ
  *
  * ドキュメント
- * /documents/features/lock.md
+ * /documents/features/admin-lock.md
  */
 export function setupLock(key: string) {
   traceLog('setupLock', key);
