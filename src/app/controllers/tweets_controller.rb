@@ -5,6 +5,8 @@
 class TweetsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_tweet, only: %i[ update destroy ]
+
+  # 警告を表示させないための措置
   wrap_parameters false
 
   # ツイート画面
@@ -79,6 +81,7 @@ class TweetsController < ApplicationController
 
   # 変更可能な項目だけを絞り込む
   private def tweet_params
-    params.permit(:content)
+    # sliceがないと警告が出る
+    params.slice(:content).permit(:content)
   end
 end
