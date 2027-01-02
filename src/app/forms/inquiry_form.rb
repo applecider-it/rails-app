@@ -8,15 +8,18 @@ class InquiryForm
   attribute :name, :string
   attribute :email_address, :string
   attribute :content, :string
+  attribute :user
 
-  validates :name, presence: true
+  validates :name, presence: true,
+    unless: :user
+
   validates :email_address,
     presence: true,
-    format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
+    format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true },
+    unless: :user
+
   validates :content, presence: true, length: { maximum: 2000 }
 
-  def set_user(user)
-    self.name = user.name
-    self.email_address = user.email_address
-  end
+  def valid_name = user ? user.name : name
+  def valid_email_address = user ? user.email_address : email_address
 end

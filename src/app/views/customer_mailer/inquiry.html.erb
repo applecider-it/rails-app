@@ -1,6 +1,6 @@
 
-<p><%= InquiryForm.human_attribute_name(:name) %>: <%= @inquiry.name %></p>
-<p><%= InquiryForm.human_attribute_name(:email_address) %>: <%= @inquiry.email_address %></p>
+<p><%= InquiryForm.human_attribute_name(:name) %>: <%= @inquiry.valid_name %></p>
+<p><%= InquiryForm.human_attribute_name(:email_address) %>: <%= @inquiry.valid_email_address %></p>
 
 <hr />
 
@@ -8,4 +8,4 @@
 
 <hr />
 
-<p>type: <%= @user ? "user: #{@user.id}" : "guest" %></p>
+<p>type: <%= @inquiry.user ? "user: #{@inquiry.user.id}" : "guest" %></p>

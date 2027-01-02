@@ -4,7 +4,7 @@
   <%= form_with model: @inquiry, url: inquiry_path, scope: :inquiry do |form| %>
     <%= render "shared/message/error_messages", resource: @inquiry %>
 
-    <% unless current_user %>
+    <% unless @inquiry.user %>
       <div>
         <%= form.label :name, class: "app-form-label" %>
         <%= form.text_field :name, class: "app-form-input" %>
